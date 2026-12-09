@@ -1,0 +1,250 @@
+/* Designs of the learning environment. <html data-style="…"> chooses one, data-theme="light|dark" its
+   brightness. Every design sets a few base colours, fonts and shapes; the many detail colours are mixed
+   from them below. The meaningful colours (joints, axes, force, warning) are the same in every design.
+   The classic design lives in css/base.css. */
+
+/* ------------------------------------------------------------------ detail colours, mixed */
+:root:not([data-style="klassisch"]), [data-preview]:not([data-preview="klassisch"]) {
+  --accent-soft: color-mix(in srgb, var(--accent) 13%, var(--panel));
+  --ok-soft: color-mix(in srgb, var(--ok) 14%, var(--panel));
+  --no-soft: color-mix(in srgb, var(--no) 13%, var(--panel));
+  --panel-2: color-mix(in srgb, var(--text) 3%, var(--panel));
+  --panel-3: color-mix(in srgb, var(--text) 5%, var(--panel));
+  --hover: color-mix(in srgb, var(--text) 8%, var(--sidebar));
+  --chip-bg: color-mix(in srgb, var(--text) 13%, var(--sidebar));
+  --ok-border: color-mix(in srgb, var(--ok) 45%, var(--panel));
+  --toggle-off: color-mix(in srgb, var(--text) 26%, var(--panel));
+  --hl: color-mix(in srgb, #f2c230 30%, var(--panel));
+  --overlay-bg: color-mix(in srgb, var(--panel) 92%, transparent);
+  --halo: var(--panel);
+  --fade-from: color-mix(in srgb, var(--panel) 0%, transparent);
+  --callout-bg: color-mix(in srgb, var(--text) 5%, var(--panel));
+  --merke-title: color-mix(in srgb, var(--accent) 82%, var(--text));
+  --beob-border: var(--beob);
+  --beob-bg: color-mix(in srgb, var(--beob) 12%, var(--panel));
+  --beob-title: color-mix(in srgb, var(--beob) 74%, var(--text));
+  --code-border: color-mix(in srgb, var(--text) 58%, var(--panel));
+  --code-bg: color-mix(in srgb, var(--text) 6%, var(--panel));
+  --bericht-bg: color-mix(in srgb, var(--force) 9%, var(--panel));
+  --bericht-title: color-mix(in srgb, var(--force) 76%, var(--text));
+  --pres-border: color-mix(in srgb, var(--force) 30%, var(--panel));
+  --pres-bg: color-mix(in srgb, var(--force) 5%, var(--panel));
+  --pres-line: color-mix(in srgb, var(--force) 16%, var(--panel));
+  --pres-a-bg: var(--panel);
+  --mine-border: color-mix(in srgb, var(--accent) 42%, var(--panel));
+  --mine-bg: color-mix(in srgb, var(--accent) 7%, var(--panel));
+  --cv-bg: color-mix(in srgb, var(--text) 2%, var(--panel));
+  --cv-head: color-mix(in srgb, var(--text) 7%, var(--panel));
+  --cv-num: color-mix(in srgb, var(--text) 42%, var(--panel));
+  --cv-mark-bg: color-mix(in srgb, #f2c230 24%, var(--panel));
+  --cv-mark-num: color-mix(in srgb, #b98f00 55%, var(--text));
+  --split-hover: color-mix(in srgb, var(--accent) 42%, transparent);
+}
+:root[data-theme="dark"]:not([data-style="klassisch"]),
+:root[data-theme="dark"] [data-preview]:not([data-preview="klassisch"]) { --halo: var(--bg); }
+
+/* ================================================================== Skript
+   Lecture notes on paper: book serif, ink blue, a red margin line, hairlines instead of boxes. */
+:root[data-style="skript"], [data-preview="skript"] {
+  --bg: #efe9dc;
+  --panel: #fbf8f1;
+  --sidebar: #e9e2d3;
+  --text: #24211c;
+  --muted: #6d665a;
+  --line: #ddd5c4;
+  --line-strong: #bfb49d;
+  --accent: #2350a0;
+  --accent-fill: #2350a0;
+  --accent-fill-hover: #1b4288;
+  --on-accent: #ffffff;
+  --accent-2: #c2452d;
+  --shadow: 0 1px 0 rgba(70, 55, 30, 0.08);
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-head: "Palatino Linotype", "Iowan Old Style", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+  --font-read: "Palatino Linotype", "Iowan Old Style", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+  --font-label: "Palatino Linotype", "Iowan Old Style", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+  --read-size: 16.5px;
+  --title-size: 30px;
+  --title-weight: 400;
+  --title-tracking: -0.005em;
+  --label-tracking: 0.09em;
+  --radius: 3px;
+  --radius-sm: 3px;
+  --radius-xs: 2px;
+  --pattern: radial-gradient(color-mix(in srgb, var(--text) 17%, transparent) 0.9px, transparent 1.3px);
+  --pattern-size: 18px 18px;
+}
+:root[data-theme="dark"][data-style="skript"], :root[data-theme="dark"] [data-preview="skript"] {
+  --bg: #14120e;
+  --panel: #1d1a15;
+  --sidebar: #181510;
+  --text: #ece5d6;
+  --muted: #a59c8a;
+  --line: #342f26;
+  --line-strong: #4d4537;
+  --accent: #93b7f3;
+  --accent-fill: #3563b8;
+  --accent-fill-hover: #4274cc;
+  --accent-2: #f0866a;
+  --shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* ================================================================== Blaupause
+   Technical drawing: DIN lettering, square corners, grid, corner marks, cyan lines on navy. */
+:root[data-style="blaupause"], [data-preview="blaupause"] {
+  --bg: #e2eaf4;
+  --panel: #f5f8fc;
+  --sidebar: #d9e4f1;
+  --text: #10264a;
+  --muted: #566d8d;
+  --line: #c3d1e3;
+  --line-strong: #9bb1cd;
+  --accent: #0a5cab;
+  --accent-fill: #0a5cab;
+  --accent-fill-hover: #084b8d;
+  --on-accent: #ffffff;
+  --accent-2: #c2410c;
+  --shadow: none;
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-head: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+  --font-read: var(--font);
+  --font-label: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+  --read-size: 15.5px;
+  --title-size: 26px;
+  --title-weight: 600;
+  --title-tracking: 0.02em;
+  --label-tracking: 0.1em;
+  --radius: 0px;
+  --radius-sm: 0px;
+  --radius-xs: 0px;
+  --grid-ink: color-mix(in srgb, var(--accent) 13%, transparent);
+  --grid-ink-2: color-mix(in srgb, var(--accent) 24%, transparent);
+  --pattern:
+    linear-gradient(var(--grid-ink-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-ink-2) 1px, transparent 1px),
+    linear-gradient(var(--grid-ink) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-ink) 1px, transparent 1px);
+  --pattern-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+}
+:root[data-theme="dark"][data-style="blaupause"], :root[data-theme="dark"] [data-preview="blaupause"] {
+  --bg: #0a1c36;
+  --panel: #0f2747;
+  --sidebar: #0a1a31;
+  --text: #e6f0fd;
+  --muted: #94add1;
+  --line: #21406b;
+  --line-strong: #3a5c8e;
+  --accent: #7fd8ff;
+  --accent-fill: #1578b3;
+  --accent-fill-hover: #1c8ccd;
+  --accent-2: #ffd166;
+}
+
+/* ================================================================== Tafel
+   Chalk on a green board (dark) or marker on a whiteboard (light): hand lettering, sketched boxes. */
+:root[data-style="tafel"], [data-preview="tafel"] {
+  --bg: #e8eeec;
+  --panel: #ffffff;
+  --sidebar: #dde6e3;
+  --text: #1c2a30;
+  --muted: #5b6b70;
+  --line: #cdd8d5;
+  --line-strong: #94a8a3;
+  --accent: #1459b8;
+  --accent-fill: #1459b8;
+  --accent-fill-hover: #0f4896;
+  --on-accent: #ffffff;
+  --accent-2: #d0302f;
+  --shadow: 0 2px 0 rgba(28, 42, 48, 0.07);
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-head: "Ink Free", "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive;
+  --font-read: var(--font);
+  --font-label: "Ink Free", "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive;
+  --read-size: 15.5px;
+  --title-size: 31px;
+  --title-weight: 700;
+  --title-tracking: 0.01em;
+  --label-tracking: 0.02em;
+  --label-case: none;
+  --radius: 10px;
+  --radius-sm: 9px;
+  --radius-xs: 7px;
+  --sketch: 255px 14px 225px 14px / 14px 225px 14px 255px;
+  --sketch-2: 14px 225px 14px 255px / 255px 14px 225px 14px;
+  --stroke: color-mix(in srgb, var(--text) 62%, transparent);
+  --pattern: none;
+}
+:root[data-theme="dark"][data-style="tafel"], :root[data-theme="dark"] [data-preview="tafel"] {
+  --bg: #15281f;
+  --panel: #1c3429;
+  --sidebar: #12231b;
+  --text: #f3f0e6;
+  --muted: #a9baae;
+  --line: #31503f;
+  --line-strong: #4d705d;
+  --accent: #ffd76a;
+  --accent-fill: #e5ba3f;
+  --accent-fill-hover: #f2ca57;
+  --on-accent: #1c2a22;
+  --accent-2: #ff9aa2;
+  --shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+  --stroke: color-mix(in srgb, var(--text) 52%, transparent);
+  --pattern:
+    radial-gradient(ellipse at 20% 30%, rgba(255, 255, 255, 0.035), transparent 55%),
+    radial-gradient(ellipse at 80% 75%, rgba(255, 255, 255, 0.03), transparent 50%);
+  --pattern-size: auto;
+}
+
+/* ================================================================== Labor
+   Measuring bench: graph paper (light) or an oscilloscope screen (dark), monospaced labels. */
+:root[data-style="labor"], [data-preview="labor"] {
+  --bg: #f5ebdf;
+  --panel: #fffaf3;
+  --sidebar: #eee1d0;
+  --text: #2a1e15;
+  --muted: #77655a;
+  --line: #e6d2bd;
+  --line-strong: #cbae93;
+  --accent: #1d3f8f;
+  --accent-fill: #1d3f8f;
+  --accent-fill-hover: #17337a;
+  --on-accent: #ffffff;
+  --accent-2: #d9622b;
+  --shadow: none;
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-head: "Cascadia Code", "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-read: var(--font);
+  --font-label: "Cascadia Code", "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --read-size: 15.5px;
+  --title-size: 23px;
+  --title-weight: 600;
+  --title-tracking: -0.01em;
+  --label-tracking: 0.06em;
+  --radius: 2px;
+  --radius-sm: 2px;
+  --radius-xs: 2px;
+  --grid-ink: color-mix(in srgb, var(--accent-2) 16%, transparent);
+  --grid-ink-2: color-mix(in srgb, var(--accent-2) 34%, transparent);
+  --pattern:
+    linear-gradient(var(--grid-ink-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-ink-2) 1px, transparent 1px),
+    linear-gradient(var(--grid-ink) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-ink) 1px, transparent 1px);
+  --pattern-size: 50px 50px, 50px 50px, 10px 10px, 10px 10px;
+}
+:root[data-theme="dark"][data-style="labor"], :root[data-theme="dark"] [data-preview="labor"] {
+  --bg: #070b09;
+  --panel: #0e1411;
+  --sidebar: #0a0f0c;
+  --text: #dcefe2;
+  --muted: #86a391;
+  --line: #1d3026;
+  --line-strong: #31503f;
+  --accent: #ffb224;
+  --accent-fill: #f0a416;
+  --accent-fill-hover: #ffbb3d;
+  --on-accent: #1a1200;
+  --accent-2: #4be08a;
+  --grid-ink: color-mix(in srgb, var(--accent-2) 9%, transparent);
+  --grid-ink-2: color-mix(in srgb, var(--accent-2) 18%, transparent);
+}

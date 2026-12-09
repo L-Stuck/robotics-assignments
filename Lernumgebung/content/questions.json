@@ -1,0 +1,3777 @@
+{
+ "version": 1,
+ "generated": "2026-11-25",
+ "questions": [
+  {
+   "id": "A1-1",
+   "task": "A1",
+   "part": "A",
+   "kind": "warum",
+   "q_de": "Warum steht in Zeile 2 der DH-Tabelle $-\\frac{\\pi}{2}$ und nicht $+\\frac{\\pi}{2}$?",
+   "q_en": "Why is there $-\\frac{\\pi}{2}$ in row 2 of the DH table and not $+\\frac{\\pi}{2}$?",
+   "a_de": "$y_0$ zeigt nach unten, $z$ also in die Seite hinein, und positive Winkel gehen im Uhrzeigersinn. Von $x_1$ (rechts) nach $x_2$ (oben) dreht man gegen den Uhrzeigersinn, das ist negativ. Prüfen kann man es an $q = 0$: Dann kommt $(0.41, -0.49)$ heraus, die Hand ist oben, wie in Fig. 1.",
+   "a_en": "$y_0$ points down, so $z$ points into the page, and positive angles are clockwise. From $x_1$ (right) to $x_2$ (up) is a counter-clockwise turn, which is negative. You can check it with $q = 0$: the result is $(0.41, -0.49)$, the end effector is at the top, as in Fig. 1.",
+   "keywords_de": [
+    "$y_0$ nach unten, $z$ in die Seite hinein",
+    "positive Winkel im Uhrzeigersinn",
+    "von $x_1$ (rechts) nach $x_2$ (oben) = gegen den Uhrzeigersinn = negativ",
+    "Probe mit $q = 0$: $(0.41, -0.49)$, Hand oben"
+   ],
+   "keywords_en": [
+    "$y_0$ down, $z$ into the page",
+    "positive angles are clockwise",
+    "from $x_1$ (right) to $x_2$ (up) = counter-clockwise = negative",
+    "check with $q = 0$: $(0.41, -0.49)$, end effector at the top"
+   ],
+   "chapter": "k2",
+   "code": {
+    "file": "forwardkinematics.cpp",
+    "anchor": "void ForwardKinematicsPuma2D::computeDH()",
+    "lines": null,
+    "mark": [
+     "DH[1][3] = angles[1] - HALF_PI;"
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet A1, Mögliche Fragen",
+   "scene": {
+    "model": "sheet",
+    "q": [
+     0,
+     0,
+     0
+    ],
+    "frames": [
+     "0",
+     "1",
+     "2"
+    ]
+   }
+  },
+  {
+   "id": "A1-2",
+   "task": "A1",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Ist die DH-Tabelle eindeutig?",
+   "q_en": "Is the DH table unique?",
+   "a_de": "Allgemein nicht (Tutorial): Die Richtung von $z$ ist frei, bei parallelen Achsen ist der Ursprung entlang der Achse frei, bei sich schneidenden Achsen gibt es zwei Richtungen für $x$. Hier legt Fig. 1 die Frames aber fest, und für diese Frames ist die Tabelle eindeutig.",
+   "a_en": "Not in general (tutorial): the direction of $z$ is free, for parallel axes the origin along the axis is free, and for intersecting axes there are two directions for $x$. Here Fig. 1 fixes the frames, and for these frames the table is unique.",
+   "keywords_de": [
+    "allgemein nicht eindeutig (Tutorial)",
+    "Richtung von $z$ frei",
+    "parallele Achsen: Ursprung entlang der Achse frei; sich schneidende Achsen: zwei Richtungen für $x$",
+    "Fig. 1 legt die Frames fest, dafür ist die Tabelle eindeutig"
+   ],
+   "keywords_en": [
+    "not unique in general (tutorial)",
+    "direction of $z$ is free",
+    "parallel axes: origin along the axis free; intersecting axes: two directions for $x$",
+    "Fig. 1 fixes the frames, for them the table is unique"
+   ],
+   "chapter": "k2",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet A1, Mögliche Fragen",
+   "scene": {
+    "model": "sheet",
+    "q": [
+     0,
+     0,
+     0
+    ],
+    "frames": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "E"
+    ]
+   }
+  },
+  {
+   "id": "A1-3",
+   "task": "A1",
+   "part": "A",
+   "kind": "warum",
+   "q_de": "Warum fällt Frame 0 mit Frame 1 zusammen?",
+   "q_en": "Why does frame 0 coincide with frame 1?",
+   "a_de": "So legt man Frame 0 nach der Konvention (Tutorial, Schritt 7): gleicher Ursprung, gleiche $z$-Achse. Dann sind $\\alpha_0 = a_0 = d_1 = 0$, also möglichst viele Nullen, und $ {}^0_1T$ ist eine reine Drehung um $q_1$. In Fig. 1 steht deshalb $x_{0,1}$, $y_{0,1}$.",
+   "a_en": "That is how frame 0 is placed by convention (tutorial, step 7): same origin, same $z$ axis. Then $\\alpha_0 = a_0 = d_1 = 0$, so as many zeros as possible, and $ {}^0_1T$ is a pure rotation by $q_1$. That is why Fig. 1 says $x_{0,1}$, $y_{0,1}$.",
+   "keywords_de": [
+    "Konvention (Tutorial, Schritt 7)",
+    "gleicher Ursprung, gleiche $z$-Achse",
+    "$\\alpha_0 = a_0 = d_1 = 0$: möglichst viele Nullen",
+    "$ {}^0_1T$ ist eine reine Drehung um $q_1$"
+   ],
+   "keywords_en": [
+    "convention (tutorial, step 7)",
+    "same origin, same $z$ axis",
+    "$\\alpha_0 = a_0 = d_1 = 0$: as many zeros as possible",
+    "$ {}^0_1T$ is a pure rotation by $q_1$"
+   ],
+   "chapter": "k2",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet A1, Mögliche Fragen",
+   "scene": {
+    "model": "sheet",
+    "q": [
+     0.4,
+     0,
+     0
+    ],
+    "frames": [
+     "0",
+     "1"
+    ]
+   }
+  },
+  {
+   "id": "A1-kurz",
+   "task": "A1",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Erkläre in zwei, drei Sätzen, wie eure DH-Tabelle (A1) aussieht und warum.",
+   "q_en": "Explain in two or three sentences what your DH table (A1) looks like and why.",
+   "a_de": "Alle Achsen sind parallel, deshalb ist $\\alpha$ und $d$ überall null. Es bleiben die Gliedlängen in $a$ und die Gelenkwinkel in $\\theta$, plus ein fester Versatz von $-\\frac{\\pi}{2}$ an Gelenk 2, weil Glied 1 waagerecht und Glied 2 senkrecht steht.",
+   "a_en": "All axes are parallel, so $\\alpha$ and $d$ are zero everywhere. What is left are the link lengths in $a$ and the joint angles in $\\theta$, plus a fixed offset of $-\\frac{\\pi}{2}$ at joint 2, because link 1 is horizontal and link 2 is vertical.",
+   "keywords_de": [
+    "Achsen parallel: $\\alpha = 0$, $d = 0$",
+    "Gliedlängen in $a$ ($0, L_1, L_2, L_3$)",
+    "Gelenkwinkel in $\\theta$",
+    "fester Versatz $-\\frac{\\pi}{2}$ an Gelenk 2 (Glied 1 waagerecht, Glied 2 senkrecht)"
+   ],
+   "keywords_en": [
+    "parallel axes: $\\alpha = 0$, $d = 0$",
+    "link lengths in $a$ ($0, L_1, L_2, L_3$)",
+    "joint angles in $\\theta$",
+    "fixed offset $-\\frac{\\pi}{2}$ at joint 2 (link 1 horizontal, link 2 vertical)"
+   ],
+   "chapter": "k2",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet A1, Kurz gesagt",
+   "scene": {
+    "model": "sheet",
+    "q": [
+     0,
+     0,
+     0
+    ],
+    "frames": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "E"
+    ]
+   }
+  },
+  {
+   "id": "A2-1",
+   "task": "A2",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Habt ihr vereinfacht? Was war die Originalgleichung?",
+   "q_en": "Did you simplify? What was the original equation?",
+   "a_de": "Ja. Original ist die allgemeine DH-Matrix nach Craig (Tutorial). Erst $\\alpha = 0$, $d = 0$ eingesetzt, dann für Zeile 2 die Verschiebungs-Identitäten $\\cos(q_2 - \\frac{\\pi}{2}) = s_2$, $\\sin(q_2 - \\frac{\\pi}{2}) = -c_2$, und beim Multiplizieren die Additionstheoreme. So steht im Ergebnis nur noch $s_{12}$, $c_{123}$ usw.",
+   "a_en": "Yes. The original is the general DH matrix after Craig (tutorial). First we put in $\\alpha = 0$, $d = 0$, then for row 2 the shift identities $\\cos(q_2 - \\frac{\\pi}{2}) = s_2$, $\\sin(q_2 - \\frac{\\pi}{2}) = -c_2$, and when multiplying the angle sum identities. So the result only contains $s_{12}$, $c_{123}$ etc.",
+   "keywords_de": [
+    "Original: allgemeine DH-Matrix (Craig, Tutorial)",
+    "$\\alpha = 0$, $d = 0$ eingesetzt",
+    "Verschiebungs-Identitäten für Zeile 2",
+    "Additionstheoreme beim Multiplizieren: nur noch $s_{12}$, $c_{123}$ …"
+   ],
+   "keywords_en": [
+    "original: general DH matrix (Craig, tutorial)",
+    "put in $\\alpha = 0$, $d = 0$",
+    "shift identities for row 2",
+    "angle sum identities when multiplying: only $s_{12}$, $c_{123}$ … left"
+   ],
+   "chapter": "k3",
+   "code": {
+    "file": "forwardkinematics.cpp",
+    "anchor": "void ForwardKinematicsPuma2D::computeT0_E()",
+    "lines": null,
+    "mark": [
+     "T0_E[0][3] =",
+     "T0_E[1][3] ="
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet A2, Mögliche Fragen"
+  },
+  {
+   "id": "A2-2",
+   "task": "A2",
+   "part": "A",
+   "kind": "warum",
+   "q_de": "Warum ist $y$ in der Nullstellung negativ?",
+   "q_en": "Why is $y$ negative in the zero configuration?",
+   "a_de": "Weil $y_0$ in Fig. 1 nach unten zeigt. Die Hand ist $L_2 + L_3 = 0.49$ m über dem Gelenk 2, also bei $y = -0.49$.",
+   "a_en": "Because $y_0$ points down in Fig. 1. The end effector is $L_2 + L_3 = 0.49$ m above joint 2, so at $y = -0.49$.",
+   "keywords_de": [
+    "$y_0$ zeigt in Fig. 1 nach unten",
+    "Hand $L_2 + L_3 = 0.49$ m über Gelenk 2",
+    "also $y = -0.49$ m"
+   ],
+   "keywords_en": [
+    "$y_0$ points down in Fig. 1",
+    "end effector $L_2 + L_3 = 0.49$ m above joint 2",
+    "so $y = -0.49$ m"
+   ],
+   "chapter": "k3",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet A2, Mögliche Fragen",
+   "scene": {
+    "model": "sheet",
+    "q": [
+     0,
+     0,
+     0
+    ],
+    "frames": [
+     "0"
+    ]
+   }
+  },
+  {
+   "id": "A2-3",
+   "task": "A2",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Woher wisst ihr, dass die vereinfachte Form stimmt?",
+   "q_en": "How do you know the simplified form is correct?",
+   "a_de": "Aus den Checks mit Stellungen aus Vielfachen von $\\frac{\\pi}{4}$, wie im Blatt verlangt: $q = 0$ gibt $(0.41, -0.49)$, die Hand ist oben; $q = (0, \\frac{\\pi}{2}, 0)$ gibt $(0.90, 0)$ mit der Einheitsmatrix als Rotation, der Arm ist entlang $x_0$ gestreckt; $q = (\\frac{\\pi}{4}, -\\frac{\\pi}{4}, \\frac{\\pi}{4})$ gibt $(0.33, -0.18)$. Außerdem haben wir $ {}^0_ET$ in einem eigenen Test mit dem Produkt der vier Matrizen verglichen.",
+   "a_en": "From the checks with configurations that are multiples of $\\frac{\\pi}{4}$, as the sheet asks: $q = 0$ gives $(0.41, -0.49)$, end effector at the top; $q = (0, \\frac{\\pi}{2}, 0)$ gives $(0.90, 0)$ with the identity as rotation, the arm is stretched out along $x_0$; $q = (\\frac{\\pi}{4}, -\\frac{\\pi}{4}, \\frac{\\pi}{4})$ gives $(0.33, -0.18)$. We also compared $ {}^0_ET$ with the product of the four matrices in our own test.",
+   "keywords_de": [
+    "Checks mit Vielfachen von $\\frac{\\pi}{4}$ (Blatt)",
+    "$q = 0$: $(0.41, -0.49)$, Hand oben",
+    "$q = (0, \\frac{\\pi}{2}, 0)$: $(0.90, 0)$, Arm gestreckt",
+    "eigener Test: $ {}^0_ET$ gegen das Produkt der vier Matrizen"
+   ],
+   "keywords_en": [
+    "checks with multiples of $\\frac{\\pi}{4}$ (sheet)",
+    "$q = 0$: $(0.41, -0.49)$, end effector at the top",
+    "$q = (0, \\frac{\\pi}{2}, 0)$: $(0.90, 0)$, arm stretched out",
+    "own test: $ {}^0_ET$ against the product of the four matrices"
+   ],
+   "chapter": "k3",
+   "code": null,
+   "source": "Cheat Sheet EN, A2 (nur in der englischen Fassung), Checks aus dem Spickzettel",
+   "scene": {
+    "model": "sheet",
+    "q": [
+     0,
+     1.5707963267948966,
+     0
+    ],
+    "frames": [
+     "0",
+     "E"
+    ]
+   }
+  },
+  {
+   "id": "A2-kurz",
+   "task": "A2",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Erkläre kurz, wie ihr $ {}^0_ET$ (A2) bekommen habt.",
+   "q_en": "Explain briefly how you got $ {}^0_ET$ (A2).",
+   "a_de": "Jede Matrix ist nur eine Drehung um $z$ plus eine Verschiebung entlang $x$. Weil alle um dieselbe Achse drehen, addieren sich die Winkel, und die Position ist die Summe der drei Glieder. Die Kette ist $ {}^0_ET = {}^0_1T\\,{}^1_2T\\,{}^2_3T\\,{}^3_ET$, vereinfacht mit den Additionstheoremen.",
+   "a_en": "Every matrix is only a rotation about $z$ plus a shift along $x$. Because all of them rotate about the same axis, the angles add up, and the position is the sum of the three links. The chain is $ {}^0_ET = {}^0_1T\\,{}^1_2T\\,{}^2_3T\\,{}^3_ET$, simplified with the angle sum identities.",
+   "keywords_de": [
+    "jede Matrix: Drehung um $z$ plus Verschiebung entlang $x$",
+    "alle drehen um dieselbe Achse: Winkel addieren sich",
+    "Position = Summe der drei Gliedvektoren",
+    "Kette $ {}^0_1T\\,{}^1_2T\\,{}^2_3T\\,{}^3_ET$ mit Additionstheoremen vereinfacht"
+   ],
+   "keywords_en": [
+    "every matrix: rotation about $z$ plus shift along $x$",
+    "all rotate about the same axis: the angles add up",
+    "position = sum of the three link vectors",
+    "chain $ {}^0_1T\\,{}^1_2T\\,{}^2_3T\\,{}^3_ET$ simplified with angle sum identities"
+   ],
+   "chapter": "k3",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet A2, Kurz gesagt",
+   "scene": {
+    "model": "sheet",
+    "q": [
+     0.35,
+     0.45,
+     -0.5
+    ],
+    "frames": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "E"
+    ]
+   }
+  },
+  {
+   "id": "A3-1",
+   "task": "A3",
+   "part": "A",
+   "kind": "warum",
+   "q_de": "Warum steht in $\\alpha$ das $-\\frac{\\pi}{2}$?",
+   "q_en": "Why does $\\alpha$ contain $-\\frac{\\pi}{2}$?",
+   "a_de": "$\\alpha$ ist der Winkel zwischen $x_0$ und $x_E$. In der Nullstellung zeigt $x_E$ nach oben, $x_0$ nach rechts, das sind $-\\frac{\\pi}{2}$. Ohne den Term würde $\\alpha$ nicht zur Rotationsmatrix passen: $\\cos\\alpha$ muss $s_{123}$ sein, nicht $c_{123}$. Es ist derselbe Versatz wie $\\theta_2$ in der DH-Tabelle.",
+   "a_en": "$\\alpha$ is the angle between $x_0$ and $x_E$. In the zero configuration $x_E$ points up and $x_0$ points right, that is $-\\frac{\\pi}{2}$. Without the term $\\alpha$ would not fit the rotation matrix: $\\cos\\alpha$ must be $s_{123}$, not $c_{123}$. It is the same offset as $\\theta_2$ in the DH table.",
+   "keywords_de": [
+    "$\\alpha$ = Winkel zwischen $x_0$ und $x_E$",
+    "Nullstellung: $x_E$ oben, $x_0$ rechts, also $-\\frac{\\pi}{2}$",
+    "passt zur Rotationsmatrix: $\\cos\\alpha = s_{123}$",
+    "derselbe Versatz wie $\\theta_2$ in der DH-Tabelle"
+   ],
+   "keywords_en": [
+    "$\\alpha$ = angle between $x_0$ and $x_E$",
+    "zero configuration: $x_E$ up, $x_0$ right, so $-\\frac{\\pi}{2}$",
+    "fits the rotation matrix: $\\cos\\alpha = s_{123}$",
+    "same offset as $\\theta_2$ in the DH table"
+   ],
+   "chapter": "k3",
+   "code": {
+    "file": "forwardkinematics.cpp",
+    "anchor": "void ForwardKinematicsPuma2D::computeF()",
+    "lines": null,
+    "mark": [
+     "F[2] ="
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet A3, Mögliche Fragen",
+   "scene": {
+    "model": "sheet",
+    "q": [
+     0,
+     0,
+     0
+    ],
+    "frames": [
+     "0",
+     "E"
+    ]
+   }
+  },
+  {
+   "id": "A3-2",
+   "task": "A3",
+   "part": "A",
+   "kind": "warum",
+   "q_de": "Warum habt ihr $\\alpha$ nicht mit <code>atan2</code> berechnet?",
+   "q_en": "Why did you not compute $\\alpha$ with <code>atan2</code>?",
+   "a_de": "$\\operatorname{atan2}(-c_{123}, s_{123})$ gibt denselben Winkel (bis auf Vielfache von $2\\pi$). Die Summe der Winkel ist einfacher und steht im Code-Kommentar als gleichwertig.",
+   "a_en": "$\\operatorname{atan2}(-c_{123}, s_{123})$ gives the same angle (up to multiples of $2\\pi$). The sum of the angles is simpler, and the code comment says that both are the same.",
+   "keywords_de": [
+    "$\\operatorname{atan2}(-c_{123}, s_{123})$ gibt denselben Winkel",
+    "bis auf Vielfache von $2\\pi$",
+    "Summe der Winkel ist einfacher",
+    "Code-Kommentar nennt beides als gleichwertig"
+   ],
+   "keywords_en": [
+    "$\\operatorname{atan2}(-c_{123}, s_{123})$ gives the same angle",
+    "up to multiples of $2\\pi$",
+    "the sum of the angles is simpler",
+    "the code comment says both are the same"
+   ],
+   "chapter": "k3",
+   "code": {
+    "file": "forwardkinematics.cpp",
+    "anchor": "alpha is the angle of the end effector x axis",
+    "lines": 17,
+    "mark": [
+     "which is the same as atan2"
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet A3, Mögliche Fragen"
+  },
+  {
+   "id": "A3-3",
+   "task": "A3",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Im Simulator ist aufrecht $\\alpha = 0$, bei euch $-\\frac{\\pi}{2}$. Widerspruch?",
+   "q_en": "In the simulator upright is $\\alpha = 0$, for you it is $-\\frac{\\pi}{2}$. Contradiction?",
+   "a_de": "Nein, das sind zwei Frames. Teil A rechnet in Fig. 1 ($y$ nach unten), der Simulator hat $y$ nach oben und zählt $\\alpha$ ab der Senkrechten. Teil C benutzt nur die Werte des Simulators.",
+   "a_en": "No, these are two frames. Part A works in Fig. 1 ($y$ down), the simulator has $y$ up and counts $\\alpha$ from the vertical. Part C only uses the values of the simulator.",
+   "keywords_de": [
+    "kein Widerspruch: zwei verschiedene Frames",
+    "Teil A: Fig. 1, $y$ nach unten",
+    "Simulator: $y$ nach oben, $\\alpha$ ab der Senkrechten",
+    "Teil C benutzt nur Werte des Simulators"
+   ],
+   "keywords_en": [
+    "no contradiction: two different frames",
+    "part A: Fig. 1, $y$ down",
+    "simulator: $y$ up, $\\alpha$ counted from the vertical",
+    "part C only uses simulator values"
+   ],
+   "chapter": "k3",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet A3, Mögliche Fragen",
+   "scene": {
+    "model": "sim",
+    "q": [
+     0,
+     0,
+     0
+    ],
+    "frames": [
+     "sim"
+    ]
+   }
+  },
+  {
+   "id": "A3-kurz",
+   "task": "A3",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Wie kommt ihr von $ {}^0_ET$ auf $F(q) = (x, y, \\alpha)$ (A3)?",
+   "q_en": "How do you get from $ {}^0_ET$ to $F(q) = (x, y, \\alpha)$ (A3)?",
+   "a_de": "Position aus der letzten Spalte, Winkel aus der ersten Spalte der Rotation: $(s_{123}, -c_{123})$ mit $(\\cos\\alpha, \\sin\\alpha)$ verglichen gibt $\\alpha = q_1 + q_2 + q_3 - \\frac{\\pi}{2}$. In der Nullstellung zeigt die Hand nach oben, und „oben“ ist in Fig. 1 $-\\frac{\\pi}{2}$, weil $y_0$ nach unten zeigt.",
+   "a_en": "Position from the last column, angle from the first column of the rotation: comparing $(s_{123}, -c_{123})$ with $(\\cos\\alpha, \\sin\\alpha)$ gives $\\alpha = q_1 + q_2 + q_3 - \\frac{\\pi}{2}$. In the zero configuration the end effector points up, and “up” is $-\\frac{\\pi}{2}$ in Fig. 1, because $y_0$ points down.",
+   "keywords_de": [
+    "Position aus der letzten Spalte",
+    "Winkel aus der ersten Spalte der Rotation",
+    "$\\alpha = q_1 + q_2 + q_3 - \\frac{\\pi}{2}$",
+    "Nullstellung: Hand oben = $-\\frac{\\pi}{2}$, weil $y_0$ nach unten zeigt"
+   ],
+   "keywords_en": [
+    "position from the last column",
+    "angle from the first column of the rotation",
+    "$\\alpha = q_1 + q_2 + q_3 - \\frac{\\pi}{2}$",
+    "zero configuration: up = $-\\frac{\\pi}{2}$, because $y_0$ points down"
+   ],
+   "chapter": "k3",
+   "code": {
+    "file": "forwardkinematics.cpp",
+    "anchor": "void ForwardKinematicsPuma2D::computeF()",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Spickzettel / Cheat Sheet A3, Kurz gesagt",
+   "scene": {
+    "model": "sheet",
+    "q": [
+     0,
+     0,
+     0
+    ],
+    "frames": [
+     "0",
+     "E"
+    ]
+   }
+  },
+  {
+   "id": "A4-1",
+   "task": "A4",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Was bedeutet eine Spalte von $J$?",
+   "q_en": "What does one column of $J$ mean?",
+   "a_de": "Wie sich $x$, $y$ und $\\alpha$ bewegen, wenn sich <i>nur</i> dieses Gelenk dreht ($\\dot x = J\\,\\dot q$). $J$ ist die Linearisierung der Vorwärtskinematik in der aktuellen Stellung (Tutorial).",
+   "a_en": "How $x$, $y$ and $\\alpha$ move when <i>only</i> this joint turns ($\\dot x = J\\,\\dot q$). $J$ is the linearisation of the forward kinematics in the current configuration (tutorial).",
+   "keywords_de": [
+    "Bewegung von $x$, $y$, $\\alpha$, wenn nur dieses Gelenk dreht",
+    "$\\dot x = J\\,\\dot q$",
+    "Linearisierung der Vorwärtskinematik in der aktuellen Stellung (Tutorial)"
+   ],
+   "keywords_en": [
+    "motion of $x$, $y$, $\\alpha$ when only this joint turns",
+    "$\\dot x = J\\,\\dot q$",
+    "linearisation of the forward kinematics in the current configuration (tutorial)"
+   ],
+   "chapter": "k4",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet A4, Mögliche Fragen",
+   "scene": {
+    "model": "sheet",
+    "q": [
+     0.3,
+     0.6,
+     -0.7
+    ],
+    "jacobian": true
+   }
+  },
+  {
+   "id": "A4-2",
+   "task": "A4",
+   "part": "A",
+   "kind": "warum",
+   "q_de": "Warum ist die letzte Zeile von $J$ gleich $(1, 1, 1)$?",
+   "q_en": "Why is the last row of $J$ equal to $(1, 1, 1)$?",
+   "a_de": "$\\alpha$ ist die Summe der drei Gelenkwinkel (minus eine Konstante). Jedes Gelenk dreht die Hand eins zu eins mit.",
+   "a_en": "$\\alpha$ is the sum of the three joint angles (minus a constant). Every joint turns the end effector one to one.",
+   "keywords_de": [
+    "$\\alpha = q_1 + q_2 + q_3 - \\frac{\\pi}{2}$",
+    "Ableitung nach jedem Gelenkwinkel ist 1",
+    "jedes Gelenk dreht die Hand eins zu eins mit"
+   ],
+   "keywords_en": [
+    "$\\alpha = q_1 + q_2 + q_3 - \\frac{\\pi}{2}$",
+    "derivative with respect to every joint angle is 1",
+    "every joint turns the end effector one to one"
+   ],
+   "chapter": "k4",
+   "code": {
+    "file": "forwardkinematics.cpp",
+    "anchor": "void ForwardKinematicsPuma2D::computeJ()",
+    "lines": null,
+    "mark": [
+     "J[2][0] = 1.0;",
+     "J[2][1] = 1.0;",
+     "J[2][2] = 1.0;"
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet A4, Mögliche Fragen"
+  },
+  {
+   "id": "A4-kurz",
+   "task": "A4",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Wie habt ihr die Jacobi-Matrix (A4) bestimmt?",
+   "q_en": "How did you get the Jacobian (A4)?",
+   "a_de": "Wir haben $F$ einfach nach jedem Gelenkwinkel abgeleitet, $J_{ij} = \\partial F_i / \\partial q_j$. $q_1$ steckt in jedem Term, $q_2$ nur in den Termen mit 12 und 123, $q_3$ nur in 123, deshalb werden die Spalten nach rechts kürzer. Jede Spalte sagt, wie sich die Hand bewegt, wenn nur ein Gelenk dreht.",
+   "a_en": "We simply took the derivative of $F$ with respect to each joint angle, $J_{ij} = \\partial F_i / \\partial q_j$. $q_1$ is in every term, $q_2$ only in the terms with 12 and 123, $q_3$ only in 123, that is why the columns get shorter from left to right. Each column says how the end effector moves when only one joint turns.",
+   "keywords_de": [
+    "$J_{ij} = \\partial F_i / \\partial q_j$",
+    "$q_1$ in jedem Term, $q_2$ nur in 12 und 123, $q_3$ nur in 123",
+    "Spalten werden nach rechts kürzer",
+    "jede Spalte: Bewegung der Hand, wenn nur ein Gelenk dreht"
+   ],
+   "keywords_en": [
+    "$J_{ij} = \\partial F_i / \\partial q_j$",
+    "$q_1$ in every term, $q_2$ only in 12 and 123, $q_3$ only in 123",
+    "columns get shorter from left to right",
+    "each column: motion of the end effector when only one joint turns"
+   ],
+   "chapter": "k4",
+   "code": {
+    "file": "forwardkinematics.cpp",
+    "anchor": "void ForwardKinematicsPuma2D::computeJ()",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Spickzettel / Cheat Sheet A4, Kurz gesagt",
+   "scene": {
+    "model": "sheet",
+    "q": [
+     0,
+     0,
+     0
+    ],
+    "jacobian": true
+   }
+  },
+  {
+   "id": "A5-1",
+   "task": "A5",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Woran erkennt man in der Skizze eine Singularität?",
+   "q_en": "How do you see a singularity in the sketch?",
+   "a_de": "An den Richtungen der Pfeile. Zeigen alle in dieselbe Richtung (parallel), kann man aus ihnen keine Bewegung in die andere Richtung zusammensetzen.",
+   "a_en": "From the directions of the arrows. If they all point in the same direction (parallel), you cannot combine them into a motion in the other direction.",
+   "keywords_de": [
+    "an den Richtungen der Pfeile (Spalten von $J$)",
+    "alle parallel: keine Bewegung in die andere Richtung möglich",
+    "verschiedene Richtungen: steuerbar"
+   ],
+   "keywords_en": [
+    "from the directions of the arrows (columns of $J$)",
+    "all parallel: no motion in the other direction possible",
+    "different directions: controllable"
+   ],
+   "chapter": "k4",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet A5, Mögliche Fragen",
+   "scene": {
+    "model": "sheet",
+    "q": [
+     -1.5707963267948966,
+     1.5707963267948966,
+     0
+    ],
+    "jacobian": true
+   }
+  },
+  {
+   "id": "A5-2",
+   "task": "A5",
+   "part": "A",
+   "kind": "warum",
+   "q_de": "Warum ist Stellung ii nur „nahe an“ und iii „in“ der Singularität?",
+   "q_en": "Why is configuration ii only “close to” and iii “in” the singularity?",
+   "a_de": "In ii haben die Pfeile wegen $q_3 = 0.1$ noch einen kleinen Anteil entlang des Arms (0.01 m/rad), in iii ist er genau null. In ii geht die Bewegung also noch, aber nur mit sehr großen Gelenkgeschwindigkeiten. Das gilt für die Position. Mit Orientierung gerechnet ist auch ii schon singulär: $\\det J = -L_1 L_2\\, c_2 = 0$, weil $q_2 = \\frac{\\pi}{2}$. So steht es auch im Bericht.",
+   "a_en": "In ii the arrows still have a small part along the arm because of $q_3 = 0.1$ (0.01 m/rad), in iii it is exactly zero. So in ii the motion is still possible, but only with very large joint velocities. This is for the position. With the orientation included ii is already singular as well: $\\det J = -L_1 L_2\\, c_2 = 0$, because $q_2 = \\frac{\\pi}{2}$. The report says the same.",
+   "keywords_de": [
+    "ii: kleiner Anteil entlang des Arms wegen $q_3 = 0.1$ (0.01 m/rad)",
+    "iii: Anteil genau null",
+    "ii: nur mit sehr großen Gelenkgeschwindigkeiten",
+    "mit Orientierung: $\\det J = -L_1 L_2 c_2 = 0$, ii auch singulär"
+   ],
+   "keywords_en": [
+    "ii: small part along the arm because of $q_3 = 0.1$ (0.01 m/rad)",
+    "iii: exactly zero",
+    "ii: only with very large joint velocities",
+    "with orientation: $\\det J = -L_1 L_2 c_2 = 0$, ii singular as well"
+   ],
+   "chapter": "k4",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet A5, Mögliche Fragen und grauer Kasten (det J)",
+   "scene": {
+    "model": "sheet",
+    "q": [
+     -1.5707963267948966,
+     1.5707963267948966,
+     0.1
+    ],
+    "ghost": [
+     -1.5707963267948966,
+     1.5707963267948966,
+     0
+    ],
+    "jacobian": true
+   }
+  },
+  {
+   "id": "A5-3",
+   "task": "A5",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Was passiert in der Nähe einer Singularität?",
+   "q_en": "What happens close to a singularity?",
+   "a_de": "Eine kleine Bewegung im Arbeitsraum braucht eine riesige Bewegung im Gelenkraum (Tutorial T5). Das sieht man auch im Bonus: Wo $|\\det J|$ klein ist, wird der Fehler größer.",
+   "a_en": "A small motion in operational space needs a huge motion in joint space (tutorial T5). We also see it in the bonus: where $|\\det J|$ is small, the error gets larger.",
+   "keywords_de": [
+    "kleine Bewegung im Arbeitsraum braucht riesige Bewegung im Gelenkraum",
+    "Tutorial T5",
+    "Bonus: wo $|\\det J|$ klein ist, wird der Fehler größer"
+   ],
+   "keywords_en": [
+    "a small motion in operational space needs a huge motion in joint space",
+    "tutorial T5",
+    "bonus: where $|\\det J|$ is small, the error gets larger"
+   ],
+   "chapter": "k4",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet A5, Mögliche Fragen",
+   "scene": {
+    "model": "sheet",
+    "q": [
+     -1.5707963267948966,
+     1.5707963267948966,
+     0.1
+    ],
+    "jacobian": true
+   }
+  },
+  {
+   "id": "A5-kurz",
+   "task": "A5",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Fasse A5 zusammen: Wie steht es um die drei Stellungen i, ii und iii?",
+   "q_en": "Summarise A5: what about the three configurations i, ii and iii?",
+   "a_de": "i ist voll steuerbar: Pfeil 1 und 2 zeigen in verschiedene Richtungen, Gelenk 3 stellt die Orientierung. ii ist nahe an einer Singularität: Arm fast gestreckt, alle Pfeile fast parallel, entlang des Arms nur 0.01 m/rad. iii ist in einer Singularität: Arm ganz gestreckt, alle Pfeile genau parallel, ein Freiheitsgrad fehlt. Kurz: verschiedene Richtungen = steuerbar, fast parallel = nahe an einer Singularität, genau parallel = Singularität.",
+   "a_en": "i is fully controllable: arrows 1 and 2 point in different directions, joint 3 sets the orientation. ii is close to a singularity: arm almost stretched out, all arrows almost parallel, along the arm only 0.01 m/rad. iii is in a singularity: arm fully stretched out, all arrows exactly parallel, one degree of freedom is lost. In short: different directions = controllable, almost parallel = close to a singularity, exactly parallel = singularity.",
+   "keywords_de": [
+    "i: voll steuerbar (Pfeile in verschiedene Richtungen)",
+    "ii: nahe an einer Singularität (fast parallel, 0.01 m/rad entlang des Arms)",
+    "iii: in einer Singularität (genau parallel, ein Freiheitsgrad fehlt)",
+    "Regel: verschieden / fast parallel / genau parallel"
+   ],
+   "keywords_en": [
+    "i: fully controllable (arrows in different directions)",
+    "ii: close to a singularity (almost parallel, 0.01 m/rad along the arm)",
+    "iii: in a singularity (exactly parallel, one degree of freedom lost)",
+    "rule: different / almost parallel / exactly parallel"
+   ],
+   "chapter": "k4",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet A5, Kurz gesagt und Stichpunkte i–iii",
+   "scene": {
+    "model": "sheet",
+    "q": [
+     0,
+     0,
+     -1.5707963267948966
+    ],
+    "jacobian": true
+   }
+  },
+  {
+   "id": "B1-1",
+   "task": "B1",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Wann ist die Geschwindigkeit am Via-Punkt null, wann der Mittelwert?",
+   "q_en": "When is the via velocity zero, when is it the average?",
+   "a_de": "Pro Gelenk: Wechselt die Richtung (Gelenk 2 geht erst hoch, dann runter), ist sie 0. Sonst der Mittelwert der beiden Durchschnittsgeschwindigkeiten (Gelenk 1: $-0.31$ rad/s). Gelenk 3 bewegt sich nicht, also 0.",
+   "a_en": "Per joint: if the direction changes (joint 2 first goes up, then down), it is 0. Otherwise the average of the two average velocities (joint 1: $-0.31$ rad/s). Joint 3 does not move, so 0.",
+   "keywords_de": [
+    "Heuristik pro Gelenk (Blatt, Craig)",
+    "Richtungswechsel: 0 (Gelenk 2)",
+    "sonst Mittelwert der Durchschnittsgeschwindigkeiten (Gelenk 1: $-0.31$ rad/s)",
+    "Gelenk 3 bewegt sich nicht: 0"
+   ],
+   "keywords_en": [
+    "heuristic per joint (sheet, Craig)",
+    "direction change: 0 (joint 2)",
+    "otherwise average of the two average velocities (joint 1: $-0.31$ rad/s)",
+    "joint 3 does not move: 0"
+   ],
+   "chapter": "k5",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet B1, Mögliche Fragen"
+  },
+  {
+   "id": "B1-2",
+   "task": "B1",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Warum kubische Splines und nicht linear?",
+   "q_en": "Why cubic splines and not linear?",
+   "a_de": "Bei linearer Interpolation springt die Geschwindigkeit am Anfang und am Ende, das hieße unendliche Beschleunigung (Tutorial). Mit kubischen Splines kann man die Geschwindigkeit an beiden Enden vorgeben, dadurch ist sie auch am Via-Punkt stetig.",
+   "a_en": "With linear interpolation the velocity jumps at the start and at the end, which would mean infinite acceleration (tutorial). With cubic splines we can set the velocity at both ends, so it is also continuous at the via point.",
+   "keywords_de": [
+    "linear: Geschwindigkeit springt am Anfang und am Ende",
+    "Sprung = unendliche Beschleunigung (Tutorial)",
+    "kubisch: Geschwindigkeit an beiden Enden vorgebbar",
+    "dadurch stetig am Via-Punkt"
+   ],
+   "keywords_en": [
+    "linear: velocity jumps at start and end",
+    "jump = infinite acceleration (tutorial)",
+    "cubic: velocity can be set at both ends",
+    "so continuous at the via point"
+   ],
+   "chapter": "k5",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet B1, Mögliche Fragen"
+  },
+  {
+   "id": "B1-3",
+   "task": "B1",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Im Blatt heißen die Parameter $a_1 \\ldots a_4$, im Code $a_0 \\ldots a_3$. Warum?",
+   "q_en": "The sheet calls the parameters $a_1 \\ldots a_4$, the code $a_0 \\ldots a_3$. Why?",
+   "a_de": "Dasselbe, nur um eins verschoben. B1 nutzt die Schreibweise des Blatts, B2 die des <code>CubicSpline</code>-Structs.",
+   "a_en": "Same thing, only shifted by one. B1 uses the notation of the sheet, B2 the one of the <code>CubicSpline</code> struct.",
+   "keywords_de": [
+    "dasselbe, nur um eins verschoben",
+    "B1: Schreibweise des Blatts ($a_1 \\ldots a_4$)",
+    "B2: <code>CubicSpline</code>-Struct ($a_0 \\ldots a_3$)"
+   ],
+   "keywords_en": [
+    "same thing, only shifted by one",
+    "B1: notation of the sheet ($a_1 \\ldots a_4$)",
+    "B2: <code>CubicSpline</code> struct ($a_0 \\ldots a_3$)"
+   ],
+   "chapter": "k5",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "struct CubicSpline {",
+    "lines": null,
+    "mark": [
+     "PrVector a0, a1, a2, a3;"
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet B1, Mögliche Fragen"
+  },
+  {
+   "id": "B1-kurz",
+   "task": "B1",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Erkläre kurz, wie ihr die Splines in B1 berechnet habt.",
+   "q_en": "Explain briefly how you computed the splines in B1.",
+   "a_de": "Zwei Splines pro Gelenk ($q_a \\to q_b$ und $q_b \\to q_c$, je $T = 2.5$ s), die am Via-Punkt mit derselben Geschwindigkeit aneinanderhängen. Vier Bedingungen (Start- und Endwinkel, Start- und Endgeschwindigkeit) für vier Parameter, Lösung aus dem Tutorial. Annahme: Start und Ende in Ruhe. Die Geschwindigkeit am Via-Punkt kommt aus der Heuristik: Richtungswechsel 0, sonst Mittelwert.",
+   "a_en": "Two splines per joint ($q_a \\to q_b$ and $q_b \\to q_c$, each $T = 2.5$ s) that are joined at the via point with the same velocity. Four conditions (start and end angle, start and end velocity) for four parameters, solution from the tutorial. Assumption: start and end at rest. The velocity at the via point comes from the heuristic: direction change 0, otherwise the average.",
+   "keywords_de": [
+    "zwei Splines pro Gelenk, je $T = 2.5$ s",
+    "vier Bedingungen für vier Parameter (Tutorial)",
+    "Start und Ende in Ruhe (Annahme)",
+    "Via-Geschwindigkeit aus der Heuristik: Richtungswechsel 0, sonst Mittelwert"
+   ],
+   "keywords_en": [
+    "two splines per joint, each $T = 2.5$ s",
+    "four conditions for four parameters (tutorial)",
+    "start and end at rest (assumption)",
+    "via velocity from the heuristic: direction change 0, otherwise the average"
+   ],
+   "chapter": "k5",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet B1, Kurz gesagt"
+  },
+  {
+   "id": "B2-1",
+   "task": "B2",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Woher kommen die zwei Grenzen für $t_f$?",
+   "q_en": "Where do the two limits for $t_f$ come from?",
+   "a_de": "Aus den Ableitungen des Splines. Die Geschwindigkeit ist eine Parabel mit Maximum bei $t_f/2$: $\\frac{3|\\Delta q|}{2t_f}$. Die Beschleunigung ist eine Gerade mit Maximum bei $t = 0$: $\\frac{6|\\Delta q|}{t_f^2}$. Beides $\\le$ Grenze setzen und nach $t_f$ auflösen: $t_f \\ge \\frac{3|\\Delta q|}{2\\dot q_{\\max}}$ und $t_f \\ge \\sqrt{\\frac{6|\\Delta q|}{\\ddot q_{\\max}}}$.",
+   "a_en": "From the derivatives of the spline. The velocity is a parabola with its maximum at $t_f/2$: $\\frac{3|\\Delta q|}{2t_f}$. The acceleration is a straight line with its maximum at $t = 0$: $\\frac{6|\\Delta q|}{t_f^2}$. Set both $\\le$ the limit and solve for $t_f$: $t_f \\ge \\frac{3|\\Delta q|}{2\\dot q_{\\max}}$ and $t_f \\ge \\sqrt{\\frac{6|\\Delta q|}{\\ddot q_{\\max}}}$.",
+   "keywords_de": [
+    "aus den Ableitungen des Splines",
+    "Geschwindigkeit: Parabel, Maximum bei $t_f/2$: $\\frac{3|\\Delta q|}{2t_f}$",
+    "Beschleunigung: Gerade, Maximum bei $t = 0$: $\\frac{6|\\Delta q|}{t_f^2}$",
+    "beides $\\le$ Grenze, nach $t_f$ auflösen"
+   ],
+   "keywords_en": [
+    "from the derivatives of the spline",
+    "velocity: parabola, maximum at $t_f/2$: $\\frac{3|\\Delta q|}{2t_f}$",
+    "acceleration: straight line, maximum at $t = 0$: $\\frac{6|\\Delta q|}{t_f^2}$",
+    "set both $\\le$ the limit, solve for $t_f$"
+   ],
+   "chapter": "k6",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "double computeTf(GlobalVariables& gv)",
+    "lines": null,
+    "mark": [
+     "double tf_velocity",
+     "double tf_acceleration"
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet B2, Mögliche Fragen"
+  },
+  {
+   "id": "B2-2",
+   "task": "B2",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Warum das Maximum über alle Gelenke? Warum kommen alle Gelenke gleichzeitig an?",
+   "q_en": "Why the maximum over all joints? Why do all joints arrive at the same time?",
+   "a_de": "Jedes Gelenk muss seine Grenzen einhalten, also bestimmt das langsamste Gelenk die Dauer. Alle Splines haben dasselbe $t_0$ und $t_f$ und sind bei $t_f$ genau am Ziel, deshalb kommen alle gleichzeitig an (verlangt in B2c). Die anderen Gelenke bleiben dabei unter ihren Grenzen.",
+   "a_en": "Every joint has to stay within its limits, so the slowest joint decides the duration. All splines have the same $t_0$ and $t_f$ and are exactly at the goal at $t_f$, so all joints arrive together (required in B2c). The other joints stay below their limits.",
+   "keywords_de": [
+    "jedes Gelenk muss seine Grenzen einhalten",
+    "das langsamste Gelenk bestimmt die Dauer",
+    "alle Splines: dasselbe $t_0$ und $t_f$, bei $t_f$ genau am Ziel (B2c)",
+    "die anderen Gelenke bleiben unter ihren Grenzen"
+   ],
+   "keywords_en": [
+    "every joint has to stay within its limits",
+    "the slowest joint decides the duration",
+    "all splines: same $t_0$ and $t_f$, exactly at the goal at $t_f$ (B2c)",
+    "the other joints stay below their limits"
+   ],
+   "chapter": "k6",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "double computeTf(GlobalVariables& gv)",
+    "lines": null,
+    "mark": [
+     "tf = max(tf, max(tf_velocity, tf_acceleration));"
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet B2, Mögliche Fragen"
+  },
+  {
+   "id": "B2-3",
+   "task": "B2",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Was passiert nach $t_f$?",
+   "q_en": "What happens after $t_f$?",
+   "a_de": "Der Regler schaltet auf Float ($\\tau = G$), wie im Blatt verlangt. Float gleicht nur die Schwerkraft aus, ohne Positions- und Geschwindigkeitsterm. Es zieht den Arm also nicht zum Ziel und bremst nicht aktiv. Bei uns bleibt der Arm trotzdem stehen, weil der Spline mit Geschwindigkeit 0 endet und die Reibung den Rest stoppt. Der kleine Fehler vom Ende bleibt.",
+   "a_en": "The controller switches to float ($\\tau = G$), as the sheet asks. Float only compensates gravity, it has no position and no velocity term. So it does not pull the arm to the goal and does not actively brake. Our arm still stays, because the spline ends with zero velocity and friction stops the rest. The small error from the end stays.",
+   "keywords_de": [
+    "Float: $\\tau = G$ (Blatt)",
+    "kein Positions- und Geschwindigkeitsterm: zieht nicht zum Ziel, bremst nicht aktiv",
+    "Spline endet mit Geschwindigkeit 0, Reibung stoppt den Rest",
+    "der kleine Endfehler bleibt"
+   ],
+   "keywords_en": [
+    "float: $\\tau = G$ (sheet)",
+    "no position and no velocity term: does not pull to the goal, does not actively brake",
+    "spline ends with zero velocity, friction stops the rest",
+    "the small error from the end stays"
+   ],
+   "chapter": "k6",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void followSpline(GlobalVariables& gv)",
+    "lines": null,
+    "mark": [
+     "double t = min(gv.curTime - spline.t0, spline.tf);",
+     [
+      85,
+      88
+     ]
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet B2, Mögliche Fragen"
+  },
+  {
+   "id": "B2-4",
+   "task": "B2",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Warum dürfen die Gains in A2 viel höher sein als in A1?",
+   "q_en": "Why can the gains in A2 be much higher than in A1?",
+   "a_de": "In A1 sprang der Sollwert um 0.17 rad ($10^\\circ$), der Fehler war am Anfang groß und damit auch das Drehmoment. Hier ändert sich $q_d$ langsam und springt nicht, der Fehler bleibt klein. Deshalb bleibt auch $\\tau$ mit großem $k_p$ unter der Grenze.",
+   "a_en": "In A1 the desired angle jumped by 0.17 rad ($10^\\circ$), the error was large at the start and so was the torque. Here $q_d$ changes slowly and does not jump, the error stays small. So $\\tau$ stays below the limit even with a large $k_p$.",
+   "keywords_de": [
+    "A1: Sollwert sprang um 0.17 rad ($10^\\circ$)",
+    "dort großer Anfangsfehler, großes Drehmoment",
+    "hier ändert sich $q_d$ langsam, kein Sprung",
+    "Fehler bleibt klein, $\\tau$ bleibt unter der Grenze"
+   ],
+   "keywords_en": [
+    "A1: desired angle jumped by 0.17 rad ($10^\\circ$)",
+    "there: large initial error, large torque",
+    "here $q_d$ changes slowly, no jump",
+    "error stays small, $\\tau$ stays below the limit"
+   ],
+   "chapter": "k6",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet B2, Mögliche Fragen"
+  },
+  {
+   "id": "B2-5",
+   "task": "B2",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Warum $\\dot q - \\dot q_d$ im D-Term statt nur $\\dot q$ wie in A1?",
+   "q_en": "Why $\\dot q - \\dot q_d$ in the D term instead of only $\\dot q$ as in A1?",
+   "a_de": "Das Blatt verlangt, auch die Soll-Geschwindigkeit zu verfolgen. Der Arm soll sich ja bewegen. Mit nur $-k_v\\dot q$ würde der D-Term die gewollte Bewegung bremsen, mit $\\dot q - \\dot q_d$ dämpft er nur die Abweichung.",
+   "a_en": "The sheet asks to track the desired velocity as well. The arm is supposed to move. With only $-k_v\\dot q$ the D term would brake the wanted motion, with $\\dot q - \\dot q_d$ it only damps the deviation.",
+   "keywords_de": [
+    "Blatt: auch die Soll-Geschwindigkeit verfolgen",
+    "der Arm soll sich bewegen",
+    "nur $-k_v\\dot q$ bremst die gewollte Bewegung",
+    "$\\dot q - \\dot q_d$ dämpft nur die Abweichung"
+   ],
+   "keywords_en": [
+    "sheet: track the desired velocity as well",
+    "the arm is supposed to move",
+    "only $-k_v\\dot q$ brakes the wanted motion",
+    "$\\dot q - \\dot q_d$ only damps the deviation"
+   ],
+   "chapter": "k6",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void followSpline(GlobalVariables& gv)",
+    "lines": null,
+    "mark": [
+     "gv.tau = -gv.kp * (gv.q - gv.qd) - gv.kv * (gv.dq - gv.dqd) + gv.G;"
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet B2, Mögliche Fragen"
+  },
+  {
+   "id": "B2-herl",
+   "task": "B2",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Leite $t_f$ aus den Grenzen $\\dot q_{\\max}$ und $\\ddot q_{\\max}$ her.",
+   "q_en": "Derive $t_f$ from the limits $\\dot q_{\\max}$ and $\\ddot q_{\\max}$.",
+   "a_de": "Mit $\\Delta q = q_d - q(t_0)$ ist $a_0 = q(t_0)$, $a_1 = 0$, $a_2 = \\frac{3}{t_f^2}\\Delta q$, $a_3 = -\\frac{2}{t_f^3}\\Delta q$. Ableiten: $\\dot q_d(t) = \\frac{6\\Delta q}{t_f^2}t - \\frac{6\\Delta q}{t_f^3}t^2$, $\\ddot q_d(t) = \\frac{6\\Delta q}{t_f^2} - \\frac{12\\Delta q}{t_f^3}t$. Die Geschwindigkeit ist eine Parabel, maximal bei $t = t_f/2$: $\\frac{3|\\Delta q|}{2t_f} \\le \\dot q_{\\max}$. Die Beschleunigung ist eine Gerade, maximal am Anfang und am Ende: $\\frac{6|\\Delta q|}{t_f^2} \\le \\ddot q_{\\max}$. Also $t_f \\ge \\frac{3|\\Delta q|}{2\\dot q_{\\max}}$ und $t_f \\ge \\sqrt{\\frac{6|\\Delta q|}{\\ddot q_{\\max}}}$, $t_f$ = größter Wert über alle Gelenke. Für proj1: $t_f = 2.47$ s (Beschleunigungsgrenze von Gelenk 3).",
+   "a_en": "With $\\Delta q = q_d - q(t_0)$: $a_0 = q(t_0)$, $a_1 = 0$, $a_2 = \\frac{3}{t_f^2}\\Delta q$, $a_3 = -\\frac{2}{t_f^3}\\Delta q$. Derivatives: $\\dot q_d(t) = \\frac{6\\Delta q}{t_f^2}t - \\frac{6\\Delta q}{t_f^3}t^2$, $\\ddot q_d(t) = \\frac{6\\Delta q}{t_f^2} - \\frac{12\\Delta q}{t_f^3}t$. The velocity is a parabola, largest at $t = t_f/2$: $\\frac{3|\\Delta q|}{2t_f} \\le \\dot q_{\\max}$. The acceleration is a straight line, largest at the start and at the end: $\\frac{6|\\Delta q|}{t_f^2} \\le \\ddot q_{\\max}$. So $t_f \\ge \\frac{3|\\Delta q|}{2\\dot q_{\\max}}$ and $t_f \\ge \\sqrt{\\frac{6|\\Delta q|}{\\ddot q_{\\max}}}$, $t_f$ = largest value over all joints. For proj1: $t_f = 2.47$ s (acceleration limit of joint 3).",
+   "keywords_de": [
+    "Spline-Koeffizienten: $a_1 = 0$, $a_2 = \\frac{3\\Delta q}{t_f^2}$, $a_3 = -\\frac{2\\Delta q}{t_f^3}$",
+    "Geschwindigkeit: Parabel, Maximum bei $t_f/2$",
+    "Beschleunigung: Gerade, Maximum bei $t = 0$",
+    "$t_f \\ge \\frac{3|\\Delta q|}{2\\dot q_{\\max}}$, $t_f \\ge \\sqrt{\\frac{6|\\Delta q|}{\\ddot q_{\\max}}}$, Maximum über alle Gelenke",
+    "proj1: 2.47 s (Gelenk 3, Beschleunigung)"
+   ],
+   "keywords_en": [
+    "spline coefficients: $a_1 = 0$, $a_2 = \\frac{3\\Delta q}{t_f^2}$, $a_3 = -\\frac{2\\Delta q}{t_f^3}$",
+    "velocity: parabola, maximum at $t_f/2$",
+    "acceleration: straight line, maximum at $t = 0$",
+    "$t_f \\ge \\frac{3|\\Delta q|}{2\\dot q_{\\max}}$, $t_f \\ge \\sqrt{\\frac{6|\\Delta q|}{\\ddot q_{\\max}}}$, maximum over all joints",
+    "proj1: 2.47 s (joint 3, acceleration)"
+   ],
+   "chapter": "k6",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "double computeTf(GlobalVariables& gv)",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Spickzettel / Cheat Sheet B2, Herleitung (wichtig)"
+  },
+  {
+   "id": "B2-kurz",
+   "task": "B2",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Erkläre kurz, wie euer Regler in B2 (njtrack, proj1) arbeitet.",
+   "q_en": "Explain briefly how your controller in B2 (njtrack, proj1) works.",
+   "a_de": "Wir rechnen beim Start einen kubischen Spline pro Gelenk, alle mit derselben Dauer $t_f$. $t_f$ ist so gewählt, dass kein Gelenk zu schnell wird oder zu stark beschleunigt. Ein PD-Regler mit Schwerkraftkompensation, $\\tau = -k_p(q - q_d) - k_v(\\dot q - \\dot q_d) + G$, folgt dem Spline, danach hält Float den Arm.",
+   "a_en": "At the start we compute one cubic spline per joint, all with the same duration $t_f$. $t_f$ is chosen so that no joint gets too fast or accelerates too much. A PD controller with gravity compensation, $\\tau = -k_p(q - q_d) - k_v(\\dot q - \\dot q_d) + G$, follows the spline, afterwards float holds the arm.",
+   "keywords_de": [
+    "beim Start: ein kubischer Spline pro Gelenk",
+    "gleiche Dauer $t_f$ für alle Gelenke",
+    "$t_f$ aus den Grenzen für Geschwindigkeit und Beschleunigung",
+    "PD-Regler mit $G$: $\\tau = -k_p(q - q_d) - k_v(\\dot q - \\dot q_d) + G$",
+    "nach $t_f$: Float"
+   ],
+   "keywords_en": [
+    "at the start: one cubic spline per joint",
+    "same duration $t_f$ for all joints",
+    "$t_f$ from the velocity and acceleration limits",
+    "PD controller with $G$: $\\tau = -k_p(q - q_d) - k_v(\\dot q - \\dot q_d) + G$",
+    "after $t_f$: float"
+   ],
+   "chapter": "k6",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void followSpline(GlobalVariables& gv)",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Spickzettel / Cheat Sheet B2, Kurz gesagt",
+   "scene": {
+    "model": "sheet",
+    "q": "PROJ1_GOAL"
+   }
+  },
+  {
+   "id": "C1-1",
+   "task": "C1",
+   "part": "C",
+   "kind": "erklaeren",
+   "q_de": "In welche Richtung läuft der Kreis?",
+   "q_en": "In which direction does the circle go?",
+   "a_de": "Positives $\\beta$ dreht um die $z$-Achse des Simulators, $z$ zeigt aus dem Bildschirm heraus. Auf dem Bildschirm also <b>gegen den Uhrzeigersinn</b>, vom Startpunkt rechts erst nach oben (wie der Pfeil in Fig. 3). Schaut man in die positive $z$-Richtung, ist es im Uhrzeigersinn, so steht es im Blatt.",
+   "a_en": "A positive $\\beta$ turns about the $z$ axis of the simulator, $z$ points out of the screen. So on the screen it is <b>counter-clockwise</b>, from the start point on the right first upwards (like the arrow in Fig. 3). Looking into the positive $z$ direction it is clockwise, which is how the sheet says it.",
+   "keywords_de": [
+    "positives $\\beta$: Drehung um $z$ des Simulators, $z$ aus dem Bildschirm heraus",
+    "auf dem Bildschirm gegen den Uhrzeigersinn",
+    "vom Startpunkt rechts zuerst nach oben (Pfeil in Fig. 3)",
+    "in positive $z$-Richtung geschaut: im Uhrzeigersinn (Blatt)"
+   ],
+   "keywords_en": [
+    "positive $\\beta$: rotation about $z$ of the simulator, $z$ out of the screen",
+    "counter-clockwise on the screen",
+    "from the start point on the right first upwards (arrow in Fig. 3)",
+    "looking into positive $z$: clockwise (sheet)"
+   ],
+   "chapter": "k7",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void setCircleTarget(GlobalVariables& gv, double beta, double dbeta)",
+    "lines": null,
+    "mark": [
+     "gv.xd[0] =",
+     "gv.xd[1] ="
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet C1, Mögliche Fragen"
+  },
+  {
+   "id": "C1-2",
+   "task": "C1",
+   "part": "C",
+   "kind": "warum",
+   "q_de": "Warum gebt ihr auch $\\dot x_d$ vor?",
+   "q_en": "Why do you also give $\\dot x_d$?",
+   "a_de": "Der Regler hat einen D-Term auf $\\dot x - \\dot x_d$. Ohne $\\dot x_d$ würde er die Bewegung entlang des Kreises bremsen. $\\dot x_d$ kommt aus der Ableitung von $x_d$ nach der Zeit (Kettenregel).",
+   "a_en": "The controller has a D term on $\\dot x - \\dot x_d$. Without $\\dot x_d$ it would brake the motion along the circle. $\\dot x_d$ is the time derivative of $x_d$ (chain rule).",
+   "keywords_de": [
+    "D-Term auf $\\dot x - \\dot x_d$",
+    "ohne $\\dot x_d$ bremst er die Bewegung entlang des Kreises",
+    "$\\dot x_d$ = Ableitung von $x_d$ nach der Zeit (Kettenregel)"
+   ],
+   "keywords_en": [
+    "D term on $\\dot x - \\dot x_d$",
+    "without $\\dot x_d$ it brakes the motion along the circle",
+    "$\\dot x_d$ = time derivative of $x_d$ (chain rule)"
+   ],
+   "chapter": "k7",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void setCircleTarget(GlobalVariables& gv, double beta, double dbeta)",
+    "lines": null,
+    "mark": [
+     "gv.dxd[0] =",
+     "gv.dxd[1] ="
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet C1, Mögliche Fragen und Herleitung Kreisbahn"
+  },
+  {
+   "id": "C1-3",
+   "task": "C1",
+   "part": "C",
+   "kind": "erklaeren",
+   "q_de": "Wie kommt der Arm zum Startpunkt des Kreises?",
+   "q_en": "How does the arm get to the start point of the circle?",
+   "a_de": "Mit <code>proj1</code>. Dessen Zielwinkel liegen genau am Kreisstart (beobachtet: $x \\approx (0.80, 0.35, 0)$ nach proj1). Die Aufnahme haben wir erst danach gestartet, wie im Blatt verlangt.",
+   "a_en": "With <code>proj1</code>. Its goal angles are exactly at the circle start (observed: $x \\approx (0.80, 0.35, 0)$ after proj1). We started the recording only after that, as the sheet asks.",
+   "keywords_de": [
+    "mit proj1",
+    "Zielwinkel von proj1 liegen am Kreisstart: $x \\approx (0.80, 0.35, 0)$ (beobachtet)",
+    "Aufnahme erst danach gestartet (Blatt)"
+   ],
+   "keywords_en": [
+    "with proj1",
+    "proj1 goal angles are at the circle start: $x \\approx (0.80, 0.35, 0)$ (observed)",
+    "recording started only afterwards (sheet)"
+   ],
+   "chapter": "k7",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void initProj1Control(GlobalVariables& gv)",
+    "lines": null,
+    "mark": [
+     "gv.qd[0] = toRad(5.5);",
+     "gv.qd[1] = toRad(55.4);",
+     "gv.qd[2] = toRad(-60.8);"
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet C1, Mögliche Fragen"
+  },
+  {
+   "id": "C1-herl",
+   "task": "C1",
+   "part": "C",
+   "kind": "erklaeren",
+   "q_de": "Leite die Kreisbahn her: $x_d(\\beta)$, $\\beta(t)$ und $\\dot x_d$.",
+   "q_en": "Derive the circle trajectory: $x_d(\\beta)$, $\\beta(t)$ and $\\dot x_d$.",
+   "a_de": "Position auf dem Kreis über den Winkel $\\beta$, gemessen am Mittelpunkt $x_c = (0.6, 0.35)$ m, ab dem Startpunkt. Punkt auf dem Kreis = Mittelpunkt + $r(\\cos\\beta, \\sin\\beta)$, $r = 0.2$ m, Orientierung bleibt 0: $x_d = (0.6 + r\\cos\\beta,\\ 0.35 + r\\sin\\beta,\\ 0)$, $\\beta(t) = \\dot\\beta\\,(t - t_{start})$ mit $\\dot\\beta = \\frac{2\\pi}{5}$ rad/s. Ableiten nach der Zeit (Kettenregel): $\\dot x_d = (-r\\dot\\beta\\sin\\beta,\\ r\\dot\\beta\\cos\\beta,\\ 0)$. Checks: $\\beta = 0$ gibt $(0.8, 0.35)$, den Startpunkt aus dem Blatt. Eine Runde dauert $2\\pi/\\dot\\beta = 5$ s, Bahngeschwindigkeit $r\\dot\\beta = 0.25$ m/s.",
+   "a_en": "Position on the circle via the angle $\\beta$, measured at the center $x_c = (0.6, 0.35)$ m, starting from the start point. Point on the circle = center + $r(\\cos\\beta, \\sin\\beta)$, $r = 0.2$ m, orientation stays 0: $x_d = (0.6 + r\\cos\\beta,\\ 0.35 + r\\sin\\beta,\\ 0)$, $\\beta(t) = \\dot\\beta\\,(t - t_{start})$ with $\\dot\\beta = \\frac{2\\pi}{5}$ rad/s. Time derivative (chain rule): $\\dot x_d = (-r\\dot\\beta\\sin\\beta,\\ r\\dot\\beta\\cos\\beta,\\ 0)$. Checks: $\\beta = 0$ gives $(0.8, 0.35)$, the start point from the sheet. One circle takes $2\\pi/\\dot\\beta = 5$ s, path speed $r\\dot\\beta = 0.25$ m/s.",
+   "keywords_de": [
+    "$x_d = x_c + r(\\cos\\beta, \\sin\\beta)$, $\\alpha_d = 0$",
+    "$\\beta(t) = \\dot\\beta\\,(t - t_{start})$, $\\dot\\beta = \\frac{2\\pi}{5}$",
+    "$\\dot x_d = (-r\\dot\\beta\\sin\\beta,\\ r\\dot\\beta\\cos\\beta,\\ 0)$ (Kettenregel)",
+    "Check: $\\beta = 0$ ist $(0.8, 0.35)$",
+    "5 s pro Runde, 0.25 m/s"
+   ],
+   "keywords_en": [
+    "$x_d = x_c + r(\\cos\\beta, \\sin\\beta)$, $\\alpha_d = 0$",
+    "$\\beta(t) = \\dot\\beta\\,(t - t_{start})$, $\\dot\\beta = \\frac{2\\pi}{5}$",
+    "$\\dot x_d = (-r\\dot\\beta\\sin\\beta,\\ r\\dot\\beta\\cos\\beta,\\ 0)$ (chain rule)",
+    "check: $\\beta = 0$ is $(0.8, 0.35)$",
+    "5 s per circle, 0.25 m/s"
+   ],
+   "chapter": "k7",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void setCircleTarget(GlobalVariables& gv, double beta, double dbeta)",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Spickzettel / Cheat Sheet C1, Herleitung (wichtig)"
+  },
+  {
+   "id": "C1-kurz",
+   "task": "C1",
+   "part": "C",
+   "kind": "erklaeren",
+   "q_de": "Erkläre kurz, wie ihr den Kreis in C1 (proj2) vorgebt.",
+   "q_en": "Explain briefly how you define the circle in C1 (proj2).",
+   "a_de": "Wir beschreiben den Kreis über einen Winkel $\\beta$, der linear mit der Zeit wächst, $\\beta = \\dot\\beta\\,(t - t_{start})$. Daraus folgen die Soll-Position $x_d$ und, durch Ableiten, die Soll-Geschwindigkeit $\\dot x_d$. <code>initProj2Control</code> merkt sich die Startzeit, <code>setCircleTarget</code> schreibt <code>gv.xd</code> und <code>gv.dxd</code>.",
+   "a_en": "We describe the circle with an angle $\\beta$ that grows linearly with time, $\\beta = \\dot\\beta\\,(t - t_{start})$. From it we get the desired position $x_d$ and, by taking the derivative, the desired velocity $\\dot x_d$. <code>initProj2Control</code> stores the start time, <code>setCircleTarget</code> writes <code>gv.xd</code> and <code>gv.dxd</code>.",
+   "keywords_de": [
+    "Winkel $\\beta$ wächst linear mit der Zeit",
+    "Soll-Position $x_d$ aus $\\beta$",
+    "Soll-Geschwindigkeit $\\dot x_d$ durch Ableiten",
+    "Startzeit in initProj2Control, Sollwerte in setCircleTarget"
+   ],
+   "keywords_en": [
+    "angle $\\beta$ grows linearly with time",
+    "desired position $x_d$ from $\\beta$",
+    "desired velocity $\\dot x_d$ by taking the derivative",
+    "start time in initProj2Control, targets in setCircleTarget"
+   ],
+   "chapter": "k7",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void proj2Control(GlobalVariables& gv)",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Spickzettel / Cheat Sheet C1, Kurz gesagt"
+  },
+  {
+   "id": "C2-1",
+   "task": "C2",
+   "part": "C",
+   "kind": "warum",
+   "q_de": "Warum braucht ihr keine inverse Kinematik?",
+   "q_en": "Why do you not need inverse kinematics?",
+   "a_de": "Wir brauchen nie $q_d$. Der Fehler wird im Arbeitsraum gerechnet und über $J^T$ direkt in Drehmomente umgerechnet. Das Blatt sagt selbst, dass man damit die inverse Kinematik umgeht.",
+   "a_en": "We never need $q_d$. The error is computed in operational space and turned into torques directly with $J^T$. The sheet itself says that this avoids the inverse kinematics.",
+   "keywords_de": [
+    "nie $q_d$ nötig",
+    "Fehler wird im Arbeitsraum gerechnet",
+    "über $J^T$ direkt in Drehmomente",
+    "Blatt: umgeht die inverse Kinematik"
+   ],
+   "keywords_en": [
+    "never need $q_d$",
+    "error is computed in operational space",
+    "turned into torques directly with $J^T$",
+    "sheet: avoids the inverse kinematics"
+   ],
+   "chapter": "k7",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void operationalSpaceControl(GlobalVariables& gv)",
+    "lines": null,
+    "mark": [
+     "PrVector F ="
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet C2, Mögliche Fragen"
+  },
+  {
+   "id": "C2-2",
+   "task": "C2",
+   "part": "C",
+   "kind": "erklaeren",
+   "q_de": "Was macht $J^T$ in eurem Regler?",
+   "q_en": "What does $J^T$ do in your controller?",
+   "a_de": "Es rechnet eine Kraft (und ein Moment) an der Hand in Gelenkmomente um. Zeile $j$ von $J^T$ ist Spalte $j$ von $J$, also die Richtung, in die Gelenk $j$ die Hand bewegt. Jedes Gelenk bekommt den Anteil der Kraft, der in seine Bewegungsrichtung zeigt.",
+   "a_en": "It turns a force (and a torque) at the end effector into joint torques. Row $j$ of $J^T$ is column $j$ of $J$, so the direction in which joint $j$ moves the end effector. Every joint gets the part of the force that points in its direction of motion.",
+   "keywords_de": [
+    "Kraft (und Moment) an der Hand → Gelenkmomente",
+    "Zeile $j$ von $J^T$ = Spalte $j$ von $J$",
+    "Richtung, in die Gelenk $j$ die Hand bewegt",
+    "jedes Gelenk bekommt den Anteil der Kraft in seiner Bewegungsrichtung"
+   ],
+   "keywords_en": [
+    "force (and torque) at the end effector → joint torques",
+    "row $j$ of $J^T$ = column $j$ of $J$",
+    "direction in which joint $j$ moves the end effector",
+    "every joint gets the part of the force in its direction of motion"
+   ],
+   "chapter": "k7",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void operationalSpaceControl(GlobalVariables& gv)",
+    "lines": null,
+    "mark": [
+     "gv.tau = gv.Jtranspose * F + gv.G;"
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet C2, Mögliche Fragen",
+   "scene": {
+    "model": "sheet",
+    "q": [
+     0.3,
+     0.6,
+     -0.7
+    ],
+    "jacobian": true
+   }
+  },
+  {
+   "id": "C2-3",
+   "task": "C2",
+   "part": "C",
+   "kind": "warum",
+   "q_de": "Warum nehmt ihr die Jacobi-Matrix des Simulators und nicht eure aus Teil A?",
+   "q_en": "Why do you use the Jacobian of the simulator and not your own from part A?",
+   "a_de": "Das Blatt verlangt es, sie ist im Simulatorframe (wie <code>gv.x</code>), und wir dürfen nur <code>control.cpp</code> abgeben. Unsere aus Teil A ist im Frame von Fig. 1.",
+   "a_en": "The sheet asks for it, it is in the simulator frame (like <code>gv.x</code>), and we may only hand in <code>control.cpp</code>. Ours from part A is in the frame of Fig. 1.",
+   "keywords_de": [
+    "das Blatt verlangt es (gv.Jtranspose)",
+    "im Simulatorframe, wie gv.x",
+    "nur control.cpp wird abgegeben",
+    "unsere aus Teil A ist im Frame von Fig. 1"
+   ],
+   "keywords_en": [
+    "the sheet asks for it (gv.Jtranspose)",
+    "in the simulator frame, like gv.x",
+    "only control.cpp is handed in",
+    "ours from part A is in the frame of Fig. 1"
+   ],
+   "chapter": "k7",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void operationalSpaceControl(GlobalVariables& gv)",
+    "lines": null,
+    "mark": [
+     "gv.tau = gv.Jtranspose * F + gv.G;"
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet C2, Mögliche Fragen"
+  },
+  {
+   "id": "C2-kurz",
+   "task": "C2",
+   "part": "C",
+   "kind": "erklaeren",
+   "q_de": "Erkläre euren Regler im Arbeitsraum (C2) in wenigen Sätzen.",
+   "q_en": "Explain your operational space controller (C2) in a few sentences.",
+   "a_de": "$F = -k_p(x - x_d) - k_v(\\dot x - \\dot x_d)$ und $\\tau = J^T(q)\\,F + G(q)$. Erst eine Kraft am Endeffektor (Feder und Dämpfer zwischen $x$ und $x_d$), die dritte Komponente ist ein Moment für die Orientierung. Dann mit der transponierten Jacobi-Matrix in Gelenkmomente umrechnen und die Schwerkraft dazu (Vorlesung). Wir rechnen den Fehler direkt in $x$, $y$, $\\alpha$, also brauchen wir keine inverse Kinematik.",
+   "a_en": "$F = -k_p(x - x_d) - k_v(\\dot x - \\dot x_d)$ and $\\tau = J^T(q)\\,F + G(q)$. First a force at the end effector (spring and damper between $x$ and $x_d$), the third entry is a torque for the orientation. Then turn it into joint torques with the transposed Jacobian and add gravity (lecture). We compute the error directly in $x$, $y$, $\\alpha$, so we need no inverse kinematics.",
+   "keywords_de": [
+    "$F = -k_p(x - x_d) - k_v(\\dot x - \\dot x_d)$",
+    "Feder und Dämpfer zwischen $x$ und $x_d$, dritte Komponente = Moment für die Orientierung",
+    "$\\tau = J^T F + G$ (Vorlesung)",
+    "Fehler direkt in $x$, $y$, $\\alpha$: keine inverse Kinematik"
+   ],
+   "keywords_en": [
+    "$F = -k_p(x - x_d) - k_v(\\dot x - \\dot x_d)$",
+    "spring and damper between $x$ and $x_d$, third entry = torque for the orientation",
+    "$\\tau = J^T F + G$ (lecture)",
+    "error directly in $x$, $y$, $\\alpha$: no inverse kinematics"
+   ],
+   "chapter": "k7",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void operationalSpaceControl(GlobalVariables& gv)",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Spickzettel / Cheat Sheet C2, Kurz gesagt und Regelgesetz"
+  },
+  {
+   "id": "C3-1",
+   "task": "C3",
+   "part": "C",
+   "kind": "erklaeren",
+   "q_de": "Wie ändert sich der Fehler mit $k_p$?",
+   "q_en": "How does the error change with $k_p$?",
+   "a_de": "Ungefähr $\\propto 1/k_p$: RMS $47 \\to 26 \\to 14 \\to 7$ mm bei $k_p = 1000 \\to 8000$. Die Form bleibt, die Kurve wird nur kleiner. Unsere Erklärung: Der Regler ist eine Feder zwischen $x$ und $x_d$. Für die Bewegung auf dem Kreis braucht der Arm eine bestimmte Kraft, und eine Feder mit Steifigkeit $k_p$ muss dafür um $e = F/k_p$ gedehnt werden.",
+   "a_en": "Roughly $\\propto 1/k_p$: RMS $47 \\to 26 \\to 14 \\to 7$ mm for $k_p = 1000 \\to 8000$. The shape stays, the curve only gets smaller. Our explanation: the controller is a spring between $x$ and $x_d$. To move along the circle the arm needs a certain force, and a spring with stiffness $k_p$ has to be stretched by $e = F/k_p$ to give this force.",
+   "keywords_de": [
+    "ungefähr $\\propto 1/k_p$: doppeltes $k_p$, halber Fehler",
+    "RMS 47 → 26 → 14 → 7 mm bei $k_p$ 1000 → 8000",
+    "Form der Kurve bleibt, sie wird nur kleiner",
+    "Erklärung: Feder, $e = F/k_p$"
+   ],
+   "keywords_en": [
+    "roughly $\\propto 1/k_p$: double $k_p$, half the error",
+    "RMS 47 → 26 → 14 → 7 mm for $k_p$ 1000 → 8000",
+    "the shape stays, the curve only gets smaller",
+    "explanation: spring, $e = F/k_p$"
+   ],
+   "chapter": "k7",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet C3, Mögliche Fragen und Text C3"
+  },
+  {
+   "id": "C3-2",
+   "task": "C3",
+   "part": "C",
+   "kind": "erklaeren",
+   "q_de": "Was begrenzt $k_p$ und $k_v$?",
+   "q_en": "What limits $k_p$ and $k_v$?",
+   "a_de": "Die Drehmomentgrenzen, vor allem an Gelenk 1: $k_p = 12000$ gibt 5 mm, aber 146 Nm an Gelenk 1, zu knapp an 156.4 Nm. $k_v$ haben wir mit $k_p$ erhöht, damit nichts schwingt; zu kleines $k_v$ lässt die Hand schwingen. Viel größeres $k_v$ geht auch nicht: $k_v = 500$ gibt durch den Geschwindigkeitssprung 168 Nm.",
+   "a_en": "The torque limits, mainly at joint 1: $k_p = 12000$ gives 5 mm, but 146 Nm at joint 1, too close to 156.4 Nm. We increased $k_v$ together with $k_p$ so that nothing oscillates; a $k_v$ that is too small makes the end effector oscillate. A much larger $k_v$ does not work either: $k_v = 500$ gives 168 Nm because of the velocity jump.",
+   "keywords_de": [
+    "Drehmomentgrenzen, vor allem Gelenk 1 (156.4 Nm)",
+    "$k_p = 12000$: 5 mm, aber 146 Nm",
+    "zu kleines $k_v$: Hand schwingt",
+    "$k_v = 500$: 168 Nm durch den Geschwindigkeitssprung"
+   ],
+   "keywords_en": [
+    "torque limits, mainly joint 1 (156.4 Nm)",
+    "$k_p = 12000$: 5 mm, but 146 Nm",
+    "$k_v$ too small: end effector oscillates",
+    "$k_v = 500$: 168 Nm because of the velocity jump"
+   ],
+   "chapter": "k7",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet C3, Mögliche Fragen und Text C3 (Grenzen)"
+  },
+  {
+   "id": "C3-3",
+   "task": "C3",
+   "part": "C",
+   "kind": "warum",
+   "q_de": "Warum ist die größte Drehmomentspitze bei proj2 genau am Start?",
+   "q_en": "Why is the largest torque peak of proj2 right at the start?",
+   "a_de": "Die Soll-Geschwindigkeit springt von 0 auf 0.25 m/s, der Arm steht noch. Der D-Term sieht einen großen Fehler $\\dot x - \\dot x_d$ und erzeugt eine große Kraft. Im $x$-$y$-Plot verlässt die Hand kurz nach dem Start den Kreis. Das behebt C4.",
+   "a_en": "The desired velocity jumps from 0 to 0.25 m/s while the arm still stands. The D term sees a large error $\\dot x - \\dot x_d$ and produces a large force. In the $x$-$y$ plot the end effector leaves the circle a bit right after the start. C4 fixes this.",
+   "keywords_de": [
+    "$\\dot x_d$ springt von 0 auf 0.25 m/s",
+    "der Arm steht noch",
+    "D-Term sieht großen Fehler $\\dot x - \\dot x_d$, große Kraft",
+    "C4 (Parabolic Blends) behebt das"
+   ],
+   "keywords_en": [
+    "$\\dot x_d$ jumps from 0 to 0.25 m/s",
+    "the arm still stands",
+    "D term sees a large error $\\dot x - \\dot x_d$, large force",
+    "C4 (parabolic blends) fixes this"
+   ],
+   "chapter": "k7",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet C3, Mögliche Fragen"
+  },
+  {
+   "id": "C3-kurz",
+   "task": "C3",
+   "part": "C",
+   "kind": "erklaeren",
+   "q_de": "Wie habt ihr die Gains für proj2 gewählt, und was kam heraus?",
+   "q_en": "How did you choose the gains for proj2, and what was the result?",
+   "a_de": "$k_p = 8000/8000/200$, $k_v = 280/280/10$ für $(x, y, \\alpha)$. Je steifer die Feder $k_p$, desto kleiner der Fehler, ungefähr $\\propto 1/k_p$. Die Grenze ist das Drehmoment an Gelenk 1. Ergebnis: Positionsfehler immer unter 11 mm, Orientierung unter 0.03 rad, Spitzen 116 / 38 / 1 Nm (Grenzen 156.4 / 89.4 / 20.1).",
+   "a_en": "$k_p = 8000/8000/200$, $k_v = 280/280/10$ for $(x, y, \\alpha)$. The stiffer the spring $k_p$, the smaller the error, roughly $\\propto 1/k_p$. The limit is the torque at joint 1. Result: position error always below 11 mm, orientation below 0.03 rad, peaks 116 / 38 / 1 Nm (limits 156.4 / 89.4 / 20.1).",
+   "keywords_de": [
+    "$k_p = 8000/8000/200$, $k_v = 280/280/10$",
+    "Fehler $\\propto 1/k_p$",
+    "Grenze: Drehmoment an Gelenk 1",
+    "Fehler unter 11 mm, Orientierung unter 0.03 rad, Spitze 116 Nm"
+   ],
+   "keywords_en": [
+    "$k_p = 8000/8000/200$, $k_v = 280/280/10$",
+    "error $\\propto 1/k_p$",
+    "limit: torque at joint 1",
+    "error below 11 mm, orientation below 0.03 rad, peak 116 Nm"
+   ],
+   "chapter": "k7",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet C3, Kurz gesagt und Ergebnis C3"
+  },
+  {
+   "id": "C4-1",
+   "task": "C4",
+   "part": "C",
+   "kind": "warum",
+   "q_de": "Warum Parabolic Blends?",
+   "q_en": "Why parabolic blends?",
+   "a_de": "In proj2 springt die Soll-Geschwindigkeit beim Start (und beim Stoppen). Mit begrenzter Beschleunigung steigt sie linear an, es gibt keinen Sprung und keine Drehmomentspitze mehr: max. 68 Nm an Gelenk 1 statt 116 Nm bei proj2.",
+   "a_en": "In proj2 the desired velocity jumps at the start (and when stopping). With limited acceleration it rises linearly, there is no jump and no torque peak any more: max. 68 Nm at joint 1 instead of 116 Nm with proj2.",
+   "keywords_de": [
+    "proj2: Soll-Geschwindigkeit springt beim Start (und Stoppen)",
+    "begrenzte Beschleunigung: Geschwindigkeit steigt linear an",
+    "kein Sprung, keine Drehmomentspitze",
+    "68 Nm statt 116 Nm an Gelenk 1"
+   ],
+   "keywords_en": [
+    "proj2: desired velocity jumps at the start (and when stopping)",
+    "limited acceleration: velocity rises linearly",
+    "no jump, no torque peak",
+    "68 Nm instead of 116 Nm at joint 1"
+   ],
+   "chapter": "k8",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet C4, Mögliche Fragen und Ergebnis C4"
+  },
+  {
+   "id": "C4-2",
+   "task": "C4",
+   "part": "C",
+   "kind": "erklaeren",
+   "q_de": "Wie kommt ihr auf $t_b$ und $t_f$?",
+   "q_en": "How do you get $t_b$ and $t_f$?",
+   "a_de": "$t_b$: Am Ende des Blends muss die Geschwindigkeit $\\frac{2\\pi}{5}$ sein, also $t_b \\cdot \\frac{2\\pi}{25} = \\frac{2\\pi}{5}$, $t_b = 5$ s. $t_f$: Jeder Blend schafft $\\frac12\\ddot\\beta t_b^2 = \\pi$, für den linearen Teil bleiben $6\\pi - 2\\pi = 4\\pi$, das sind 10 s, zusammen $t_f = 5 + 10 + 5 = 20$ s.",
+   "a_en": "$t_b$: at the end of the blend the velocity has to be $\\frac{2\\pi}{5}$, so $t_b \\cdot \\frac{2\\pi}{25} = \\frac{2\\pi}{5}$, $t_b = 5$ s. $t_f$: each blend covers $\\frac12\\ddot\\beta t_b^2 = \\pi$, $6\\pi - 2\\pi = 4\\pi$ are left for the linear part, that is 10 s, in total $t_f = 5 + 10 + 5 = 20$ s.",
+   "keywords_de": [
+    "$t_b\\,\\ddot\\beta = \\dot\\beta$ (Hinweis im Blatt)",
+    "$t_b = \\frac{2\\pi/5}{2\\pi/25} = 5$ s",
+    "jeder Blend: $\\frac12\\ddot\\beta t_b^2 = \\pi$",
+    "linearer Teil $4\\pi$: 10 s, $t_f = 20$ s"
+   ],
+   "keywords_en": [
+    "$t_b\\,\\ddot\\beta = \\dot\\beta$ (hint in the sheet)",
+    "$t_b = \\frac{2\\pi/5}{2\\pi/25} = 5$ s",
+    "each blend: $\\frac12\\ddot\\beta t_b^2 = \\pi$",
+    "linear part $4\\pi$: 10 s, $t_f = 20$ s"
+   ],
+   "chapter": "k8",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void proj3Control(GlobalVariables& gv)",
+    "lines": null,
+    "mark": [
+     "double tb = vel / acc;",
+     "double tf = CIRCLE_TOTAL_ANGLE / vel + tb;"
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet C4, Mögliche Fragen"
+  },
+  {
+   "id": "C4-3",
+   "task": "C4",
+   "part": "C",
+   "kind": "erklaeren",
+   "q_de": "Wird die Beschleunigungsgrenze bei proj3 eingehalten?",
+   "q_en": "Is the acceleration limit kept in proj3?",
+   "a_de": "Ja. In den Blends ist $|\\ddot\\beta| = \\frac{2\\pi}{25}$, genau an der Grenze, im linearen Teil ist sie 0.",
+   "a_en": "Yes. In the blends $|\\ddot\\beta| = \\frac{2\\pi}{25}$, exactly at the limit, in the linear part it is 0.",
+   "keywords_de": [
+    "ja",
+    "in den Blends $|\\ddot\\beta| = \\frac{2\\pi}{25}$, genau an der Grenze",
+    "im linearen Teil 0"
+   ],
+   "keywords_en": [
+    "yes",
+    "in the blends $|\\ddot\\beta| = \\frac{2\\pi}{25}$, exactly at the limit",
+    "0 in the linear part"
+   ],
+   "chapter": "k8",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet C4, Mögliche Fragen"
+  },
+  {
+   "id": "C4-herl",
+   "task": "C4",
+   "part": "C",
+   "kind": "erklaeren",
+   "q_de": "Schreib $\\beta(t)$ und $\\dot\\beta(t)$ für proj3 stückweise auf.",
+   "q_en": "Write down $\\beta(t)$ and $\\dot\\beta(t)$ for proj3 piece by piece.",
+   "a_de": "Drei Teile plus Halten: für $0 \\le t < t_b$: $\\beta = \\frac12\\ddot\\beta t^2$, $\\dot\\beta = \\ddot\\beta t$; für $t_b \\le t < t_f - t_b$: $\\beta = \\frac12\\ddot\\beta t_b^2 + \\dot\\beta(t - t_b)$, $\\dot\\beta$ konstant $\\frac{2\\pi}{5}$; für $t_f - t_b \\le t < t_f$: $\\beta = \\beta_f - \\frac12\\ddot\\beta(t_f - t)^2$, $\\dot\\beta = \\ddot\\beta(t_f - t)$; danach $\\beta = \\beta_f = 6\\pi$, $\\dot\\beta = 0$. Der zweite Blend ist der erste gespiegelt, rückwärts vom Ende gezählt. Übergänge stetig: bei $t_b$ ist $\\beta = \\pi$, bei 15 s ist $\\beta = 5\\pi$, die Geschwindigkeit passt jeweils. $\\beta$ und $\\dot\\beta$ gehen in <code>setCircleTarget</code>, Regler wie in C2.",
+   "a_en": "Three parts plus holding: for $0 \\le t < t_b$: $\\beta = \\frac12\\ddot\\beta t^2$, $\\dot\\beta = \\ddot\\beta t$; for $t_b \\le t < t_f - t_b$: $\\beta = \\frac12\\ddot\\beta t_b^2 + \\dot\\beta(t - t_b)$, $\\dot\\beta$ constant $\\frac{2\\pi}{5}$; for $t_f - t_b \\le t < t_f$: $\\beta = \\beta_f - \\frac12\\ddot\\beta(t_f - t)^2$, $\\dot\\beta = \\ddot\\beta(t_f - t)$; afterwards $\\beta = \\beta_f = 6\\pi$, $\\dot\\beta = 0$. The second blend is the first one mirrored, counted backwards from the end. The transitions are continuous: at $t_b$ $\\beta = \\pi$, at 15 s $\\beta = 5\\pi$, and the velocity fits as well. $\\beta$ and $\\dot\\beta$ go into <code>setCircleTarget</code>, controller as in C2.",
+   "keywords_de": [
+    "Blend 1: $\\beta = \\frac12\\ddot\\beta t^2$, $\\dot\\beta = \\ddot\\beta t$",
+    "linear: $\\dot\\beta = \\frac{2\\pi}{5}$",
+    "Blend 2: $\\beta_f - \\frac12\\ddot\\beta(t_f - t)^2$ (gespiegelt)",
+    "danach halten: $\\beta = 6\\pi$, $\\dot\\beta = 0$",
+    "stetig: $\\pi$ bei 5 s, $5\\pi$ bei 15 s"
+   ],
+   "keywords_en": [
+    "blend 1: $\\beta = \\frac12\\ddot\\beta t^2$, $\\dot\\beta = \\ddot\\beta t$",
+    "linear: $\\dot\\beta = \\frac{2\\pi}{5}$",
+    "blend 2: $\\beta_f - \\frac12\\ddot\\beta(t_f - t)^2$ (mirrored)",
+    "then hold: $\\beta = 6\\pi$, $\\dot\\beta = 0$",
+    "continuous: $\\pi$ at 5 s, $5\\pi$ at 15 s"
+   ],
+   "chapter": "k8",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void proj3Control(GlobalVariables& gv)",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Spickzettel / Cheat Sheet C4, Herleitung (wichtig)"
+  },
+  {
+   "id": "C4-kurz",
+   "task": "C4",
+   "part": "C",
+   "kind": "erklaeren",
+   "q_de": "Erkläre kurz, was proj3 (C4) anders macht als proj2.",
+   "q_en": "Explain briefly what proj3 (C4) does differently from proj2.",
+   "a_de": "Statt sofort mit voller Geschwindigkeit loszufahren, beschleunigt $\\beta$ 5 s lang gleichmäßig, fährt 10 s konstant und bremst 5 s. So springt die Soll-Geschwindigkeit nie, und die Drehmomentspitze am Start ist weg (68 statt 116 Nm). Nach 20 s hält die Hand den Endpunkt, das ist wieder der Startpunkt $(0.8, 0.35)$.",
+   "a_en": "Instead of starting at full speed, $\\beta$ accelerates evenly for 5 s, moves at constant speed for 10 s and brakes for 5 s. So the desired velocity never jumps, and the torque peak at the start is gone (68 instead of 116 Nm). After 20 s the end effector holds the end point, which is the start point $(0.8, 0.35)$ again.",
+   "keywords_de": [
+    "5 s gleichmäßig beschleunigen, 10 s konstant, 5 s bremsen",
+    "Soll-Geschwindigkeit springt nie",
+    "keine Drehmomentspitze am Start (68 statt 116 Nm)",
+    "nach 20 s Endpunkt halten = Startpunkt $(0.8, 0.35)$"
+   ],
+   "keywords_en": [
+    "accelerate evenly for 5 s, constant for 10 s, brake for 5 s",
+    "the desired velocity never jumps",
+    "no torque peak at the start (68 instead of 116 Nm)",
+    "after 20 s hold the end point = start point $(0.8, 0.35)$"
+   ],
+   "chapter": "k8",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet C4, Kurz gesagt und Ergebnis C4"
+  },
+  {
+   "id": "C5-1",
+   "task": "C5",
+   "part": "C",
+   "kind": "erklaeren",
+   "q_de": "Welche Bahnen sind leicht, welche schwer, und warum?",
+   "q_en": "Which paths are easy, which are hard, and why?",
+   "a_de": "Leicht: glatte Bahnen wie der Kreis, die Geschwindigkeit ändert ihre Richtung langsam. Schwer: Sprünge in der Geschwindigkeit, also die Wendepunkte der Linie ($-0.25 \\to +0.25$ m/s) und die Ecken des Quadrats (Vierteldrehung). Dafür bräuchte man unendliche Beschleunigung, der Arm schießt über, und der D-Term gibt eine Spitze. Auf den geraden Stücken sind Linie und Quadrat so gut wie der Kreis. Derselbe Effekt wie proj2 gegen proj3.",
+   "a_en": "Easy: smooth paths like the circle, the velocity changes its direction slowly. Hard: jumps in the velocity, so the turning points of the line ($-0.25 \\to +0.25$ m/s) and the corners of the square (quarter turn). These would need infinite acceleration, the arm overshoots, and the D term gives a peak. On the straight parts line and square are as good as the circle. Same effect as proj2 vs. proj3.",
+   "keywords_de": [
+    "leicht: glatte Bahnen wie der Kreis",
+    "schwer: Sprünge in der Geschwindigkeit (Wendepunkte der Linie $-0.25 \\to +0.25$ m/s, Ecken des Quadrats)",
+    "Sprung bräuchte unendliche Beschleunigung: Überschießen, Spitze vom D-Term",
+    "gerade Stücke so gut wie der Kreis; derselbe Effekt wie proj2 gegen proj3"
+   ],
+   "keywords_en": [
+    "easy: smooth paths like the circle",
+    "hard: jumps in the velocity (turning points of the line $-0.25 \\to +0.25$ m/s, corners of the square)",
+    "a jump would need infinite acceleration: overshoot, peak from the D term",
+    "straight parts as good as the circle; same effect as proj2 vs. proj3"
+   ],
+   "chapter": "k9",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void setLineTarget(GlobalVariables& gv, double t)",
+    "lines": null,
+    "mark": [
+     "gv.dxd[0] = -PATH_SPEED;",
+     "gv.dxd[0] = PATH_SPEED;"
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet C5, Mögliche Fragen"
+  },
+  {
+   "id": "C5-2",
+   "task": "C5",
+   "part": "C",
+   "kind": "warum",
+   "q_de": "Warum stört Rauschen weniger als ein konstanter Fehler?",
+   "q_en": "Why does noise disturb less than a constant error?",
+   "a_de": "Rauschen ist im Mittel null und wechselt jeden Takt, der Arm mittelt es weg (der schwere Arm folgt so schnellen Änderungen nicht, den Rest korrigiert der Regler). Ein konstanter Fehler in $G$ zieht immer in dieselbe Richtung, das muss der P-Term mit einem bleibenden Fehler ausgleichen. Abstand zur normalen Fahrt: Rauschen im Mittel 0.7 mm, 80 % von $G$ im Mittel 2.6 mm.",
+   "a_en": "Noise is zero on average and changes every cycle, the arm averages it out (the heavy arm cannot follow such fast changes, and the controller corrects the rest). A constant error in $G$ always pulls in the same direction, and the P term has to make up for it with a steady error. Distance to the normal run: noise 0.7 mm on average, 80 % of $G$ 2.6 mm on average.",
+   "keywords_de": [
+    "Rauschen: im Mittel null, wechselt jeden Takt",
+    "der schwere Arm mittelt es weg, Regler korrigiert den Rest",
+    "konstanter Fehler in $G$: zieht immer in dieselbe Richtung",
+    "P-Term braucht einen bleibenden Fehler",
+    "0.7 mm gegen 2.6 mm im Mittel"
+   ],
+   "keywords_en": [
+    "noise: zero on average, changes every cycle",
+    "the heavy arm averages it out, the controller corrects the rest",
+    "constant error in $G$: always pulls in the same direction",
+    "the P term needs a steady error",
+    "0.7 mm vs. 2.6 mm on average"
+   ],
+   "chapter": "k9",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void nxtrackControl(GlobalVariables& gv)",
+    "lines": null,
+    "mark": [
+     "gv.tau[i] += NOISE_RATIO * gv.taumax[i] * randomUnit();"
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet C5, Mögliche Fragen und Ergebnisse C5 (b)"
+  },
+  {
+   "id": "C5-3",
+   "task": "C5",
+   "part": "C",
+   "kind": "erklaeren",
+   "q_de": "Ist das Verhalten im ganzen Arbeitsraum gleich?",
+   "q_en": "Is the behaviour the same in the whole workspace?",
+   "a_de": "Nein. Die Abweichung hängt von der Stellung ab: Mit dem $G$-Fehler schwankt sie entlang des Kreises zwischen 1.7 und 3.9 mm. Groß ist sie, wo $|\\det J|$ klein ist (0.10–0.12, näher an einer Singularität), klein, wo $|\\det J|$ groß ist (0.16–0.18). Unsere Erklärung: Über $\\tau = J^T F$ braucht der Regler nahe einer Singularität eine größere Kraft für dasselbe Moment, und größere Kraft heißt größerer Fehler. Außerdem hängt das fehlende Moment selbst von der Stellung ab.",
+   "a_en": "No. The deviation depends on the pose: with the $G$ error it changes along the circle between 1.7 and 3.9 mm. It is large where $|\\det J|$ is small (0.10–0.12, closer to a singularity), and small where $|\\det J|$ is large (0.16–0.18). Our explanation: through $\\tau = J^T F$ the controller needs a larger force for the same torque close to a singularity, and a larger force means a larger error. Also the missing torque itself depends on the pose.",
+   "keywords_de": [
+    "nein, abhängig von der Stellung",
+    "mit $G$-Fehler: 1.7 bis 3.9 mm entlang des Kreises",
+    "groß, wo $|\\det J|$ klein ist (0.10–0.12), klein, wo groß (0.16–0.18)",
+    "Erklärung: $\\tau = J^T F$, nahe Singularität größere Kraft nötig, größerer Fehler",
+    "fehlendes Moment hängt selbst von der Stellung ab"
+   ],
+   "keywords_en": [
+    "no, it depends on the pose",
+    "with $G$ error: 1.7 to 3.9 mm along the circle",
+    "large where $|\\det J|$ is small (0.10–0.12), small where it is large (0.16–0.18)",
+    "explanation: $\\tau = J^T F$, larger force needed close to a singularity, larger error",
+    "the missing torque itself depends on the pose"
+   ],
+   "chapter": "k9",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void ntrackControl(GlobalVariables& gv)",
+    "lines": null,
+    "mark": [
+     "gv.tau = gv.tau - gv.G * (1.0 - GRAVITY_COMPENSATION_RATIO);"
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet C5, Mögliche Fragen und Ergebnisse C5 (b)"
+  },
+  {
+   "id": "C5-kurz",
+   "task": "C5",
+   "part": "C",
+   "kind": "erklaeren",
+   "q_de": "Fasse euren Bonus (C5) kurz zusammen.",
+   "q_en": "Summarise your bonus (C5) briefly.",
+   "a_de": "Wir haben Regler der Vorlage benutzt, die sonst frei waren, so bleibt alles in <code>control.cpp</code>. Alle mit dem Regler aus C2, den Gains von proj2 und 0.25 m/s, Start am Kreisstart: <code>lineControl</code> (Linie hin und zurück), <code>xtrackControl</code> (Quadrat, Seite 0.2 m), <code>nxtrackControl</code> (Kreis + Rauschen $\\pm 10\\,\\%$ von $\\tau_{\\max}$), <code>ntrackControl</code> (Kreis mit nur 80 % von $G$). Kurz: Glatte Bahnen sind leicht, Sprünge in der Geschwindigkeit sind schwer. Rauschen mittelt sich weg, ein konstanter Modellfehler nicht, und wie stark er wirkt, hängt von der Stellung ab.",
+   "a_en": "We used controllers of the template that were free otherwise, so everything stays in <code>control.cpp</code>. All of them use the controller from C2, the gains of proj2 and 0.25 m/s, starting at the circle start: <code>lineControl</code> (line back and forth), <code>xtrackControl</code> (square, side 0.2 m), <code>nxtrackControl</code> (circle + noise $\\pm 10\\,\\%$ of $\\tau_{\\max}$), <code>ntrackControl</code> (circle with only 80 % of $G$). In short: smooth paths are easy, jumps in the velocity are hard. Noise averages out, a constant model error does not, and how strong it acts depends on the pose.",
+   "keywords_de": [
+    "freie Regler der Vorlage, alles in control.cpp",
+    "Regler aus C2, Gains von proj2, 0.25 m/s",
+    "Linie, Quadrat, Rauschen, 80 % von $G$",
+    "glatt leicht, Geschwindigkeitssprünge schwer",
+    "Rauschen mittelt sich weg, konstanter Fehler nicht, abhängig von der Stellung"
+   ],
+   "keywords_en": [
+    "free controllers of the template, everything in control.cpp",
+    "controller from C2, gains of proj2, 0.25 m/s",
+    "line, square, noise, 80 % of $G$",
+    "smooth is easy, velocity jumps are hard",
+    "noise averages out, a constant error does not, depends on the pose"
+   ],
+   "chapter": "k9",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet C5, Kurz gesagt und Liste der Bonus-Regler"
+  },
+  {
+   "id": "G-1",
+   "task": "Allgemein",
+   "part": "Allgemein",
+   "kind": "warum",
+   "q_de": "Warum C++98, kein <code>new</code>, nur statischer Speicher?",
+   "q_en": "Why C++98, no <code>new</code>, only static memory?",
+   "a_de": "Steht in den Coding-Regeln: Der Code soll auch auf dem echten Puma laufen, auf einem Echtzeit-PC mit QNX und 500 Hz Regeltakt. Deshalb z. B. die globale Variable <code>spline</code> statt dynamischem Speicher.",
+   "a_en": "It is in the coding rules: the code should also run on the real Puma, on a real-time PC with QNX and a 500 Hz control loop. That is why we use e.g. the global variable <code>spline</code> instead of dynamic memory.",
+   "keywords_de": [
+    "Coding-Regeln des Kurses",
+    "Code läuft auch auf dem echten Puma",
+    "Echtzeit-PC mit QNX, 500 Hz Regeltakt",
+    "deshalb globale Variable spline statt dynamischem Speicher"
+   ],
+   "keywords_en": [
+    "coding rules of the course",
+    "the code also runs on the real Puma",
+    "real-time PC with QNX, 500 Hz control loop",
+    "that is why the global variable spline instead of dynamic memory"
+   ],
+   "chapter": "k6",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "CubicSpline spline;",
+    "lines": 1,
+    "mark": []
+   },
+   "source": "Spickzettel / Cheat Sheet Allgemein, Mögliche Fragen"
+  },
+  {
+   "id": "G-2",
+   "task": "Allgemein",
+   "part": "Allgemein",
+   "kind": "warum",
+   "q_de": "Warum keine Ausgaben (<code>printf</code>/<code>cout</code>) im Code?",
+   "q_en": "Why no output (<code>printf</code>/<code>cout</code>) in the code?",
+   "a_de": "Ausgaben dauern zu lange und würden den Regeltakt stören. <code>PrintDebug</code> der Vorlage bleibt unverändert, es läuft nur auf den Befehl <code>pdebug</code>.",
+   "a_en": "Output takes too long and would disturb the control loop. <code>PrintDebug</code> of the template stays unchanged, it only runs on the command <code>pdebug</code>.",
+   "keywords_de": [
+    "Ausgaben dauern zu lange",
+    "würden den Regeltakt stören",
+    "PrintDebug der Vorlage bleibt unverändert",
+    "läuft nur auf den Befehl pdebug"
+   ],
+   "keywords_en": [
+    "output takes too long",
+    "would disturb the control loop",
+    "PrintDebug of the template stays unchanged",
+    "only runs on the command pdebug"
+   ],
+   "chapter": "k6",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void floatControl(GlobalVariables& gv)",
+    "lines": null,
+    "mark": [
+     "// PrintDebug(gv);"
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet Allgemein, Mögliche Fragen"
+  },
+  {
+   "id": "G-3",
+   "task": "Allgemein",
+   "part": "Allgemein",
+   "kind": "erklaeren",
+   "q_de": "Wo stehen die Gains?",
+   "q_en": "Where are the gains?",
+   "a_de": "Nie im Code, immer <code>gv.kp</code>/<code>gv.kv</code>. Gespeichert mit „Store gains“ in <code>gains_1.txt</code> (<code>_1</code> = 3-DOF-Modus), pro Regler ein Block: Anzahl Gelenke, $k_p$-Zeile, $k_v$-Zeile.",
+   "a_en": "Never in the code, always <code>gv.kp</code>/<code>gv.kv</code>. Saved with “Store gains” in <code>gains_1.txt</code> (<code>_1</code> = 3-DOF mode), one block per controller: number of joints, $k_p$ row, $k_v$ row.",
+   "keywords_de": [
+    "nie im Code, immer gv.kp / gv.kv",
+    "gespeichert mit „Store gains“ in gains_1.txt",
+    "_1 = 3-DOF-Modus",
+    "pro Regler ein Block: Anzahl Gelenke, $k_p$-Zeile, $k_v$-Zeile"
+   ],
+   "keywords_en": [
+    "never in the code, always gv.kp / gv.kv",
+    "saved with “Store gains” in gains_1.txt",
+    "_1 = 3-DOF mode",
+    "one block per controller: number of joints, $k_p$ row, $k_v$ row"
+   ],
+   "chapter": "k6",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void operationalSpaceControl(GlobalVariables& gv)",
+    "lines": null,
+    "mark": [
+     "PrVector F ="
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet Allgemein, Mögliche Fragen"
+  },
+  {
+   "id": "G-4",
+   "task": "Allgemein",
+   "part": "Allgemein",
+   "kind": "erklaeren",
+   "q_de": "Begrenzt ihr das Drehmoment im Code?",
+   "q_en": "Do you limit the torque in the code?",
+   "a_de": "Nein, das verbietet das Blatt. Wir haben mit ausgeschalteten „torque limits“ getestet und die Gains so gewählt, dass die Spitzen unter $\\tau_{\\max}$ bleiben (proj1 55.5, proj2 116, proj3 68 Nm an Gelenk 1; Grenze 156.4 Nm).",
+   "a_en": "No, the sheet does not allow it. We tested with “torque limits” switched off and chose the gains so that the peaks stay below $\\tau_{\\max}$ (proj1 55.5, proj2 116, proj3 68 Nm at joint 1; limit 156.4 Nm).",
+   "keywords_de": [
+    "nein, das verbietet das Blatt",
+    "getestet mit ausgeschalteten „torque limits“",
+    "Gains so gewählt, dass Spitzen unter $\\tau_{\\max}$ bleiben",
+    "proj1 55.5, proj2 116, proj3 68 Nm an Gelenk 1"
+   ],
+   "keywords_en": [
+    "no, the sheet does not allow it",
+    "tested with “torque limits” switched off",
+    "gains chosen so that the peaks stay below $\\tau_{\\max}$",
+    "proj1 55.5, proj2 116, proj3 68 Nm at joint 1"
+   ],
+   "chapter": "k7",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet Allgemein, Mögliche Fragen"
+  },
+  {
+   "id": "G-5",
+   "task": "Allgemein",
+   "part": "Allgemein",
+   "kind": "erklaeren",
+   "q_de": "Gelenkraum oder Arbeitsraum – Vor- und Nachteile?",
+   "q_en": "Joint space or operational space – pros and cons?",
+   "a_de": "Gelenkraum (Teil B): einfach, keine Probleme mit Singularitäten, aber die Hand fährt keine vorgegebene Form. Arbeitsraum (Teil C): man kann Formen wie einen Kreis fahren, aber es gibt Probleme nahe Singularitäten (Tutorial T5).",
+   "a_en": "Joint space (part B): simple, no problems with singularities, but the end effector does not follow a given shape. Operational space (part C): you can follow shapes like a circle, but there are problems close to singularities (tutorial T5).",
+   "keywords_de": [
+    "Gelenkraum (B): einfach, keine Probleme mit Singularitäten",
+    "Gelenkraum: Hand fährt keine vorgegebene Form",
+    "Arbeitsraum (C): Formen wie ein Kreis möglich",
+    "Arbeitsraum: Probleme nahe Singularitäten (Tutorial T5)"
+   ],
+   "keywords_en": [
+    "joint space (B): simple, no problems with singularities",
+    "joint space: the end effector does not follow a given shape",
+    "operational space (C): shapes like a circle are possible",
+    "operational space: problems close to singularities (tutorial T5)"
+   ],
+   "chapter": "k7",
+   "code": null,
+   "source": "Spickzettel / Cheat Sheet Allgemein, Mögliche Fragen"
+  },
+  {
+   "id": "G-6",
+   "task": "Allgemein",
+   "part": "Allgemein",
+   "kind": "erklaeren",
+   "q_de": "Woher kommt $G$ in A2?",
+   "q_en": "Where does $G$ come from in A2?",
+   "a_de": "Aus dem Simulator (<code>gv.G</code>), wie im Blatt verlangt. <code>PreprocessControl</code> rechnet unser Modell aus A1 nicht mehr.",
+   "a_en": "From the simulator (<code>gv.G</code>), as the sheet asks. <code>PreprocessControl</code> no longer computes our model from A1.",
+   "keywords_de": [
+    "aus dem Simulator: gv.G",
+    "so verlangt es das Blatt",
+    "PreprocessControl rechnet unser Modell aus A1 nicht mehr"
+   ],
+   "keywords_en": [
+    "from the simulator: gv.G",
+    "the sheet asks for it",
+    "PreprocessControl no longer computes our model from A1"
+   ],
+   "chapter": "k6",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void PreprocessControl(GlobalVariables& gv)",
+    "lines": null,
+    "mark": [
+     "// Assignment 2 uses the gravity vector gv.G computed by the simulator,"
+    ]
+   },
+   "source": "Spickzettel / Cheat Sheet Allgemein, Mögliche Fragen"
+  },
+  {
+   "id": "Z-L",
+   "task": "A2",
+   "part": "A",
+   "kind": "zahl",
+   "q_de": "Wie lang sind die Glieder $L_1$, $L_2$, $L_3$?",
+   "q_en": "How long are the links $L_1$, $L_2$, $L_3$?",
+   "a_de": "$L_1 = 0.41$ m, $L_2 = 0.43$ m, $L_3 = 0.055$ m (<code>l1</code>, <code>l2</code>, <code>l3</code> im Header; exakt $L_1 = 0.4318 - 0.0203 = 0.4115$, $L_2 = 0.4331$). Im Bericht auf zwei Stellen gerundet: $L_3 = 0.06$ m.",
+   "a_en": "$L_1 = 0.41$ m, $L_2 = 0.43$ m, $L_3 = 0.055$ m (<code>l1</code>, <code>l2</code>, <code>l3</code> in the header; exactly $L_1 = 0.4318 - 0.0203 = 0.4115$, $L_2 = 0.4331$). Rounded to two decimals in the report: $L_3 = 0.06$ m.",
+   "keywords_de": [
+    "$L_1 = 0.41$ m",
+    "$L_2 = 0.43$ m",
+    "$L_3 = 0.055$ m (Bericht: 0.06)"
+   ],
+   "keywords_en": [
+    "$L_1 = 0.41$ m",
+    "$L_2 = 0.43$ m",
+    "$L_3 = 0.055$ m (report: 0.06)"
+   ],
+   "chapter": "k3",
+   "code": null,
+   "source": "Spickzettel (Gains und Zahlen), Bericht (Abkürzungen), Header",
+   "drill": {
+    "fields": [
+     {
+      "label": "L_1",
+      "answer": [
+       0.41
+      ],
+      "tol": 0.0051,
+      "unit": "m"
+     },
+     {
+      "label": "L_2",
+      "answer": [
+       0.43
+      ],
+      "tol": 0.0051,
+      "unit": "m"
+     },
+     {
+      "label": "L_3",
+      "answer": [
+       0.055
+      ],
+      "tol": 0.0051,
+      "unit": "m"
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z-F0",
+   "task": "A3",
+   "part": "A",
+   "kind": "zahl",
+   "q_de": "Was ist $F(q)$ in der Nullstellung $q = (0, 0, 0)$?",
+   "q_en": "What is $F(q)$ in the zero configuration $q = (0, 0, 0)$?",
+   "a_de": "$F(0, 0, 0) = (0.41, -0.49, -1.57)$: Glied 1 zeigt nach rechts, Glied 2 und 3 nach oben, $y$ ist negativ, weil $y_0$ nach unten zeigt, und $\\alpha = -\\frac{\\pi}{2}$.",
+   "a_en": "$F(0, 0, 0) = (0.41, -0.49, -1.57)$: link 1 points right, links 2 and 3 point up, $y$ is negative because $y_0$ points down, and $\\alpha = -\\frac{\\pi}{2}$.",
+   "keywords_de": [
+    "$x = 0.41$ m",
+    "$y = -0.49$ m",
+    "$\\alpha = -1.57 = -\\frac{\\pi}{2}$"
+   ],
+   "keywords_en": [
+    "$x = 0.41$ m",
+    "$y = -0.49$ m",
+    "$\\alpha = -1.57 = -\\frac{\\pi}{2}$"
+   ],
+   "chapter": "k3",
+   "code": null,
+   "source": "Bericht und Spickzettel A3, Zahlen",
+   "drill": {
+    "fields": [
+     {
+      "label": "x",
+      "answer": [
+       0.41
+      ],
+      "tol": 0.006,
+      "unit": "m"
+     },
+     {
+      "label": "y",
+      "answer": [
+       -0.49
+      ],
+      "tol": 0.006,
+      "unit": "m"
+     },
+     {
+      "label": "\\alpha",
+      "answer": [
+       -1.57
+      ],
+      "tol": 0.006,
+      "unit": "rad"
+     }
+    ]
+   },
+   "scene": {
+    "model": "sheet",
+    "q": [
+     0,
+     0,
+     0
+    ],
+    "frames": [
+     "0",
+     "E"
+    ]
+   }
+  },
+  {
+   "id": "Z-J0",
+   "task": "A4",
+   "part": "A",
+   "kind": "zahl",
+   "q_de": "Was ist $J$ in der Nullstellung $q = (0, 0, 0)$?",
+   "q_en": "What is $J$ in the zero configuration $q = (0, 0, 0)$?",
+   "a_de": "$J(0) = \\begin{pmatrix} 0.49 & 0.49 & 0.06 \\\\ 0.41 & 0 & 0 \\\\ 1 & 1 & 1 \\end{pmatrix}$. Gelenk 2 ist $L_2 + L_3 = 0.49$ m unter der Hand und bewegt sie nur seitlich, Gelenk 3 nur um $L_3$.",
+   "a_en": "$J(0) = \\begin{pmatrix} 0.49 & 0.49 & 0.06 \\\\ 0.41 & 0 & 0 \\\\ 1 & 1 & 1 \\end{pmatrix}$. Joint 2 is $L_2 + L_3 = 0.49$ m below the end effector and only moves it sideways, joint 3 only by $L_3$.",
+   "keywords_de": [
+    "$x$-Zeile: 0.49, 0.49, 0.06",
+    "$y$-Zeile: 0.41, 0, 0",
+    "$\\alpha$-Zeile: 1, 1, 1"
+   ],
+   "keywords_en": [
+    "$x$ row: 0.49, 0.49, 0.06",
+    "$y$ row: 0.41, 0, 0",
+    "$\\alpha$ row: 1, 1, 1"
+   ],
+   "chapter": "k4",
+   "code": null,
+   "source": "Bericht und Spickzettel A4, Zahlen",
+   "drill": {
+    "fields": [
+     {
+      "label": "x\\text{-Zeile}",
+      "answer": [
+       0.49,
+       0.49,
+       0.06
+      ],
+      "tol": 0.006,
+      "unit": ""
+     },
+     {
+      "label": "y\\text{-Zeile}",
+      "answer": [
+       0.41,
+       0,
+       0
+      ],
+      "tol": 0.006,
+      "unit": ""
+     },
+     {
+      "label": "\\alpha\\text{-Zeile}",
+      "answer": [
+       1,
+       1,
+       1
+      ],
+      "tol": 0.001,
+      "unit": ""
+     }
+    ]
+   },
+   "scene": {
+    "model": "sheet",
+    "q": [
+     0,
+     0,
+     0
+    ],
+    "jacobian": true
+   }
+  },
+  {
+   "id": "Z-detJ",
+   "task": "A5",
+   "part": "A",
+   "kind": "zahl",
+   "q_de": "Wie lautet $\\det J$, und welchen Wert hat sie in den Stellungen i, ii, iii aus A5?",
+   "q_en": "What is $\\det J$, and which value does it have in the configurations i, ii, iii of A5?",
+   "a_de": "$\\det J = -L_1 L_2\\, c_2$. i: $q_2 = 0$, $\\det J = -L_1 L_2 = -0.18 \\ne 0$. ii und iii: $q_2 = \\frac{\\pi}{2}$, $\\det J = 0$.",
+   "a_en": "$\\det J = -L_1 L_2\\, c_2$. i: $q_2 = 0$, $\\det J = -L_1 L_2 = -0.18 \\ne 0$. ii and iii: $q_2 = \\frac{\\pi}{2}$, $\\det J = 0$.",
+   "keywords_de": [
+    "$\\det J = -L_1 L_2 c_2$",
+    "i: $-0.18$",
+    "ii: 0",
+    "iii: 0"
+   ],
+   "keywords_en": [
+    "$\\det J = -L_1 L_2 c_2$",
+    "i: $-0.18$",
+    "ii: 0",
+    "iii: 0"
+   ],
+   "chapter": "k4",
+   "code": null,
+   "source": "Bericht A5 (b), Determinante",
+   "drill": {
+    "fields": [
+     {
+      "label": "\\det J\\ (\\text{i})",
+      "answer": [
+       -0.18
+      ],
+      "tol": 0.006,
+      "unit": ""
+     },
+     {
+      "label": "\\det J\\ (\\text{ii})",
+      "answer": [
+       0
+      ],
+      "tol": 0.001,
+      "unit": ""
+     },
+     {
+      "label": "\\det J\\ (\\text{iii})",
+      "answer": [
+       0
+      ],
+      "tol": 0.001,
+      "unit": ""
+     }
+    ]
+   },
+   "scene": {
+    "model": "sheet",
+    "q": [
+     0,
+     0,
+     -1.5707963267948966
+    ],
+    "jacobian": true
+   }
+  },
+  {
+   "id": "Z-A5-ii",
+   "task": "A5",
+   "part": "A",
+   "kind": "zahl",
+   "q_de": "Wie groß ist in Stellung ii der Anteil der Pfeile entlang des Arms?",
+   "q_en": "In configuration ii, how large is the part of the arrows along the arm?",
+   "a_de": "Nur 0.01 m/rad, wegen $q_3 = 0.1$. In iii ist er genau 0.",
+   "a_en": "Only 0.01 m/rad, because of $q_3 = 0.1$. In iii it is exactly 0.",
+   "keywords_de": [
+    "0.01 m/rad in ii",
+    "wegen $q_3 = 0.1$",
+    "iii: 0"
+   ],
+   "keywords_en": [
+    "0.01 m/rad in ii",
+    "because of $q_3 = 0.1$",
+    "iii: 0"
+   ],
+   "chapter": "k4",
+   "code": null,
+   "source": "Bericht A5 (Tabelle der Vektoren), Spickzettel A5",
+   "drill": {
+    "fields": [
+     {
+      "label": "\\text{ii}",
+      "answer": [
+       0.01
+      ],
+      "tol": 0.0011,
+      "unit": "m/rad"
+     },
+     {
+      "label": "\\text{iii}",
+      "answer": [
+       0
+      ],
+      "tol": 0.0001,
+      "unit": "m/rad"
+     }
+    ]
+   },
+   "scene": {
+    "model": "sheet",
+    "q": [
+     -1.5707963267948966,
+     1.5707963267948966,
+     0.1
+    ],
+    "jacobian": true
+   }
+  },
+  {
+   "id": "Z-B1",
+   "task": "B1",
+   "part": "B",
+   "kind": "zahl",
+   "q_de": "Welche Geschwindigkeit hat der Via-Punkt in B1, und wie lang ist ein Segment?",
+   "q_en": "Which velocity does the via point have in B1, and how long is one segment?",
+   "a_de": "$\\dot q_b = (-0.31, 0, 0)$ rad/s aus $v_1 = (-0.31, 0.63, 0)$ und $v_2 = (-0.31, -0.31, 0)$ rad/s. Jedes Segment dauert $T = 2.5$ s, zusammen 5 s.",
+   "a_en": "$\\dot q_b = (-0.31, 0, 0)$ rad/s from $v_1 = (-0.31, 0.63, 0)$ and $v_2 = (-0.31, -0.31, 0)$ rad/s. Each segment takes $T = 2.5$ s, 5 s in total.",
+   "keywords_de": [
+    "$\\dot q_b = (-0.31, 0, 0)$ rad/s",
+    "$v_1 = (-0.31, 0.63, 0)$, $v_2 = (-0.31, -0.31, 0)$",
+    "$T = 2.5$ s pro Segment"
+   ],
+   "keywords_en": [
+    "$\\dot q_b = (-0.31, 0, 0)$ rad/s",
+    "$v_1 = (-0.31, 0.63, 0)$, $v_2 = (-0.31, -0.31, 0)$",
+    "$T = 2.5$ s per segment"
+   ],
+   "chapter": "k5",
+   "code": null,
+   "source": "Bericht und Spickzettel B1, Zahlen",
+   "drill": {
+    "fields": [
+     {
+      "label": "\\dot q_b",
+      "answer": [
+       -0.31,
+       0,
+       0
+      ],
+      "tol": 0.006,
+      "unit": "rad/s"
+     },
+     {
+      "label": "T",
+      "answer": [
+       2.5
+      ],
+      "tol": 0.001,
+      "unit": "s"
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z-limits",
+   "task": "B2",
+   "part": "B",
+   "kind": "zahl",
+   "q_de": "Welche Grenzen $\\dot q_{\\max}$ und $\\ddot q_{\\max}$ hat der Simulator?",
+   "q_en": "Which limits $\\dot q_{\\max}$ and $\\ddot q_{\\max}$ does the simulator have?",
+   "a_de": "$\\dot q_{\\max} = \\frac{\\pi}{4} = 0.79$ rad/s und $\\ddot q_{\\max} = \\frac{\\pi}{3} = 1.05$ rad/s² für alle Gelenke (<code>gv.dqmax</code>, <code>gv.ddqmax</code>).",
+   "a_en": "$\\dot q_{\\max} = \\frac{\\pi}{4} = 0.79$ rad/s and $\\ddot q_{\\max} = \\frac{\\pi}{3} = 1.05$ rad/s² for all joints (<code>gv.dqmax</code>, <code>gv.ddqmax</code>).",
+   "keywords_de": [
+    "$\\dot q_{\\max} = \\frac{\\pi}{4} = 0.79$ rad/s",
+    "$\\ddot q_{\\max} = \\frac{\\pi}{3} = 1.05$ rad/s²",
+    "für alle Gelenke, aus gv.dqmax / gv.ddqmax"
+   ],
+   "keywords_en": [
+    "$\\dot q_{\\max} = \\frac{\\pi}{4} = 0.79$ rad/s",
+    "$\\ddot q_{\\max} = \\frac{\\pi}{3} = 1.05$ rad/s²",
+    "for all joints, from gv.dqmax / gv.ddqmax"
+   ],
+   "chapter": "k6",
+   "code": null,
+   "source": "Bericht und Spickzettel B2, Zahlen",
+   "drill": {
+    "fields": [
+     {
+      "label": "\\dot q_{\\max}",
+      "answer": [
+       0.7853981633974483
+      ],
+      "tol": 0.006,
+      "unit": "rad/s"
+     },
+     {
+      "label": "\\ddot q_{\\max}",
+      "answer": [
+       1.0471975511965976
+      ],
+      "tol": 0.006,
+      "unit": "rad/s²"
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z-proj1-goal",
+   "task": "B2",
+   "part": "B",
+   "kind": "zahl",
+   "q_de": "Welche Zielwinkel hat proj1?",
+   "q_en": "Which goal angles does proj1 have?",
+   "a_de": "$q_d = (5.5^\\circ, 55.4^\\circ, -60.8^\\circ) = (0.096, 0.967, -1.061)$ rad (im Code <code>toRad(5.5)</code>, <code>toRad(55.4)</code>, <code>toRad(-60.8)</code>; im Bericht gerundet $(0.10, 0.97, -1.06)$).",
+   "a_en": "$q_d = (5.5^\\circ, 55.4^\\circ, -60.8^\\circ) = (0.096, 0.967, -1.061)$ rad (in the code <code>toRad(5.5)</code>, <code>toRad(55.4)</code>, <code>toRad(-60.8)</code>; rounded in the report $(0.10, 0.97, -1.06)$).",
+   "keywords_de": [
+    "$(5.5^\\circ, 55.4^\\circ, -60.8^\\circ)$",
+    "$(0.096, 0.967, -1.061)$ rad",
+    "liegt am Kreisstart"
+   ],
+   "keywords_en": [
+    "$(5.5^\\circ, 55.4^\\circ, -60.8^\\circ)$",
+    "$(0.096, 0.967, -1.061)$ rad",
+    "at the circle start"
+   ],
+   "chapter": "k6",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void initProj1Control(GlobalVariables& gv)",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Aufgabenblatt B2c, Bericht B2 (c), Code",
+   "drill": {
+    "fields": [
+     {
+      "label": "q_d",
+      "answer": [
+       0.096,
+       0.967,
+       -1.061
+      ],
+      "tol": 0.006,
+      "unit": "rad"
+     }
+    ]
+   },
+   "scene": {
+    "model": "sheet",
+    "q": "PROJ1_GOAL"
+   }
+  },
+  {
+   "id": "Z-tf",
+   "task": "B2",
+   "part": "B",
+   "kind": "zahl",
+   "q_de": "Wie lange dauert proj1 ($t_f$), und welche Grenze bestimmt das?",
+   "q_en": "How long does proj1 take ($t_f$), and which limit decides it?",
+   "a_de": "$t_f = 2.47$ s, bestimmt von der Beschleunigungsgrenze von Gelenk 3 ($|\\Delta q| = 1.06$ rad). Tabelle: Geschwindigkeit 0.18 / 1.85 / 2.03 s, Beschleunigung 0.74 / 2.35 / 2.47 s.",
+   "a_en": "$t_f = 2.47$ s, decided by the acceleration limit of joint 3 ($|\\Delta q| = 1.06$ rad). Table: velocity 0.18 / 1.85 / 2.03 s, acceleration 0.74 / 2.35 / 2.47 s.",
+   "keywords_de": [
+    "$t_f = 2.47$ s",
+    "Beschleunigungsgrenze",
+    "Gelenk 3",
+    "$|\\Delta q| = 0.10 / 0.97 / 1.06$ rad"
+   ],
+   "keywords_en": [
+    "$t_f = 2.47$ s",
+    "acceleration limit",
+    "joint 3",
+    "$|\\Delta q| = 0.10 / 0.97 / 1.06$ rad"
+   ],
+   "chapter": "k6",
+   "code": null,
+   "source": "Bericht B2 (c), Tabelle t_f",
+   "drill": {
+    "fields": [
+     {
+      "label": "t_f",
+      "answer": [
+       2.47
+      ],
+      "tol": 0.006,
+      "unit": "s"
+     },
+     {
+      "label": "\\text{Gelenk}",
+      "answer": [
+       3
+      ],
+      "tol": 0,
+      "unit": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z-tf-table",
+   "task": "B2",
+   "part": "B",
+   "kind": "zahl",
+   "q_de": "Welche $t_f$-Werte stehen pro Gelenk in der Tabelle für proj1?",
+   "q_en": "Which $t_f$ values per joint are in the table for proj1?",
+   "a_de": "Aus der Geschwindigkeitsgrenze 0.18 / 1.85 / 2.03 s, aus der Beschleunigungsgrenze 0.74 / 2.35 / 2.47 s, bei $|\\Delta q| = 0.10 / 0.97 / 1.06$ rad. Der größte Wert, 2.47 s, ist $t_f$.",
+   "a_en": "From the velocity limit 0.18 / 1.85 / 2.03 s, from the acceleration limit 0.74 / 2.35 / 2.47 s, with $|\\Delta q| = 0.10 / 0.97 / 1.06$ rad. The largest value, 2.47 s, is $t_f$.",
+   "keywords_de": [
+    "Geschwindigkeit: 0.18 / 1.85 / 2.03 s",
+    "Beschleunigung: 0.74 / 2.35 / 2.47 s",
+    "größter Wert = $t_f$ = 2.47 s"
+   ],
+   "keywords_en": [
+    "velocity: 0.18 / 1.85 / 2.03 s",
+    "acceleration: 0.74 / 2.35 / 2.47 s",
+    "largest value = $t_f$ = 2.47 s"
+   ],
+   "chapter": "k6",
+   "code": null,
+   "source": "Bericht B2 (c), Tabelle t_f",
+   "drill": {
+    "fields": [
+     {
+      "label": "t_{f,\\text{vel}}",
+      "answer": [
+       0.18,
+       1.85,
+       2.03
+      ],
+      "tol": 0.011,
+      "unit": "s"
+     },
+     {
+      "label": "t_{f,\\text{acc}}",
+      "answer": [
+       0.74,
+       2.35,
+       2.47
+      ],
+      "tol": 0.011,
+      "unit": "s"
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z-B2-gains",
+   "task": "B2",
+   "part": "B",
+   "kind": "zahl",
+   "q_de": "Welche Gains habt ihr für njtrack und proj1?",
+   "q_en": "Which gains do you use for njtrack and proj1?",
+   "a_de": "$k_p = 3000 / 1350 / 300$, $k_v = 245 / 70 / 21$ (Gelenke 1, 2, 3), von Hand im Simulator getunt. Im <code>kp</code>/<code>kv</code>-Befehl: njtrack = 11, proj1 = 21.",
+   "a_en": "$k_p = 3000 / 1350 / 300$, $k_v = 245 / 70 / 21$ (joints 1, 2, 3), tuned by hand in the simulator. In the <code>kp</code>/<code>kv</code> command: njtrack = 11, proj1 = 21.",
+   "keywords_de": [
+    "$k_p = 3000 / 1350 / 300$",
+    "$k_v = 245 / 70 / 21$",
+    "von Hand im Simulator getunt"
+   ],
+   "keywords_en": [
+    "$k_p = 3000 / 1350 / 300$",
+    "$k_v = 245 / 70 / 21$",
+    "tuned by hand in the simulator"
+   ],
+   "chapter": "k6",
+   "code": null,
+   "source": "Bericht B2 (c), gains_1.txt",
+   "drill": {
+    "fields": [
+     {
+      "label": "k_p",
+      "answer": [
+       3000,
+       1350,
+       300
+      ],
+      "tol": 0,
+      "unit": ""
+     },
+     {
+      "label": "k_v",
+      "answer": [
+       245,
+       70,
+       21
+      ],
+      "tol": 0,
+      "unit": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z-B2-result",
+   "task": "B2",
+   "part": "B",
+   "kind": "zahl",
+   "q_de": "Wie gut folgt proj1 dem Spline?",
+   "q_en": "How well does proj1 follow the spline?",
+   "a_de": "$q$ und $q_d$ liegen übereinander, der Fehler ist immer unter 0.01 rad. Das größte Moment ist 55.5 Nm an Gelenk 1, weit unter der Grenze von 156.4 Nm.",
+   "a_en": "$q$ and $q_d$ lie on top of each other, the error is always below 0.01 rad. The largest torque is 55.5 Nm at joint 1, far below the limit of 156.4 Nm.",
+   "keywords_de": [
+    "Fehler immer unter 0.01 rad",
+    "max. 55.5 Nm an Gelenk 1",
+    "Grenze 156.4 Nm"
+   ],
+   "keywords_en": [
+    "error always below 0.01 rad",
+    "max. 55.5 Nm at joint 1",
+    "limit 156.4 Nm"
+   ],
+   "chapter": "k6",
+   "code": null,
+   "source": "Bericht B2 (c)",
+   "drill": {
+    "fields": [
+     {
+      "label": "\\text{Fehler} <",
+      "answer": [
+       0.01
+      ],
+      "tol": 0.0001,
+      "unit": "rad"
+     },
+     {
+      "label": "\\tau_{1,\\max}",
+      "answer": [
+       55.5
+      ],
+      "tol": 0.51,
+      "unit": "Nm"
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z-C1-circle",
+   "task": "C1",
+   "part": "C",
+   "kind": "zahl",
+   "q_de": "Wo liegt der Kreis: Mittelpunkt, Radius, Startpunkt?",
+   "q_en": "Where is the circle: center, radius, start point?",
+   "a_de": "Mittelpunkt $x_c = (0.6, 0.35)$ m, Radius $r = 0.2$ m, Start bei $\\beta = 0$: $(0.8, 0.35)$ m, Orientierung $\\alpha_d = 0$ (aufrecht). Alles im Simulatorframe ($x$ rechts, $y$ oben).",
+   "a_en": "Center $x_c = (0.6, 0.35)$ m, radius $r = 0.2$ m, start at $\\beta = 0$: $(0.8, 0.35)$ m, orientation $\\alpha_d = 0$ (upright). Everything in the simulator frame ($x$ right, $y$ up).",
+   "keywords_de": [
+    "Mittelpunkt $(0.6, 0.35)$ m",
+    "$r = 0.2$ m",
+    "Start $(0.8, 0.35)$ m",
+    "$\\alpha_d = 0$, Simulatorframe"
+   ],
+   "keywords_en": [
+    "center $(0.6, 0.35)$ m",
+    "$r = 0.2$ m",
+    "start $(0.8, 0.35)$ m",
+    "$\\alpha_d = 0$, simulator frame"
+   ],
+   "chapter": "k7",
+   "code": null,
+   "source": "Aufgabenblatt C1, Bericht C1",
+   "drill": {
+    "fields": [
+     {
+      "label": "x_c",
+      "answer": [
+       0.6,
+       0.35
+      ],
+      "tol": 0.001,
+      "unit": "m"
+     },
+     {
+      "label": "r",
+      "answer": [
+       0.2
+      ],
+      "tol": 0.001,
+      "unit": "m"
+     },
+     {
+      "label": "x_{start}",
+      "answer": [
+       0.8,
+       0.35
+      ],
+      "tol": 0.001,
+      "unit": "m"
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z-C1-speed",
+   "task": "C1",
+   "part": "C",
+   "kind": "zahl",
+   "q_de": "Wie schnell läuft der Kreis: $\\dot\\beta$, Dauer einer Runde, Bahngeschwindigkeit?",
+   "q_en": "How fast is the circle: $\\dot\\beta$, time per circle, path speed?",
+   "a_de": "$\\dot\\beta = \\frac{2\\pi}{5} = 1.26$ rad/s, eine Runde dauert $2\\pi/\\dot\\beta = 5$ s, Bahngeschwindigkeit $r\\dot\\beta = 0.2 \\cdot 1.26 = 0.25$ m/s.",
+   "a_en": "$\\dot\\beta = \\frac{2\\pi}{5} = 1.26$ rad/s, one circle takes $2\\pi/\\dot\\beta = 5$ s, path speed $r\\dot\\beta = 0.2 \\cdot 1.26 = 0.25$ m/s.",
+   "keywords_de": [
+    "$\\dot\\beta = \\frac{2\\pi}{5} = 1.26$ rad/s",
+    "5 s pro Runde",
+    "$r\\dot\\beta = 0.25$ m/s"
+   ],
+   "keywords_en": [
+    "$\\dot\\beta = \\frac{2\\pi}{5} = 1.26$ rad/s",
+    "5 s per circle",
+    "$r\\dot\\beta = 0.25$ m/s"
+   ],
+   "chapter": "k7",
+   "code": null,
+   "source": "Aufgabenblatt C1, Bericht C1",
+   "drill": {
+    "fields": [
+     {
+      "label": "\\dot\\beta",
+      "answer": [
+       1.2566370614359172
+      ],
+      "tol": 0.006,
+      "unit": "rad/s"
+     },
+     {
+      "label": "T_{\\text{Runde}}",
+      "answer": [
+       5
+      ],
+      "tol": 0.001,
+      "unit": "s"
+     },
+     {
+      "label": "v",
+      "answer": [
+       0.25
+      ],
+      "tol": 0.006,
+      "unit": "m/s"
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z-C3-gains",
+   "task": "C3",
+   "part": "C",
+   "kind": "zahl",
+   "q_de": "Welche Gains habt ihr für proj2 und proj3?",
+   "q_en": "Which gains do you use for proj2 and proj3?",
+   "a_de": "$k_p = 8000 / 8000 / 200$, $k_v = 280 / 280 / 10$ für $(x, y, \\alpha)$. Im <code>kp</code>/<code>kv</code>-Befehl: proj2 = 22, proj3 = 23.",
+   "a_en": "$k_p = 8000 / 8000 / 200$, $k_v = 280 / 280 / 10$ for $(x, y, \\alpha)$. In the <code>kp</code>/<code>kv</code> command: proj2 = 22, proj3 = 23.",
+   "keywords_de": [
+    "$k_p = 8000 / 8000 / 200$",
+    "$k_v = 280 / 280 / 10$",
+    "für $(x, y, \\alpha)$, nicht für Gelenke"
+   ],
+   "keywords_en": [
+    "$k_p = 8000 / 8000 / 200$",
+    "$k_v = 280 / 280 / 10$",
+    "for $(x, y, \\alpha)$, not for joints"
+   ],
+   "chapter": "k7",
+   "code": null,
+   "source": "Bericht C3 und C4, gains_1.txt",
+   "drill": {
+    "fields": [
+     {
+      "label": "k_p",
+      "answer": [
+       8000,
+       8000,
+       200
+      ],
+      "tol": 0,
+      "unit": ""
+     },
+     {
+      "label": "k_v",
+      "answer": [
+       280,
+       280,
+       10
+      ],
+      "tol": 0,
+      "unit": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z-C3-result",
+   "task": "C3",
+   "part": "C",
+   "kind": "zahl",
+   "q_de": "Wie gut folgt proj2 dem Kreis, und wie groß sind die Spitzenmomente?",
+   "q_en": "How well does proj2 follow the circle, and how large are the peak torques?",
+   "a_de": "Positionsfehler immer unter 11 mm, RMS 7 mm, Orientierungsfehler unter 0.03 rad. Spitzen 116 / 38 / 1 Nm an den Gelenken 1 / 2 / 3, Grenzen 156.4 / 89.4 / 20.1 Nm.",
+   "a_en": "Position error always below 11 mm, RMS 7 mm, orientation error below 0.03 rad. Peaks 116 / 38 / 1 Nm at joints 1 / 2 / 3, limits 156.4 / 89.4 / 20.1 Nm.",
+   "keywords_de": [
+    "Fehler unter 11 mm, RMS 7 mm",
+    "Orientierung unter 0.03 rad",
+    "Spitzen 116 / 38 / 1 Nm"
+   ],
+   "keywords_en": [
+    "error below 11 mm, RMS 7 mm",
+    "orientation below 0.03 rad",
+    "peaks 116 / 38 / 1 Nm"
+   ],
+   "chapter": "k7",
+   "code": null,
+   "source": "Bericht C3, Spickzettel C3/C5",
+   "drill": {
+    "fields": [
+     {
+      "label": "e_{\\max}",
+      "answer": [
+       11
+      ],
+      "tol": 0.51,
+      "unit": "mm"
+     },
+     {
+      "label": "e_{RMS}",
+      "answer": [
+       7
+      ],
+      "tol": 0.51,
+      "unit": "mm"
+     },
+     {
+      "label": "\\tau_{\\max}",
+      "answer": [
+       116,
+       38,
+       1
+      ],
+      "tol": 0.51,
+      "unit": "Nm"
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z-taumax",
+   "task": "Allgemein",
+   "part": "Allgemein",
+   "kind": "zahl",
+   "q_de": "Welche Drehmomentgrenzen $\\tau_{\\max}$ hat der 3-DOF-Modus?",
+   "q_en": "Which torque limits $\\tau_{\\max}$ does the 3-DOF mode have?",
+   "a_de": "$\\tau_{\\max} = 156.4 / 89.4 / 20.1$ Nm für die Gelenke 1 / 2 / 3. Im Code wird nicht begrenzt; die Gains sind so gewählt, dass die Spitzen darunter bleiben.",
+   "a_en": "$\\tau_{\\max} = 156.4 / 89.4 / 20.1$ Nm for joints 1 / 2 / 3. The code does not limit the torque; the gains are chosen so that the peaks stay below.",
+   "keywords_de": [
+    "156.4 Nm (Gelenk 1)",
+    "89.4 Nm (Gelenk 2)",
+    "20.1 Nm (Gelenk 3)"
+   ],
+   "keywords_en": [
+    "156.4 Nm (joint 1)",
+    "89.4 Nm (joint 2)",
+    "20.1 Nm (joint 3)"
+   ],
+   "chapter": "k7",
+   "code": null,
+   "source": "Bericht C3, Spickzettel",
+   "drill": {
+    "fields": [
+     {
+      "label": "\\tau_{\\max}",
+      "answer": [
+       156.4,
+       89.4,
+       20.1
+      ],
+      "tol": 0.051,
+      "unit": "Nm"
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z-C3-sweep",
+   "task": "C3",
+   "part": "C",
+   "kind": "zahl",
+   "q_de": "Welche RMS-Fehler ergab der Sweep über $k_p$ (1000, 2000, 4000, 8000, 12000)?",
+   "q_en": "Which RMS errors did the sweep over $k_p$ (1000, 2000, 4000, 8000, 12000) give?",
+   "a_de": "47, 26, 14, 7 und 5 mm. Doppeltes $k_p$, ungefähr halber Fehler.",
+   "a_en": "47, 26, 14, 7 and 5 mm. Double $k_p$, roughly half the error.",
+   "keywords_de": [
+    "47 / 26 / 14 / 7 / 5 mm",
+    "ungefähr $\\propto 1/k_p$"
+   ],
+   "keywords_en": [
+    "47 / 26 / 14 / 7 / 5 mm",
+    "roughly $\\propto 1/k_p$"
+   ],
+   "chapter": "k7",
+   "code": null,
+   "source": "Bericht C3, Spickzettel C3 (Tabelle)",
+   "drill": {
+    "fields": [
+     {
+      "label": "e_{RMS}",
+      "answer": [
+       47,
+       26,
+       14,
+       7,
+       5
+      ],
+      "tol": 0.51,
+      "unit": "mm"
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z-C3-limit",
+   "task": "C3",
+   "part": "C",
+   "kind": "zahl",
+   "q_de": "Warum nicht $k_p = 12000$ oder $k_v = 500$? Nenne die Spitzenmomente.",
+   "q_en": "Why not $k_p = 12000$ or $k_v = 500$? Give the peak torques.",
+   "a_de": "$k_p = 12000$ gibt 5 mm, aber 146 Nm an Gelenk 1, zu knapp an 156.4 Nm. $k_v = 500$ gibt durch den Geschwindigkeitssprung 168 Nm, über der Grenze.",
+   "a_en": "$k_p = 12000$ gives 5 mm, but 146 Nm at joint 1, too close to 156.4 Nm. $k_v = 500$ gives 168 Nm because of the velocity jump, above the limit.",
+   "keywords_de": [
+    "$k_p = 12000$: 146 Nm (5 mm)",
+    "$k_v = 500$: 168 Nm",
+    "Grenze 156.4 Nm"
+   ],
+   "keywords_en": [
+    "$k_p = 12000$: 146 Nm (5 mm)",
+    "$k_v = 500$: 168 Nm",
+    "limit 156.4 Nm"
+   ],
+   "chapter": "k7",
+   "code": null,
+   "source": "Bericht C3",
+   "drill": {
+    "fields": [
+     {
+      "label": "\\tau_1\\ (k_p = 12000)",
+      "answer": [
+       146
+      ],
+      "tol": 0.51,
+      "unit": "Nm"
+     },
+     {
+      "label": "\\tau_1\\ (k_v = 500)",
+      "answer": [
+       168
+      ],
+      "tol": 0.51,
+      "unit": "Nm"
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z-C4-times",
+   "task": "C4",
+   "part": "C",
+   "kind": "zahl",
+   "q_de": "Welche Zeiten und Winkel hat proj3: $\\ddot\\beta$, $t_b$, $t_f$, Winkel pro Blend, Gesamtwinkel?",
+   "q_en": "Which times and angles does proj3 have: $\\ddot\\beta$, $t_b$, $t_f$, angle per blend, total angle?",
+   "a_de": "$\\ddot\\beta = \\frac{2\\pi}{25}$ rad/s², $t_b = 5$ s, $t_f = 20$ s (5 + 10 + 5). Jeder Blend schafft $\\pi$, der Gesamtwinkel ist $\\beta_f = 6\\pi$ (drei Runden), der lineare Teil $4\\pi$ in 10 s.",
+   "a_en": "$\\ddot\\beta = \\frac{2\\pi}{25}$ rad/s², $t_b = 5$ s, $t_f = 20$ s (5 + 10 + 5). Each blend covers $\\pi$, the total angle is $\\beta_f = 6\\pi$ (three circles), the linear part $4\\pi$ in 10 s.",
+   "keywords_de": [
+    "$\\ddot\\beta = \\frac{2\\pi}{25}$",
+    "$t_b = 5$ s, $t_f = 20$ s",
+    "$\\pi$ pro Blend",
+    "$\\beta_f = 6\\pi$, linear $4\\pi$ in 10 s"
+   ],
+   "keywords_en": [
+    "$\\ddot\\beta = \\frac{2\\pi}{25}$",
+    "$t_b = 5$ s, $t_f = 20$ s",
+    "$\\pi$ per blend",
+    "$\\beta_f = 6\\pi$, linear $4\\pi$ in 10 s"
+   ],
+   "chapter": "k8",
+   "code": null,
+   "source": "Bericht C4",
+   "drill": {
+    "fields": [
+     {
+      "label": "\\ddot\\beta",
+      "answer": [
+       0.25132741228718347
+      ],
+      "tol": 0.006,
+      "unit": "rad/s²"
+     },
+     {
+      "label": "t_b",
+      "answer": [
+       5
+      ],
+      "tol": 0.001,
+      "unit": "s"
+     },
+     {
+      "label": "t_f",
+      "answer": [
+       20
+      ],
+      "tol": 0.001,
+      "unit": "s"
+     },
+     {
+      "label": "\\beta_{\\text{Blend}}",
+      "answer": [
+       3.141592653589793
+      ],
+      "tol": 0.006,
+      "unit": "rad"
+     },
+     {
+      "label": "\\beta_f",
+      "answer": [
+       18.84955592153876
+      ],
+      "tol": 0.006,
+      "unit": "rad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z-C4-result",
+   "task": "C4",
+   "part": "C",
+   "kind": "zahl",
+   "q_de": "Wie groß sind Fehler und Spitzenmoment bei proj3 im Vergleich zu proj2?",
+   "q_en": "How large are the error and the peak torque of proj3 compared with proj2?",
+   "a_de": "Fehler wieder unter 11 mm, aber keine Spitze am Start mehr: max. 68 Nm an Gelenk 1 statt 116 Nm bei proj2. Gleiche Gains wie proj2.",
+   "a_en": "Error again below 11 mm, but no peak at the start any more: max. 68 Nm at joint 1 instead of 116 Nm with proj2. Same gains as proj2.",
+   "keywords_de": [
+    "Fehler unter 11 mm",
+    "68 Nm statt 116 Nm an Gelenk 1",
+    "gleiche Gains wie proj2"
+   ],
+   "keywords_en": [
+    "error below 11 mm",
+    "68 Nm instead of 116 Nm at joint 1",
+    "same gains as proj2"
+   ],
+   "chapter": "k8",
+   "code": null,
+   "source": "Bericht C4",
+   "drill": {
+    "fields": [
+     {
+      "label": "\\tau_1\\ \\text{proj3}",
+      "answer": [
+       68
+      ],
+      "tol": 0.51,
+      "unit": "Nm"
+     },
+     {
+      "label": "\\tau_1\\ \\text{proj2}",
+      "answer": [
+       116
+      ],
+      "tol": 0.51,
+      "unit": "Nm"
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z-C5-paths",
+   "task": "C5",
+   "part": "C",
+   "kind": "zahl",
+   "q_de": "Welche Fehler und Spitzenmomente hatten Kreis, Linie und Quadrat im Bonus?",
+   "q_en": "Which errors and peak torques did circle, line and square have in the bonus?",
+   "a_de": "Kreis: max. 11 mm, RMS 7 mm, 116 Nm. Linie: max. 22 mm, RMS 9 mm, 99 Nm. Quadrat: max. 50 mm, RMS 19 mm, 138 Nm. Alle mit den Gains von proj2 und 0.25 m/s.",
+   "a_en": "Circle: max. 11 mm, RMS 7 mm, 116 Nm. Line: max. 22 mm, RMS 9 mm, 99 Nm. Square: max. 50 mm, RMS 19 mm, 138 Nm. All with the gains of proj2 and 0.25 m/s.",
+   "keywords_de": [
+    "Kreis 11 / 7 mm, 116 Nm",
+    "Linie 22 / 9 mm, 99 Nm",
+    "Quadrat 50 / 19 mm, 138 Nm"
+   ],
+   "keywords_en": [
+    "circle 11 / 7 mm, 116 Nm",
+    "line 22 / 9 mm, 99 Nm",
+    "square 50 / 19 mm, 138 Nm"
+   ],
+   "chapter": "k9",
+   "code": null,
+   "source": "Bericht C5 (a), Tabelle",
+   "drill": {
+    "fields": [
+     {
+      "label": "e_{\\max}\\ \\text{(Kreis, Linie, Quadrat)}",
+      "answer": [
+       11,
+       22,
+       50
+      ],
+      "tol": 0.51,
+      "unit": "mm"
+     },
+     {
+      "label": "e_{RMS}",
+      "answer": [
+       7,
+       9,
+       19
+      ],
+      "tol": 0.51,
+      "unit": "mm"
+     },
+     {
+      "label": "|\\tau_1|_{\\max}",
+      "answer": [
+       116,
+       99,
+       138
+      ],
+      "tol": 0.51,
+      "unit": "Nm"
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z-C5-dist",
+   "task": "C5",
+   "part": "C",
+   "kind": "zahl",
+   "q_de": "Welche Zahlen gehören zu C5 (b), Rauschen und 80 % von G?",
+   "q_en": "Which numbers belong to C5 (b), noise and 80 % of G?",
+   "a_de": "Der Plot zeigt den Abstand zur normalen Fahrt, nicht den Bahnfehler. Rauschen: im Mittel 0.7 mm (nach dem Start max. 1.6 mm), obwohl bis 15.6 Nm an Gelenk 1. 80 % von $G$: im Mittel 2.6 mm (max. 3.9 mm). Der Bahnfehler $|x - x_d|$ ändert sich kaum: RMS 7.1 (Rauschen) und 7.3 ($G$) statt 7.2 mm.",
+   "a_en": "The plot shows the distance to the normal run, not the tracking error. Noise: 0.7 mm on average (after the start max. 1.6 mm), although up to 15.6 Nm at joint 1. 80 % of $G$: 2.6 mm on average (max. 3.9 mm). The tracking error $|x - x_d|$ hardly changes: RMS 7.1 (noise) and 7.3 ($G$) instead of 7.2 mm.",
+   "keywords_de": [
+    "Abstand zur normalen Fahrt, nicht Bahnfehler",
+    "Rauschen: im Mittel 0.7 mm (max. 1.6 mm)",
+    "80 % von $G$: im Mittel 2.6 mm (max. 3.9 mm)",
+    "Bahnfehler RMS 7.1 / 7.3 statt 7.2 mm"
+   ],
+   "keywords_en": [
+    "distance to the normal run, not tracking error",
+    "noise: 0.7 mm on average (max. 1.6 mm)",
+    "80 % of $G$: 2.6 mm on average (max. 3.9 mm)",
+    "tracking error RMS 7.1 / 7.3 instead of 7.2 mm"
+   ],
+   "chapter": "k9",
+   "code": null,
+   "source": "Bericht C5 (b)",
+   "drill": {
+    "fields": [
+     {
+      "label": "\\text{Rauschen, Mittel}",
+      "answer": [
+       0.7
+      ],
+      "tol": 0.051,
+      "unit": "mm"
+     },
+     {
+      "label": "80\\,\\%\\ G\\text{, Mittel}",
+      "answer": [
+       2.6
+      ],
+      "tol": 0.051,
+      "unit": "mm"
+     },
+     {
+      "label": "e_{RMS}\\ \\text{(Rauschen, }G\\text{, normal)}",
+      "answer": [
+       7.1,
+       7.3,
+       7.2
+      ],
+      "tol": 0.051,
+      "unit": "mm"
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z-C5-params",
+   "task": "C5",
+   "part": "C",
+   "kind": "zahl",
+   "q_de": "Wie stark sind die Störungen in C5 (b)?",
+   "q_en": "How strong are the disturbances in C5 (b)?",
+   "a_de": "Rauschen: in jedem Takt eine Zufallszahl zwischen $-10\\,\\%$ und $+10\\,\\%$ von $\\tau_{\\max}$ pro Gelenk (<code>NOISE_RATIO = 0.1</code>), an Gelenk 1 also bis 15.6 Nm. Modellfehler: nur 80 % von $G$ kompensiert (<code>GRAVITY_COMPENSATION_RATIO = 0.8</code>).",
+   "a_en": "Noise: in every cycle a random value between $-10\\,\\%$ and $+10\\,\\%$ of $\\tau_{\\max}$ per joint (<code>NOISE_RATIO = 0.1</code>), so up to 15.6 Nm at joint 1. Model error: only 80 % of $G$ compensated (<code>GRAVITY_COMPENSATION_RATIO = 0.8</code>).",
+   "keywords_de": [
+    "Rauschen $\\pm 10\\,\\%$ von $\\tau_{\\max}$ pro Takt",
+    "bis 15.6 Nm an Gelenk 1",
+    "nur 80 % von $G$"
+   ],
+   "keywords_en": [
+    "noise $\\pm 10\\,\\%$ of $\\tau_{\\max}$ per cycle",
+    "up to 15.6 Nm at joint 1",
+    "only 80 % of $G$"
+   ],
+   "chapter": "k9",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "const double NOISE_RATIO = 0.1;",
+    "lines": 2,
+    "mark": []
+   },
+   "source": "Bericht C5 (b), Code",
+   "drill": {
+    "fields": [
+     {
+      "label": "\\text{Rauschen}\\ \\pm",
+      "answer": [
+       10
+      ],
+      "tol": 0.01,
+      "unit": "%"
+     },
+     {
+      "label": "G\\text{-Anteil}",
+      "answer": [
+       80
+      ],
+      "tol": 0.01,
+      "unit": "%"
+     },
+     {
+      "label": "\\tau_{1,\\text{Rauschen}}",
+      "answer": [
+       15.6
+      ],
+      "tol": 0.051,
+      "unit": "Nm"
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z-C5-detJ",
+   "task": "C5",
+   "part": "C",
+   "kind": "zahl",
+   "q_de": "Bei welchen Werten von $|\\det J|$ war die Abweichung mit 80 % von $G$ groß, bei welchen klein?",
+   "q_en": "For which values of $|\\det J|$ was the deviation with 80 % of $G$ large, for which small?",
+   "a_de": "Groß (bis 3.9 mm) im ersten Viertel und am Ende, wo $|\\det J|$ etwa 0.10 bis 0.12 ist. Klein (1.7 mm) in der Mitte, wo $|\\det J|$ etwa 0.16 bis 0.18 ist.",
+   "a_en": "Large (up to 3.9 mm) in the first quarter and at the end, where $|\\det J|$ is about 0.10 to 0.12. Small (1.7 mm) in the middle, where $|\\det J|$ is about 0.16 to 0.18.",
+   "keywords_de": [
+    "groß bei $|\\det J| \\approx 0.10$–$0.12$ (bis 3.9 mm)",
+    "klein bei $|\\det J| \\approx 0.16$–$0.18$ (1.7 mm)"
+   ],
+   "keywords_en": [
+    "large at $|\\det J| \\approx 0.10$–$0.12$ (up to 3.9 mm)",
+    "small at $|\\det J| \\approx 0.16$–$0.18$ (1.7 mm)"
+   ],
+   "chapter": "k9",
+   "code": null,
+   "source": "Bericht C5 (b)",
+   "drill": {
+    "fields": [
+     {
+      "label": "|\\det J|\\ \\text{(groß, von–bis)}",
+      "answer": [
+       0.1,
+       0.12
+      ],
+      "tol": 0.006,
+      "unit": ""
+     },
+     {
+      "label": "|\\det J|\\ \\text{(klein, von–bis)}",
+      "answer": [
+       0.16,
+       0.18
+      ],
+      "tol": 0.006,
+      "unit": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z-modes",
+   "task": "Allgemein",
+   "part": "Allgemein",
+   "kind": "zahl",
+   "q_de": "Welche Nummern haben njtrack, proj1, proj2 und proj3 im kp/kv-Befehl der Konsole?",
+   "q_en": "Which numbers do njtrack, proj1, proj2 and proj3 have in the kp/kv console command?",
+   "a_de": "njtrack = 11, proj1 = 21, proj2 = 22, proj3 = 23 (z. B. <code>kp 21 3000 1350 300</code>). Die Bonus-Regler: nxtrack 13, xtrack 14, ntrack 17, line 20, alle mit den Gains von proj2.",
+   "a_en": "njtrack = 11, proj1 = 21, proj2 = 22, proj3 = 23 (e.g. <code>kp 21 3000 1350 300</code>). The bonus controllers: nxtrack 13, xtrack 14, ntrack 17, line 20, all with the gains of proj2.",
+   "keywords_de": [
+    "njtrack 11, proj1 21",
+    "proj2 22, proj3 23",
+    "Bonus: 13, 14, 17, 20 mit den Gains von proj2"
+   ],
+   "keywords_en": [
+    "njtrack 11, proj1 21",
+    "proj2 22, proj3 23",
+    "bonus: 13, 14, 17, 20 with the gains of proj2"
+   ],
+   "chapter": "k7",
+   "code": null,
+   "source": "Spickzettel (Gains und Zahlen, Demo im Simulator)",
+   "drill": {
+    "fields": [
+     {
+      "label": "\\text{njtrack, proj1, proj2, proj3}",
+      "answer": [
+       11,
+       21,
+       22,
+       23
+      ],
+      "tol": 0,
+      "unit": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z-500Hz",
+   "task": "Allgemein",
+   "part": "Allgemein",
+   "kind": "zahl",
+   "q_de": "Mit welchem Takt läuft die Regelschleife auf dem echten Puma?",
+   "q_en": "At which rate does the control loop run on the real Puma?",
+   "a_de": "Mit 500 Hz auf einem Echtzeit-PC mit QNX. Deshalb C++98, kein dynamischer Speicher, keine Ausgaben.",
+   "a_en": "At 500 Hz on a real-time PC with QNX. That is why C++98, no dynamic memory, no output.",
+   "keywords_de": [
+    "500 Hz",
+    "Echtzeit-PC mit QNX",
+    "deshalb C++98, statischer Speicher, keine Ausgaben"
+   ],
+   "keywords_en": [
+    "500 Hz",
+    "real-time PC with QNX",
+    "that is why C++98, static memory, no output"
+   ],
+   "chapter": "k6",
+   "code": null,
+   "source": "Spickzettel, Allgemeine Fragen",
+   "drill": {
+    "fields": [
+     {
+      "label": "f",
+      "answer": [
+       500
+      ],
+      "tol": 0,
+      "unit": "Hz"
+     }
+    ]
+   }
+  },
+  {
+   "id": "K-setCircleTarget",
+   "task": "C1",
+   "part": "C",
+   "kind": "code",
+   "q_de": "Was macht <code>setCircleTarget</code>, Zeile für Zeile? Welche <code>gv</code>-Variablen liest und schreibt es?",
+   "q_en": "What does <code>setCircleTarget</code> do, line by line? Which <code>gv</code> variables does it read and write?",
+   "a_de": "Genau die Formeln aus der Herleitung. Die ersten drei Zeilen setzen die Soll-Position <code>gv.xd</code>: Mittelpunkt plus $r(\\cos\\beta, \\sin\\beta)$, Orientierung 0 (aufrecht). Die nächsten drei setzen die Soll-Geschwindigkeit <code>gv.dxd</code> $= r\\dot\\beta(-\\sin\\beta, \\cos\\beta)$, Winkelgeschwindigkeit 0. Es schreibt nur <code>gv.xd</code> und <code>gv.dxd</code> und liest keine Messwerte. Wir haben es in eine eigene Funktion gelegt, weil proj3 und der Bonus denselben Kreis brauchen, nur mit anderem $\\beta(t)$.",
+   "a_en": "Exactly the formulas from the derivation. The first three lines set the desired position <code>gv.xd</code>: center plus $r(\\cos\\beta, \\sin\\beta)$, orientation 0 (upright). The next three set the desired velocity <code>gv.dxd</code> $= r\\dot\\beta(-\\sin\\beta, \\cos\\beta)$, angular velocity 0. It only writes <code>gv.xd</code> and <code>gv.dxd</code> and reads no measured values. We put it into its own function because proj3 and the bonus need the same circle, only with a different $\\beta(t)$.",
+   "keywords_de": [
+    "<code>gv.xd</code> = Mittelpunkt + $r(\\cos\\beta, \\sin\\beta)$, $\\alpha_d = 0$",
+    "<code>gv.dxd</code> = $r\\dot\\beta(-\\sin\\beta, \\cos\\beta)$, 0",
+    "schreibt nur gv.xd, gv.dxd",
+    "eigene Funktion, weil proj3 und Bonus denselben Kreis mit anderem $\\beta(t)$ brauchen"
+   ],
+   "keywords_en": [
+    "<code>gv.xd</code> = center + $r(\\cos\\beta, \\sin\\beta)$, $\\alpha_d = 0$",
+    "<code>gv.dxd</code> = $r\\dot\\beta(-\\sin\\beta, \\cos\\beta)$, 0",
+    "only writes gv.xd, gv.dxd",
+    "own function because proj3 and bonus need the same circle with another $\\beta(t)$"
+   ],
+   "chapter": "k7",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void setCircleTarget(GlobalVariables& gv, double beta, double dbeta)",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Code (control.cpp / forwardkinematics.cpp) und Spickzettel-Erklärung"
+  },
+  {
+   "id": "K-operationalSpaceControl",
+   "task": "C2",
+   "part": "C",
+   "kind": "code",
+   "q_de": "Was macht <code>operationalSpaceControl</code>, Zeile für Zeile? Welche <code>gv</code>-Variablen liest und schreibt es?",
+   "q_en": "What does <code>operationalSpaceControl</code> do, line by line? Which <code>gv</code> variables does it read and write?",
+   "a_de": "Zeile 1: die Kraft am Endeffektor $F = -k_p(x - x_d) - k_v(\\dot x - \\dot x_d)$ aus <code>gv.kp</code>, <code>gv.x</code>, <code>gv.xd</code>, <code>gv.kv</code>, <code>gv.dx</code>, <code>gv.dxd</code>; die dritte Komponente ist ein Moment für die Orientierung. <code>*</code> zwischen <code>PrVector</code>s ist elementweise, jede Komponente hat ihr eigenes Gain. Zeile 2: $\\tau = J^T F + G$ mit <code>gv.Jtranspose</code> ($3 \\times 3$) und <code>gv.G</code> vom Simulator, hier ist <code>*</code> ein Matrix-mal-Vektor-Produkt. Ergebnis in <code>gv.tau</code>. Im Blatt steht <code>gv.Jtransposed</code>, im Header heißt es <code>gv.Jtranspose</code>.",
+   "a_en": "Line 1: the force at the end effector $F = -k_p(x - x_d) - k_v(\\dot x - \\dot x_d)$ from <code>gv.kp</code>, <code>gv.x</code>, <code>gv.xd</code>, <code>gv.kv</code>, <code>gv.dx</code>, <code>gv.dxd</code>; the third entry is a torque for the orientation. <code>*</code> between <code>PrVector</code>s is element-wise, every component has its own gain. Line 2: $\\tau = J^T F + G$ with <code>gv.Jtranspose</code> ($3 \\times 3$) and <code>gv.G</code> from the simulator, here <code>*</code> is a matrix-vector product. Result in <code>gv.tau</code>. The sheet writes <code>gv.Jtransposed</code>, in the header it is <code>gv.Jtranspose</code>.",
+   "keywords_de": [
+    "$F = -k_p(x - x_d) - k_v(\\dot x - \\dot x_d)$, elementweise",
+    "$\\tau = J^T F + G$, Matrix mal Vektor",
+    "alles vom Simulator: gv.x, gv.dx, gv.Jtranspose, gv.G",
+    "schreibt gv.tau"
+   ],
+   "keywords_en": [
+    "$F = -k_p(x - x_d) - k_v(\\dot x - \\dot x_d)$, element-wise",
+    "$\\tau = J^T F + G$, matrix times vector",
+    "everything from the simulator: gv.x, gv.dx, gv.Jtranspose, gv.G",
+    "writes gv.tau"
+   ],
+   "chapter": "k7",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void operationalSpaceControl(GlobalVariables& gv)",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Code (control.cpp / forwardkinematics.cpp) und Spickzettel-Erklärung"
+  },
+  {
+   "id": "K-proj2Control",
+   "task": "C1",
+   "part": "C",
+   "kind": "code",
+   "q_de": "Was macht <code>proj2Control</code>, Zeile für Zeile? Welche <code>gv</code>-Variablen liest und schreibt es?",
+   "q_en": "What does <code>proj2Control</code> do, line by line? Which <code>gv</code> variables does it read and write?",
+   "a_de": "$\\beta$ wächst linear mit der Zeit: $\\beta = \\dot\\beta\\,(t - t_{start})$ aus <code>gv.curTime</code> und <code>circle_start_time</code>, das <code>initProj2Control</code> beim Start gesetzt hat. Dann setzt <code>setCircleTarget</code> mit konstantem $\\dot\\beta = \\frac{2\\pi}{5}$ die Sollwerte <code>gv.xd</code>, <code>gv.dxd</code>, und <code>operationalSpaceControl</code> rechnet <code>gv.tau</code>. Der Kreis läuft weiter, bis ein anderer Regler startet.",
+   "a_en": "$\\beta$ grows linearly with time: $\\beta = \\dot\\beta\\,(t - t_{start})$ from <code>gv.curTime</code> and <code>circle_start_time</code>, which <code>initProj2Control</code> set at the start. Then <code>setCircleTarget</code> sets the targets <code>gv.xd</code>, <code>gv.dxd</code> with constant $\\dot\\beta = \\frac{2\\pi}{5}$, and <code>operationalSpaceControl</code> computes <code>gv.tau</code>. The circle keeps going until another controller is started.",
+   "keywords_de": [
+    "$\\beta = \\dot\\beta\\,(t - t_{start})$ aus gv.curTime",
+    "Startzeit aus initProj2Control (circle_start_time)",
+    "setCircleTarget mit konstantem $\\dot\\beta = \\frac{2\\pi}{5}$",
+    "operationalSpaceControl rechnet gv.tau"
+   ],
+   "keywords_en": [
+    "$\\beta = \\dot\\beta\\,(t - t_{start})$ from gv.curTime",
+    "start time from initProj2Control (circle_start_time)",
+    "setCircleTarget with constant $\\dot\\beta = \\frac{2\\pi}{5}$",
+    "operationalSpaceControl computes gv.tau"
+   ],
+   "chapter": "k7",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void proj2Control(GlobalVariables& gv)",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Code (control.cpp / forwardkinematics.cpp) und Spickzettel-Erklärung"
+  },
+  {
+   "id": "K-proj3Control",
+   "task": "C4",
+   "part": "C",
+   "kind": "code",
+   "q_de": "Was macht <code>proj3Control</code>, Zeile für Zeile? Welche <code>gv</code>-Variablen liest und schreibt es?",
+   "q_en": "What does <code>proj3Control</code> do, line by line? Which <code>gv</code> variables does it read and write?",
+   "a_de": "Zeit seit dem Start aus <code>gv.curTime</code> und <code>circle_start_time</code>. $t_b = \\dot\\beta/\\ddot\\beta = 5$ s und $t_f = \\beta_f/\\dot\\beta + t_b = 15 + 5 = 20$ s werden gerechnet, nicht eingetippt ($\\ddot\\beta = 2\\pi/25$, $\\beta_f = 3 \\cdot 2\\pi$ als Konstanten). Dann die vier Fälle der Formel: Blend 1 ($\\beta = \\frac12\\ddot\\beta t^2$), linearer Teil, Blend 2 gespiegelt mit <code>t_left</code> $= t_f - t$, danach $\\beta = 6\\pi$ halten. Zum Schluss wie proj2: <code>setCircleTarget</code> schreibt <code>gv.xd</code>, <code>gv.dxd</code>, <code>operationalSpaceControl</code> schreibt <code>gv.tau</code>.",
+   "a_en": "Time since the start from <code>gv.curTime</code> and <code>circle_start_time</code>. $t_b = \\dot\\beta/\\ddot\\beta = 5$ s and $t_f = \\beta_f/\\dot\\beta + t_b = 15 + 5 = 20$ s are computed, not typed in ($\\ddot\\beta = 2\\pi/25$, $\\beta_f = 3 \\cdot 2\\pi$ as constants). Then the four cases of the formula: blend 1 ($\\beta = \\frac12\\ddot\\beta t^2$), linear part, blend 2 mirrored with <code>t_left</code> $= t_f - t$, afterwards hold $\\beta = 6\\pi$. At the end as in proj2: <code>setCircleTarget</code> writes <code>gv.xd</code>, <code>gv.dxd</code>, <code>operationalSpaceControl</code> writes <code>gv.tau</code>.",
+   "keywords_de": [
+    "$t_b$ und $t_f$ gerechnet, nicht eingetippt (5 s, 20 s)",
+    "vier Fälle: Blend 1, linear, Blend 2 gespiegelt, halten",
+    "<code>t_left</code> $= t_f - t$ für den zweiten Blend",
+    "dann setCircleTarget und operationalSpaceControl wie proj2"
+   ],
+   "keywords_en": [
+    "$t_b$ and $t_f$ computed, not typed in (5 s, 20 s)",
+    "four cases: blend 1, linear, blend 2 mirrored, hold",
+    "<code>t_left</code> $= t_f - t$ for the second blend",
+    "then setCircleTarget and operationalSpaceControl as in proj2"
+   ],
+   "chapter": "k8",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void proj3Control(GlobalVariables& gv)",
+    "lines": null,
+    "mark": [
+     "double tb = vel / acc;",
+     "double tf = CIRCLE_TOTAL_ANGLE / vel + tb;"
+    ]
+   },
+   "source": "Code (control.cpp / forwardkinematics.cpp) und Spickzettel-Erklärung"
+  },
+  {
+   "id": "K-bonusCircle",
+   "task": "C5",
+   "part": "C",
+   "kind": "code",
+   "q_de": "Was macht <code>bonusCircle</code>, Zeile für Zeile? Welche <code>gv</code>-Variablen liest und schreibt es?",
+   "q_en": "What does <code>bonusCircle</code> do, line by line? Which <code>gv</code> variables does it read and write?",
+   "a_de": "Der Kreis von proj2 mit konstanter Winkelgeschwindigkeit, nur mit eigener Startzeit <code>bonus_start_time</code> (gesetzt in <code>initNxtrackControl</code> bzw. <code>initNtrackControl</code>): $\\beta = \\dot\\beta\\,(t - t_{start})$ aus <code>gv.curTime</code>, dann <code>setCircleTarget</code> und <code>operationalSpaceControl</code>. Die Störungen kommen danach in <code>nxtrackControl</code> und <code>ntrackControl</code> dazu.",
+   "a_en": "The circle of proj2 with constant angular velocity, only with its own start time <code>bonus_start_time</code> (set in <code>initNxtrackControl</code> or <code>initNtrackControl</code>): $\\beta = \\dot\\beta\\,(t - t_{start})$ from <code>gv.curTime</code>, then <code>setCircleTarget</code> and <code>operationalSpaceControl</code>. The disturbances are added afterwards in <code>nxtrackControl</code> and <code>ntrackControl</code>.",
+   "keywords_de": [
+    "Kreis von proj2, konstantes $\\dot\\beta$",
+    "eigene Startzeit bonus_start_time",
+    "setCircleTarget + operationalSpaceControl",
+    "Störungen kommen danach dazu"
+   ],
+   "keywords_en": [
+    "circle of proj2, constant $\\dot\\beta$",
+    "own start time bonus_start_time",
+    "setCircleTarget + operationalSpaceControl",
+    "disturbances are added afterwards"
+   ],
+   "chapter": "k9",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void bonusCircle(GlobalVariables& gv)",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Code (control.cpp / forwardkinematics.cpp) und Spickzettel-Erklärung"
+  },
+  {
+   "id": "K-nxtrackControl",
+   "task": "C5",
+   "part": "C",
+   "kind": "code",
+   "q_de": "Was macht <code>nxtrackControl</code>, Zeile für Zeile? Welche <code>gv</code>-Variablen liest und schreibt es?",
+   "q_en": "What does <code>nxtrackControl</code> do, line by line? Which <code>gv</code> variables does it read and write?",
+   "a_de": "Erst der normale Kreis (<code>bonusCircle</code>), dann auf jedes Moment <code>gv.tau[i]</code> eine Zufallszahl zwischen $-10\\,\\%$ und $+10\\,\\%$ von $\\tau_{\\max}$ (<code>NOISE_RATIO * gv.taumax[i] * randomUnit()</code>). Die Schleife läuft über <code>gv.dof</code> Gelenke. <code>randomUnit</code> ist ein einfacher eigener Zufallsgenerator, damit kein weiteres Include nötig ist; der feste Startwert gibt in jedem Lauf dasselbe Rauschen.",
+   "a_en": "First the normal circle (<code>bonusCircle</code>), then a random value between $-10\\,\\%$ and $+10\\,\\%$ of $\\tau_{\\max}$ is added to every torque <code>gv.tau[i]</code> (<code>NOISE_RATIO * gv.taumax[i] * randomUnit()</code>). The loop runs over <code>gv.dof</code> joints. <code>randomUnit</code> is a simple random number generator of our own, so no extra include is needed; the fixed start value gives the same noise in every run.",
+   "keywords_de": [
+    "erst der normale Kreis (bonusCircle)",
+    "auf jedes <code>gv.tau[i]</code>: Zufall $\\pm 10\\,\\%$ von <code>gv.taumax[i]</code>",
+    "eigener Zufallsgenerator randomUnit, kein Include",
+    "fester Startwert: jedes Mal dasselbe Rauschen"
+   ],
+   "keywords_en": [
+    "first the normal circle (bonusCircle)",
+    "added to every <code>gv.tau[i]</code>: random $\\pm 10\\,\\%$ of <code>gv.taumax[i]</code>",
+    "own random generator randomUnit, no include",
+    "fixed start value: same noise every run"
+   ],
+   "chapter": "k9",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void nxtrackControl(GlobalVariables& gv)",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Code (control.cpp / forwardkinematics.cpp) und Spickzettel-Erklärung"
+  },
+  {
+   "id": "K-ntrackControl",
+   "task": "C5",
+   "part": "C",
+   "kind": "code",
+   "q_de": "Was macht <code>ntrackControl</code>, Zeile für Zeile? Welche <code>gv</code>-Variablen liest und schreibt es?",
+   "q_en": "What does <code>ntrackControl</code> do, line by line? Which <code>gv</code> variables does it read and write?",
+   "a_de": "Rechnet erst den normalen Kreis (<code>bonusCircle</code>) und zieht dann <code>gv.G * (1.0 - GRAVITY_COMPENSATION_RATIO)</code> von <code>gv.tau</code> ab, also $\\tau = J^T F + G - 0.2\\,G = J^T F + 0.8\\,G$. Damit wird nur 80 % der Schwerkraft kompensiert, ein konstanter Modellfehler.",
+   "a_en": "First computes the normal circle (<code>bonusCircle</code>) and then subtracts <code>gv.G * (1.0 - GRAVITY_COMPENSATION_RATIO)</code> from <code>gv.tau</code>, so $\\tau = J^T F + G - 0.2\\,G = J^T F + 0.8\\,G$. So only 80 % of gravity is compensated, a constant model error.",
+   "keywords_de": [
+    "erst der normale Kreis (bonusCircle)",
+    "zieht $0.2\\,G$ von <code>gv.tau</code> ab",
+    "$\\tau = J^T F + 0.8\\,G$",
+    "konstanter Modellfehler"
+   ],
+   "keywords_en": [
+    "first the normal circle (bonusCircle)",
+    "subtracts $0.2\\,G$ from <code>gv.tau</code>",
+    "$\\tau = J^T F + 0.8\\,G$",
+    "constant model error"
+   ],
+   "chapter": "k9",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void ntrackControl(GlobalVariables& gv)",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Code (control.cpp / forwardkinematics.cpp) und Spickzettel-Erklärung"
+  },
+  {
+   "id": "K-randomUnit",
+   "task": "C5",
+   "part": "C",
+   "kind": "code",
+   "q_de": "Was macht <code>randomUnit</code>, Zeile für Zeile? Welche <code>gv</code>-Variablen liest und schreibt es?",
+   "q_en": "What does <code>randomUnit</code> do, line by line? Which <code>gv</code> variables does it read and write?",
+   "a_de": "Ein einfacher linearer Kongruenzgenerator: Der Zustand <code>noise_state</code> wird mit <code>1103515245</code> multipliziert und um <code>12345</code> erhöht, aus 15 Bits davon wird eine Zahl zwischen $-1$ und $1$. So braucht es kein weiteres Include. Der Startwert 12345 wird in <code>initNxtrackControl</code> zurückgesetzt, deshalb gibt jeder Lauf dasselbe Rauschen. Es benutzt keine <code>gv</code>-Variablen.",
+   "a_en": "A simple linear congruential generator: the state <code>noise_state</code> is multiplied by <code>1103515245</code> and increased by <code>12345</code>, 15 bits of it give a number between $-1$ and $1$. So no extra include is needed. The start value 12345 is reset in <code>initNxtrackControl</code>, so every run gives the same noise. It uses no <code>gv</code> variables.",
+   "keywords_de": [
+    "linearer Kongruenzgenerator (eigener Zufallsgenerator)",
+    "Ergebnis zwischen $-1$ und $1$",
+    "kein weiteres Include nötig",
+    "Startwert in initNxtrackControl zurückgesetzt: gleiches Rauschen in jedem Lauf"
+   ],
+   "keywords_en": [
+    "linear congruential generator (own random generator)",
+    "result between $-1$ and $1$",
+    "no extra include needed",
+    "start value reset in initNxtrackControl: same noise every run"
+   ],
+   "chapter": "k9",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "double randomUnit()",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Code (control.cpp / forwardkinematics.cpp) und Spickzettel-Erklärung"
+  },
+  {
+   "id": "K-setLineTarget",
+   "task": "C5",
+   "part": "C",
+   "kind": "code",
+   "q_de": "Was macht <code>setLineTarget</code>, Zeile für Zeile? Welche <code>gv</code>-Variablen liest und schreibt es?",
+   "q_en": "What does <code>setLineTarget</code> do, line by line? Which <code>gv</code> variables does it read and write?",
+   "a_de": "Linie entlang $x$ von $(0.8, 0.35)$ nach $(0.4, 0.35)$ m und zurück, mit konstanter Bahngeschwindigkeit <code>PATH_SPEED</code> $= r \\cdot 2\\pi/5 = 0.25$ m/s. <code>fmod</code> gibt die zurückgelegte Strecke im aktuellen Hin-und-zurück-Zyklus. Auf dem Hinweg ($s$ kleiner als die Länge 0.4 m) fährt die Hand nach links mit $-0.25$ m/s, auf dem Rückweg mit $+0.25$ m/s. An beiden Enden springt die Geschwindigkeit von $-0.25$ auf $+0.25$ m/s. $y$ und $\\alpha$ bleiben fest. Schreibt <code>gv.xd</code> und <code>gv.dxd</code>; <code>lineControl</code> ruft es mit der Zeit seit <code>bonus_start_time</code> auf und dann <code>operationalSpaceControl</code>.",
+   "a_en": "Line along $x$ from $(0.8, 0.35)$ to $(0.4, 0.35)$ m and back, with constant path speed <code>PATH_SPEED</code> $= r \\cdot 2\\pi/5 = 0.25$ m/s. <code>fmod</code> gives the distance travelled within the current back-and-forth cycle. On the way out ($s$ smaller than the length 0.4 m) the end effector moves left with $-0.25$ m/s, on the way back with $+0.25$ m/s. At both ends the velocity jumps from $-0.25$ to $+0.25$ m/s. $y$ and $\\alpha$ stay fixed. Writes <code>gv.xd</code> and <code>gv.dxd</code>; <code>lineControl</code> calls it with the time since <code>bonus_start_time</code> and then <code>operationalSpaceControl</code>.",
+   "keywords_de": [
+    "Linie $(0.8, 0.35) \\leftrightarrow (0.4, 0.35)$ m, 0.25 m/s",
+    "fmod: Strecke im aktuellen Zyklus",
+    "hin $-0.25$, zurück $+0.25$ m/s: Sprung an den Enden",
+    "schreibt gv.xd, gv.dxd; lineControl ruft danach operationalSpaceControl"
+   ],
+   "keywords_en": [
+    "line $(0.8, 0.35) \\leftrightarrow (0.4, 0.35)$ m, 0.25 m/s",
+    "fmod: distance within the current cycle",
+    "out $-0.25$, back $+0.25$ m/s: jump at the ends",
+    "writes gv.xd, gv.dxd; lineControl then calls operationalSpaceControl"
+   ],
+   "chapter": "k9",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void setLineTarget(GlobalVariables& gv, double t)",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Code (control.cpp / forwardkinematics.cpp) und Spickzettel-Erklärung"
+  },
+  {
+   "id": "K-setSquareTarget",
+   "task": "C5",
+   "part": "C",
+   "kind": "code",
+   "q_de": "Was macht <code>setSquareTarget</code>, Zeile für Zeile? Welche <code>gv</code>-Variablen liest und schreibt es?",
+   "q_en": "What does <code>setSquareTarget</code> do, line by line? Which <code>gv</code> variables does it read and write?",
+   "a_de": "Quadrat mit Seite 0.2 m und den Ecken $(0.8, 0.35)$, $(0.8, 0.55)$, $(0.6, 0.55)$, $(0.6, 0.35)$ m, gegen den Uhrzeigersinn wie der Kreis (hoch, links, runter, rechts). <code>fmod</code> gibt die Strecke in der aktuellen Runde, daraus die aktuelle Seite <code>side</code> und die Strecke <code>along</code> auf ihr. Der Einheitsvektor <code>dir</code> zeigt entlang der Seite; Soll-Position = Ecke + <code>along</code>·<code>dir</code>, Soll-Geschwindigkeit = 0.25 m/s · <code>dir</code>. An jeder Ecke dreht die Geschwindigkeit um 90°. Schreibt <code>gv.xd</code>, <code>gv.dxd</code>; <code>xtrackControl</code> ruft danach <code>operationalSpaceControl</code>.",
+   "a_en": "Square with side 0.2 m and the corners $(0.8, 0.35)$, $(0.8, 0.55)$, $(0.6, 0.55)$, $(0.6, 0.35)$ m, counter-clockwise like the circle (up, left, down, right). <code>fmod</code> gives the distance within the current lap, from it the current side <code>side</code> and the distance <code>along</code> on it. The unit vector <code>dir</code> points along the side; desired position = corner + <code>along</code>·<code>dir</code>, desired velocity = 0.25 m/s · <code>dir</code>. At every corner the velocity turns by 90°. Writes <code>gv.xd</code>, <code>gv.dxd</code>; <code>xtrackControl</code> then calls <code>operationalSpaceControl</code>.",
+   "keywords_de": [
+    "Quadrat, Seite 0.2 m, gegen den Uhrzeigersinn",
+    "fmod: Strecke in der Runde → Seite und Position darauf",
+    "Einheitsvektor dir entlang der Seite, Geschwindigkeit 0.25 m/s · dir",
+    "an jeder Ecke 90° Richtungswechsel (Sprung)"
+   ],
+   "keywords_en": [
+    "square, side 0.2 m, counter-clockwise",
+    "fmod: distance within the lap → side and position on it",
+    "unit vector dir along the side, velocity 0.25 m/s · dir",
+    "90° change of direction at every corner (jump)"
+   ],
+   "chapter": "k9",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void setSquareTarget(GlobalVariables& gv, double t)",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Code (control.cpp / forwardkinematics.cpp) und Spickzettel-Erklärung"
+  },
+  {
+   "id": "K-computeTf",
+   "task": "B2",
+   "part": "B",
+   "kind": "code",
+   "q_de": "Was macht <code>computeTf</code>, Zeile für Zeile? Welche <code>gv</code>-Variablen liest und schreibt es?",
+   "q_en": "What does <code>computeTf</code> do, line by line? Which <code>gv</code> variables does it read and write?",
+   "a_de": "Pro Gelenk (Schleife über <code>gv.dof</code>) beide Grenzen aus der Herleitung: <code>distance</code> $= |q_d - q|$ aus <code>gv.qd</code> und <code>gv.q</code>, <code>tf_velocity</code> $= 1.5\\,|\\Delta q| / \\dot q_{\\max}$ (<code>1.5</code> $= \\frac32$), <code>tf_acceleration</code> $= \\sqrt{6|\\Delta q|/\\ddot q_{\\max}}$. <code>max</code> merkt sich den größten Wert über alle Gelenke. Die Grenzen kommen aus <code>gv.dqmax</code> und <code>gv.ddqmax</code>, nicht hart codiert. Schreibt keine <code>gv</code>-Variable, gibt $t_f$ zurück.",
+   "a_en": "For every joint (loop over <code>gv.dof</code>) both limits from the derivation: <code>distance</code> $= |q_d - q|$ from <code>gv.qd</code> and <code>gv.q</code>, <code>tf_velocity</code> $= 1.5\\,|\\Delta q| / \\dot q_{\\max}$ (<code>1.5</code> $= \\frac32$), <code>tf_acceleration</code> $= \\sqrt{6|\\Delta q|/\\ddot q_{\\max}}$. <code>max</code> keeps the largest value over all joints. The limits come from <code>gv.dqmax</code> and <code>gv.ddqmax</code>, not hard-coded. Writes no <code>gv</code> variable, returns $t_f$.",
+   "keywords_de": [
+    "pro Gelenk $|\\Delta q|$ aus gv.qd − gv.q",
+    "1.5 = $\\frac32$: Geschwindigkeitsgrenze",
+    "$\\sqrt{6|\\Delta q|/\\ddot q_{\\max}}$: Beschleunigungsgrenze",
+    "max über alle Gelenke",
+    "Grenzen aus gv.dqmax / gv.ddqmax, nicht hart codiert"
+   ],
+   "keywords_en": [
+    "per joint $|\\Delta q|$ from gv.qd − gv.q",
+    "1.5 = $\\frac32$: velocity limit",
+    "$\\sqrt{6|\\Delta q|/\\ddot q_{\\max}}$: acceleration limit",
+    "max over all joints",
+    "limits from gv.dqmax / gv.ddqmax, not hard-coded"
+   ],
+   "chapter": "k6",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "double computeTf(GlobalVariables& gv)",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Code (control.cpp / forwardkinematics.cpp) und Spickzettel-Erklärung"
+  },
+  {
+   "id": "K-computeSpline",
+   "task": "B2",
+   "part": "B",
+   "kind": "code",
+   "q_de": "Was macht <code>computeSpline</code>, Zeile für Zeile? Welche <code>gv</code>-Variablen liest und schreibt es?",
+   "q_en": "What does <code>computeSpline</code> do, line by line? Which <code>gv</code> variables does it read and write?",
+   "a_de": "Startzeit <code>spline.t0</code> aus <code>gv.curTime</code>, Dauer aus <code>computeTf</code>. Mit <code>distance</code> $= q_d - q$: $a_0 = q$, $a_1 = 0$ (<code>PrVector(gv.dof)</code> ist ein Nullvektor), $a_2 = \\frac{3}{t_f^2}\\Delta q$, $a_3 = -\\frac{2}{t_f^3}\\Delta q$. Der <code>else</code>-Zweig setzt $a_2 = a_3 = 0$, damit es keine Division durch null gibt, wenn der Arm schon am Ziel steht. <code>spline</code> ist global (Struct aus dem Blatt), damit die Init-Funktion ihn einmal rechnet und der Regler ihn in jedem Takt benutzt.",
+   "a_en": "Start time <code>spline.t0</code> from <code>gv.curTime</code>, duration from <code>computeTf</code>. With <code>distance</code> $= q_d - q$: $a_0 = q$, $a_1 = 0$ (<code>PrVector(gv.dof)</code> is a zero vector), $a_2 = \\frac{3}{t_f^2}\\Delta q$, $a_3 = -\\frac{2}{t_f^3}\\Delta q$. The <code>else</code> branch sets $a_2 = a_3 = 0$, so there is no division by zero when the arm is already at the goal. <code>spline</code> is global (struct from the sheet), so that the init function computes it once and the controller uses it in every cycle.",
+   "keywords_de": [
+    "$t_0$ = gv.curTime, $t_f$ = computeTf",
+    "$a_0 = q$, $a_1 = 0$ (Nullvektor)",
+    "$a_2 = \\frac{3\\Delta q}{t_f^2}$, $a_3 = -\\frac{2\\Delta q}{t_f^3}$",
+    "else-Zweig: keine Division durch null am Ziel",
+    "spline global: einmal rechnen, in jedem Takt benutzen"
+   ],
+   "keywords_en": [
+    "$t_0$ = gv.curTime, $t_f$ = computeTf",
+    "$a_0 = q$, $a_1 = 0$ (zero vector)",
+    "$a_2 = \\frac{3\\Delta q}{t_f^2}$, $a_3 = -\\frac{2\\Delta q}{t_f^3}$",
+    "else branch: no division by zero at the goal",
+    "spline global: compute once, use in every cycle"
+   ],
+   "chapter": "k6",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void computeSpline(GlobalVariables& gv)",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Code (control.cpp / forwardkinematics.cpp) und Spickzettel-Erklärung"
+  },
+  {
+   "id": "K-followSpline",
+   "task": "B2",
+   "part": "B",
+   "kind": "code",
+   "q_de": "Was macht <code>followSpline</code>, Zeile für Zeile? Welche <code>gv</code>-Variablen liest und schreibt es?",
+   "q_en": "What does <code>followSpline</code> do, line by line? Which <code>gv</code> variables does it read and write?",
+   "a_de": "Zeit seit dem Start, mit <code>min</code> auf $t_f$ begrenzt. Spline und Ableitung auswerten und in <code>gv.qd</code>/<code>gv.dqd</code> schreiben. Nach $t_f$ stehen dort Ziel und Geschwindigkeit 0, dann Float ($\\tau = G$). Davor das Regelgesetz aus dem Blatt $\\tau = -k_p(q - q_d) - k_v(\\dot q - \\dot q_d) + G$ mit <code>gv.kp</code>, <code>gv.q</code>, <code>gv.kv</code>, <code>gv.dq</code>, <code>gv.G</code>. <code>*</code> zwischen <code>PrVector</code>s ist elementweise, jedes Gelenk hat sein eigenes $k_p$. <code>njtrackControl</code> und <code>proj1Control</code> rufen nur <code>followSpline</code> auf.",
+   "a_en": "Time since the start, limited to $t_f$ with <code>min</code>. Evaluate the spline and its derivative, write them into <code>gv.qd</code>/<code>gv.dqd</code>. After $t_f$ they hold the goal and zero velocity, then float ($\\tau = G$). Before that the control law from the sheet $\\tau = -k_p(q - q_d) - k_v(\\dot q - \\dot q_d) + G$ with <code>gv.kp</code>, <code>gv.q</code>, <code>gv.kv</code>, <code>gv.dq</code>, <code>gv.G</code>. <code>*</code> between <code>PrVector</code>s is element-wise, every joint has its own $k_p$. <code>njtrackControl</code> and <code>proj1Control</code> only call <code>followSpline</code>.",
+   "keywords_de": [
+    "Zeit mit <code>min</code> auf $t_f$ begrenzt",
+    "Spline und Ableitung → gv.qd, gv.dqd",
+    "nach $t_f$: Ziel, Geschwindigkeit 0, Float ($\\tau = G$)",
+    "davor $\\tau = -k_p(q - q_d) - k_v(\\dot q - \\dot q_d) + G$, elementweise"
+   ],
+   "keywords_en": [
+    "time limited to $t_f$ with <code>min</code>",
+    "spline and derivative → gv.qd, gv.dqd",
+    "after $t_f$: goal, zero velocity, float ($\\tau = G$)",
+    "before: $\\tau = -k_p(q - q_d) - k_v(\\dot q - \\dot q_d) + G$, element-wise"
+   ],
+   "chapter": "k6",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void followSpline(GlobalVariables& gv)",
+    "lines": null,
+    "mark": [
+     "double t = min(gv.curTime - spline.t0, spline.tf);"
+    ]
+   },
+   "source": "Code (control.cpp / forwardkinematics.cpp) und Spickzettel-Erklärung"
+  },
+  {
+   "id": "K-initProj1Control",
+   "task": "B2",
+   "part": "B",
+   "kind": "code",
+   "q_de": "Was macht <code>initProj1Control</code>, Zeile für Zeile? Welche <code>gv</code>-Variablen liest und schreibt es?",
+   "q_en": "What does <code>initProj1Control</code> do, line by line? Which <code>gv</code> variables does it read and write?",
+   "a_de": "Setzt das feste Ziel <code>gv.qd</code> mit <code>toRad(5.5)</code>, <code>toRad(55.4)</code>, <code>toRad(-60.8)</code> $= (0.096, 0.967, -1.061)$ rad und ruft dann <code>computeSpline</code> auf, also derselbe kubische Spline wie bei njtrack. So erreichen alle Gelenke das Ziel gleichzeitig. Das Ziel liegt am Kreisstart.",
+   "a_en": "Sets the fixed goal <code>gv.qd</code> with <code>toRad(5.5)</code>, <code>toRad(55.4)</code>, <code>toRad(-60.8)</code> $= (0.096, 0.967, -1.061)$ rad and then calls <code>computeSpline</code>, so the same cubic spline as in njtrack. So all joints reach the goal at the same time. The goal is at the circle start.",
+   "keywords_de": [
+    "<code>gv.qd</code> = toRad(5.5, 55.4, −60.8) = $(0.096, 0.967, -1.061)$ rad",
+    "dann computeSpline wie njtrack",
+    "alle Gelenke gleichzeitig am Ziel",
+    "Ziel = Kreisstart"
+   ],
+   "keywords_en": [
+    "<code>gv.qd</code> = toRad(5.5, 55.4, −60.8) = $(0.096, 0.967, -1.061)$ rad",
+    "then computeSpline as in njtrack",
+    "all joints reach the goal together",
+    "goal = circle start"
+   ],
+   "chapter": "k6",
+   "code": {
+    "file": "control.cpp",
+    "anchor": "void initProj1Control(GlobalVariables& gv)",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Code (control.cpp / forwardkinematics.cpp) und Spickzettel-Erklärung",
+   "scene": {
+    "model": "sheet",
+    "q": "PROJ1_GOAL"
+   }
+  },
+  {
+   "id": "K-computeDH",
+   "task": "A1",
+   "part": "A",
+   "kind": "code",
+   "q_de": "Was macht <code>computeDH</code>, Zeile für Zeile? Welche <code>gv</code>-Variablen liest und schreibt es?",
+   "q_en": "What does <code>computeDH</code> do, line by line? Which <code>gv</code> variables does it read and write?",
+   "a_de": "Jede Zeile von <code>DH</code> ist eine Zeile der Tabelle, in der Reihenfolge $(\\alpha_{i-1}, a_{i-1}, d_i, \\theta_i)$, für die Frames 1, 2, 3, E. $\\alpha$ und $d$ sind überall 0, $a$ ist 0, <code>l1</code>, <code>l2</code>, <code>l3</code>, $\\theta$ sind die Gelenkwinkel <code>angles[0..2]</code>, in Zeile 2 mit <code>- HALF_PI</code>, in Zeile E 0. <code>HALF_PI</code> ist eine eigene Konstante, weil wir keine weiteren Includes benutzen dürfen. Teil A benutzt keine <code>gv</code>-Variablen, nur die Member der Klasse.",
+   "a_en": "Each row of <code>DH</code> is one row of the table, in the order $(\\alpha_{i-1}, a_{i-1}, d_i, \\theta_i)$, for the frames 1, 2, 3, E. $\\alpha$ and $d$ are 0 everywhere, $a$ is 0, <code>l1</code>, <code>l2</code>, <code>l3</code>, $\\theta$ are the joint angles <code>angles[0..2]</code>, in row 2 with <code>- HALF_PI</code>, in row E 0. <code>HALF_PI</code> is our own constant, because we may not use additional includes. Part A uses no <code>gv</code> variables, only members of the class.",
+   "keywords_de": [
+    "jede Zeile: $(\\alpha_{i-1}, a_{i-1}, d_i, \\theta_i)$",
+    "$a$: 0, l1, l2, l3",
+    "$\\theta$: angles, Zeile 2 mit $-$HALF_PI, Zeile E 0",
+    "HALF_PI eigene Konstante (keine weiteren Includes)"
+   ],
+   "keywords_en": [
+    "each row: $(\\alpha_{i-1}, a_{i-1}, d_i, \\theta_i)$",
+    "$a$: 0, l1, l2, l3",
+    "$\\theta$: angles, row 2 with $-$HALF_PI, row E 0",
+    "HALF_PI own constant (no additional includes)"
+   ],
+   "chapter": "k2",
+   "code": {
+    "file": "forwardkinematics.cpp",
+    "anchor": "void ForwardKinematicsPuma2D::computeDH()",
+    "lines": null,
+    "mark": [
+     "DH[1][3] = angles[1] - HALF_PI;"
+    ]
+   },
+   "source": "Code (control.cpp / forwardkinematics.cpp) und Spickzettel-Erklärung",
+   "scene": {
+    "model": "sheet",
+    "q": [
+     0,
+     0,
+     0
+    ],
+    "frames": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "E"
+    ]
+   }
+  },
+  {
+   "id": "K-computeT0_E",
+   "task": "A2",
+   "part": "A",
+   "kind": "code",
+   "q_de": "Was macht <code>computeT0_E</code>, Zeile für Zeile? Welche <code>gv</code>-Variablen liest und schreibt es?",
+   "q_en": "What does <code>computeT0_E</code> do, line by line? Which <code>gv</code> variables does it read and write?",
+   "a_de": "Schreibt direkt die vereinfachte Matrix, ohne zu multiplizieren. <code>c1</code>, <code>s12</code>, <code>c123</code>, … sind Sinus und Kosinus der Winkelsummen. Rotation $\\begin{pmatrix} s_{123} & c_{123} \\\\ -c_{123} & s_{123}\\end{pmatrix}$, Position $x = L_1c_1 + L_2s_{12} + L_3s_{123}$, $y = L_1s_1 - L_2c_{12} - L_3c_{123}$, Rest wie bei einer ebenen Transformation. Die vier Einzelmatrizen stehen in <code>computeT0_1</code> bis <code>computeT3_E</code>, mit Herleitung im Kommentar.",
+   "a_en": "Writes the simplified matrix directly, it does not multiply. <code>c1</code>, <code>s12</code>, <code>c123</code>, … are sine and cosine of the angle sums. Rotation $\\begin{pmatrix} s_{123} & c_{123} \\\\ -c_{123} & s_{123}\\end{pmatrix}$, position $x = L_1c_1 + L_2s_{12} + L_3s_{123}$, $y = L_1s_1 - L_2c_{12} - L_3c_{123}$, the rest as for a planar transformation. The four single matrices are in <code>computeT0_1</code> to <code>computeT3_E</code>, with the derivation in the comment.",
+   "keywords_de": [
+    "vereinfachte Matrix direkt, keine Multiplikation",
+    "c1, s12, c123: Sinus/Kosinus der Winkelsummen",
+    "Rotation aus $s_{123}$, $c_{123}$; Position in der letzten Spalte",
+    "Einzelmatrizen in computeT0_1 … computeT3_E"
+   ],
+   "keywords_en": [
+    "simplified matrix directly, no multiplication",
+    "c1, s12, c123: sine/cosine of the angle sums",
+    "rotation from $s_{123}$, $c_{123}$; position in the last column",
+    "single matrices in computeT0_1 … computeT3_E"
+   ],
+   "chapter": "k3",
+   "code": {
+    "file": "forwardkinematics.cpp",
+    "anchor": "void ForwardKinematicsPuma2D::computeT0_E()",
+    "lines": null,
+    "mark": [
+     "T0_E[0][3] =",
+     "T0_E[1][3] ="
+    ]
+   },
+   "source": "Code (control.cpp / forwardkinematics.cpp) und Spickzettel-Erklärung"
+  },
+  {
+   "id": "K-computeF",
+   "task": "A3",
+   "part": "A",
+   "kind": "code",
+   "q_de": "Was macht <code>computeF</code>, Zeile für Zeile? Welche <code>gv</code>-Variablen liest und schreibt es?",
+   "q_en": "What does <code>computeF</code> do, line by line? Which <code>gv</code> variables does it read and write?",
+   "a_de": "$x$ und $y$ aus der letzten Spalte von <code>T0_E</code> (<code>T0_E[0][3]</code>, <code>T0_E[1][3]</code>). $\\alpha$ als Summe der Gelenkwinkel minus <code>HALF_PI</code>, also $\\alpha = q_1 + q_2 + q_3 - \\frac{\\pi}{2}$; laut Code-Kommentar dasselbe wie <code>atan2(T0_E[1][0], T0_E[0][0])</code>. Setzt voraus, dass <code>T0_E</code> schon gerechnet ist.",
+   "a_en": "$x$ and $y$ from the last column of <code>T0_E</code> (<code>T0_E[0][3]</code>, <code>T0_E[1][3]</code>). $\\alpha$ as the sum of the joint angles minus <code>HALF_PI</code>, so $\\alpha = q_1 + q_2 + q_3 - \\frac{\\pi}{2}$; according to the code comment the same as <code>atan2(T0_E[1][0], T0_E[0][0])</code>. It assumes that <code>T0_E</code> is already computed.",
+   "keywords_de": [
+    "x, y aus der letzten Spalte von T0_E",
+    "$\\alpha = q_1 + q_2 + q_3 - \\frac{\\pi}{2}$ (HALF_PI)",
+    "gleich atan2 laut Kommentar",
+    "T0_E muss vorher gerechnet sein"
+   ],
+   "keywords_en": [
+    "x, y from the last column of T0_E",
+    "$\\alpha = q_1 + q_2 + q_3 - \\frac{\\pi}{2}$ (HALF_PI)",
+    "same as atan2 according to the comment",
+    "T0_E has to be computed before"
+   ],
+   "chapter": "k3",
+   "code": {
+    "file": "forwardkinematics.cpp",
+    "anchor": "void ForwardKinematicsPuma2D::computeF()",
+    "lines": null,
+    "mark": [
+     "F[2] ="
+    ]
+   },
+   "source": "Code (control.cpp / forwardkinematics.cpp) und Spickzettel-Erklärung"
+  },
+  {
+   "id": "K-computeJ",
+   "task": "A4",
+   "part": "A",
+   "kind": "code",
+   "q_de": "Was macht <code>computeJ</code>, Zeile für Zeile? Welche <code>gv</code>-Variablen liest und schreibt es?",
+   "q_en": "What does <code>computeJ</code> do, line by line? Which <code>gv</code> variables does it read and write?",
+   "a_de": "Erst Sinus und Kosinus der Winkelsummen (<code>c1</code>, <code>s12</code>, <code>c123</code>, …). Dann schreibt es die Matrix Zeile für Zeile: $x$-Zeile $(-L_1s_1 + L_2c_{12} + L_3c_{123},\\ L_2c_{12} + L_3c_{123},\\ L_3c_{123})$, $y$-Zeile $(L_1c_1 + L_2s_{12} + L_3s_{123},\\ L_2s_{12} + L_3s_{123},\\ L_3s_{123})$, $\\alpha$-Zeile dreimal <code>1.0</code>. Die Spalten werden nach rechts kürzer, weil $q_2$ nur in 12 und 123 steckt und $q_3$ nur in 123.",
+   "a_en": "First sine and cosine of the angle sums (<code>c1</code>, <code>s12</code>, <code>c123</code>, …). Then it writes the matrix row by row: $x$ row $(-L_1s_1 + L_2c_{12} + L_3c_{123},\\ L_2c_{12} + L_3c_{123},\\ L_3c_{123})$, $y$ row $(L_1c_1 + L_2s_{12} + L_3s_{123},\\ L_2s_{12} + L_3s_{123},\\ L_3s_{123})$, $\\alpha$ row three times <code>1.0</code>. The columns get shorter to the right, because $q_2$ is only in 12 and 123 and $q_3$ only in 123.",
+   "keywords_de": [
+    "Sinus/Kosinus der Winkelsummen",
+    "Matrix Zeile für Zeile: x, y, alpha",
+    "$\\alpha$-Zeile dreimal 1.0",
+    "Spalten nach rechts kürzer"
+   ],
+   "keywords_en": [
+    "sine/cosine of the angle sums",
+    "matrix row by row: x, y, alpha",
+    "$\\alpha$ row three times 1.0",
+    "columns get shorter to the right"
+   ],
+   "chapter": "k4",
+   "code": {
+    "file": "forwardkinematics.cpp",
+    "anchor": "void ForwardKinematicsPuma2D::computeJ()",
+    "lines": null,
+    "mark": [
+     "J[0][0] =",
+     "J[1][0] ="
+    ]
+   },
+   "source": "Code (control.cpp / forwardkinematics.cpp) und Spickzettel-Erklärung"
+  }
+ ]
+}

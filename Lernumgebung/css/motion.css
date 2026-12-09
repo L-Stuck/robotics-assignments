@@ -1,0 +1,98 @@
+/* Animations. Short, and never needed to understand or use the page: with <html data-motion="off">
+   (design menu, or the system setting "reduce motion") everything appears at once. Containers are only
+   moved and faded, never scaled, so canvases keep their measured size. */
+
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0s !important;
+}
+
+@keyframes rise { from { opacity: 0; transform: translate3d(var(--enter-x, 0px), 10px, 0); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.4); } 100% { transform: scale(1); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 45% { transform: translateX(4px); } 70% { transform: translateX(-3px); } 88% { transform: translateX(2px); } }
+@keyframes correct { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 55%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+@keyframes halo { 0% { box-shadow: 0 0 0 0 var(--split-hover); } 70%, 100% { box-shadow: 0 0 0 10px transparent; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(-6px) scale(0.97); } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(14px); } }
+@keyframes toast-out { to { opacity: 0; transform: translateY(8px); } }
+@keyframes bar-in { from { transform: scaleY(0); } }
+
+/* ------------------------------------------------------------------ a new step comes in */
+.app.enter-step { --enter-x: 14px; }
+.app.enter-step.back { --enter-x: -14px; }
+.enter-step .step-title { animation: rise 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.enter-step .step-text > * { animation: rise 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-delay: 0.3s; }
+.enter-step .step-text > :nth-child(1) { animation-delay: 0.05s; }
+.enter-step .step-text > :nth-child(2) { animation-delay: 0.09s; }
+.enter-step .step-text > :nth-child(3) { animation-delay: 0.13s; }
+.enter-step .step-text > :nth-child(4) { animation-delay: 0.17s; }
+.enter-step .step-text > :nth-child(5) { animation-delay: 0.21s; }
+.enter-step .step-text > :nth-child(6) { animation-delay: 0.25s; }
+.enter-step .board > * { animation: rise 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-delay: 0.26s; }
+.enter-step .board > :nth-child(1) { animation-delay: 0.1s; }
+.enter-step .board > :nth-child(2) { animation-delay: 0.16s; }
+.enter-step .board > :nth-child(3) { animation-delay: 0.22s; }
+.enter-step .stage-custom > * { animation: fade 0.35s ease-out backwards; animation-delay: 0.06s; }
+
+/* what each design adds to the entrance */
+@keyframes rule-in { from { background-size: 0 2px; } }
+@keyframes dim-in { from { background-size: 0 1px, 1px 7px, 1px 0; } }
+@keyframes write-in { from { clip-path: inset(-10px 100% -24px 0); } to { clip-path: inset(-10px -10px -24px 0); } }
+@keyframes trace-in { from { border-left-color: transparent; padding-left: 0; } }
+:root[data-style="skript"] .enter-step .step-title { animation: rise 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) backwards, rule-in 0.6s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+:root[data-style="blaupause"] .enter-step .step-title { animation: fade 0.3s backwards, dim-in 0.55s 0.05s cubic-bezier(0.3, 0.6, 0.2, 1) backwards; }
+:root[data-style="tafel"] .enter-step .step-title { animation: write-in 0.55s cubic-bezier(0.3, 0.5, 0.4, 1) backwards; }
+:root[data-style="labor"] .enter-step .step-title { animation: fade 0.3s backwards, trace-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+
+/* ------------------------------------------------------------------ sidebar, tabs, progress */
+.chapter-link { transition: background-color 0.18s; }
+.chapter-nr { transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+.chapter-progress > span { transition: width 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.progress-bar > span { transition: width 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.bm-ring { transition: stroke-dashoffset 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.chapter-nr.just-done { animation: pop 0.55s cubic-bezier(0.3, 0.7, 0.3, 1); }
+:root:not([data-style="klassisch"]) .chapter-link.active::before { transform-origin: center; animation: bar-in 0.26s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.step-tab { transition: background-color 0.18s, border-color 0.18s, color 0.18s; }
+.step-tab.just-done { animation: pop 0.5s cubic-bezier(0.3, 0.7, 0.3, 1); }
+
+/* ------------------------------------------------------------------ controls */
+.ui-btn, .design-btn, .collapse-btn, .theme-btn, .ui-segmented button, .ui-quiz-option, .design-card, .rv-toolbar button {
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.08s;
+}
+.ui-btn:active:not(:disabled), .ui-quiz-option:active, .design-card:active { transform: translateY(1px); }
+.step-nav .ui-btn-primary.pulse { animation: halo 1.5s ease-out 2; }
+.path-item { transition: border-color 0.15s, transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.path-item:hover { transform: translateX(3px); }
+
+/* answers and feedback */
+.ui-quiz-option.right { animation: correct 0.6s ease-out; }
+.ui-quiz-option.wrong { animation: shake 0.34s ease-in-out; }
+.ui-quiz-feedback:not(:empty), .ui-predict-verdict:not(:empty) { animation: rise 0.26s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.ui-predict-answer, .ui-pres-a { animation: rise 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.ui-quiz { transition: border-color 0.3s; }
+
+/* menu and message */
+.design-pop:not([hidden]) { animation: pop-in 0.18s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.toast { animation: toast-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.toast.out { animation: toast-out 0.4s ease-in forwards; }
+
+/* the arm in the logo: waves when a chapter is finished or when the mouse is on it */
+@keyframes arm-1 { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-10deg); } 65% { transform: rotate(6deg); } }
+@keyframes arm-2 { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-32deg); } 55% { transform: rotate(16deg); } 80% { transform: rotate(-10deg); } }
+@keyframes arm-3 { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-48deg); } 45% { transform: rotate(28deg); } 70% { transform: rotate(-30deg); } 88% { transform: rotate(12deg); } }
+.brand-mark.wave .bm-l1, .brand-mark:hover .bm-l1 { animation: arm-1 1.2s ease-in-out; }
+.brand-mark.wave .bm-l2, .brand-mark:hover .bm-l2 { animation: arm-2 1.2s ease-in-out; }
+.brand-mark.wave .bm-l3, .brand-mark:hover .bm-l3 { animation: arm-3 1.2s ease-in-out; }
+
+/* ------------------------------------------------------------------ changing the design or the brightness
+   (js/core/theme.js sets .look-change and the centre of the circle) */
+@keyframes look-reveal { from { clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 0px)); } to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 0px)); } }
+:root.look-change::view-transition-old(root) { animation: none; z-index: 1; }
+:root.look-change::view-transition-new(root) { animation: look-reveal 0.6s cubic-bezier(0.4, 0, 0.2, 1); z-index: 2; }
+:root.look-change::view-transition-old(root), :root.look-change::view-transition-new(root) { mix-blend-mode: normal; }

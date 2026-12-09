@@ -1,0 +1,158 @@
+{
+ "runs": [
+  {
+   "name": "proj1",
+   "title": "proj1: Spline zum Kreisstart",
+   "kind": "joint",
+   "group": "",
+   "kp": "3000/1350/300",
+   "kv": "245/70/21",
+   "dt": 0.01,
+   "n": 652,
+   "tEnd": 6.011,
+   "file": "proj1.json"
+  },
+  {
+   "name": "proj2",
+   "title": "proj2: Kreis, konstante Geschwindigkeit",
+   "kind": "task",
+   "group": "",
+   "kp": "8000/8000/200",
+   "kv": "280/280/10",
+   "dt": 0.01,
+   "n": 750,
+   "tEnd": 6.995,
+   "file": "proj2.json"
+  },
+  {
+   "name": "proj3",
+   "title": "proj3: drei Kreise mit Parabolic Blends",
+   "kind": "task",
+   "group": "",
+   "kp": "8000/8000/200",
+   "kv": "280/280/10",
+   "dt": 0.01,
+   "n": 2451,
+   "tEnd": 23.999,
+   "file": "proj3.json"
+  },
+  {
+   "name": "sweep_kp1000",
+   "title": "proj2 mit kp = 1000",
+   "kind": "task",
+   "group": "sweep",
+   "kp": "1000/1000/200",
+   "kv": "100/100/10",
+   "dt": 0.01,
+   "n": 750,
+   "tEnd": 6.995,
+   "file": "sweep_kp1000.json"
+  },
+  {
+   "name": "sweep_kp2000",
+   "title": "proj2 mit kp = 2000",
+   "kind": "task",
+   "group": "sweep",
+   "kp": "2000/2000/200",
+   "kv": "140/140/10",
+   "dt": 0.01,
+   "n": 751,
+   "tEnd": 6.996,
+   "file": "sweep_kp2000.json"
+  },
+  {
+   "name": "sweep_kp4000",
+   "title": "proj2 mit kp = 4000",
+   "kind": "task",
+   "group": "sweep",
+   "kp": "4000/4000/200",
+   "kv": "200/200/10",
+   "dt": 0.01,
+   "n": 750,
+   "tEnd": 6.986,
+   "file": "sweep_kp4000.json"
+  },
+  {
+   "name": "sweep_kp8000",
+   "title": "proj2 mit kp = 8000",
+   "kind": "task",
+   "group": "sweep",
+   "kp": "8000/8000/200",
+   "kv": "280/280/10",
+   "dt": 0.01,
+   "n": 751,
+   "tEnd": 6.996,
+   "file": "sweep_kp8000.json"
+  },
+  {
+   "name": "sweep_kp12000",
+   "title": "proj2 mit kp = 12000",
+   "kind": "task",
+   "group": "sweep",
+   "kp": "12000/12000/200",
+   "kv": "350/350/10",
+   "dt": 0.01,
+   "n": 751,
+   "tEnd": 6.996,
+   "file": "sweep_kp12000.json"
+  },
+  {
+   "name": "bonus_line",
+   "title": "Bonus: Linie hin und zurueck",
+   "kind": "task",
+   "group": "bonus",
+   "kp": "8000/8000/200",
+   "kv": "280/280/10",
+   "dt": 0.01,
+   "n": 1151,
+   "tEnd": 11.004,
+   "file": "bonus_line.json"
+  },
+  {
+   "name": "bonus_square",
+   "title": "Bonus: Quadrat",
+   "kind": "task",
+   "group": "bonus",
+   "kp": "8000/8000/200",
+   "kv": "280/280/10",
+   "dt": 0.01,
+   "n": 851,
+   "tEnd": 7.996,
+   "file": "bonus_square.json"
+  },
+  {
+   "name": "bonus_noise",
+   "title": "Bonus: Kreis mit Drehmomentrauschen",
+   "kind": "task",
+   "group": "bonus",
+   "kp": "8000/8000/200",
+   "kv": "280/280/10",
+   "dt": 0.01,
+   "n": 750,
+   "tEnd": 6.986,
+   "file": "bonus_noise.json"
+  },
+  {
+   "name": "bonus_gravity80",
+   "title": "Bonus: Kreis mit 80 % von G",
+   "kind": "task",
+   "group": "bonus",
+   "kp": "8000/8000/200",
+   "kv": "280/280/10",
+   "dt": 0.01,
+   "n": 751,
+   "tEnd": 6.996,
+   "file": "bonus_gravity80.json"
+  }
+ ],
+ "signals": {
+  "t": "Zeit [s]",
+  "q": "Gelenkwinkel [rad], 3 Reihen",
+  "dq": "Gelenkgeschwindigkeit [rad/s]",
+  "qd": "Soll-Gelenkwinkel [rad]",
+  "tau": "Drehmoment [Nm]",
+  "x": "Ist-Position (x, y, alpha)",
+  "dx": "Ist-Geschwindigkeit",
+  "xd": "Soll-Position (x, y, alpha)"
+ }
+}

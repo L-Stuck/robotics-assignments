@@ -1,0 +1,3236 @@
+{
+ "version": 1,
+ "generated": "2026-12-07",
+ "assignment": 3,
+ "questions": [
+  {
+   "id": "A3-Aa-1",
+   "assignment": 3,
+   "task": "3Aa",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Wie berechnet ihr die Eigenfrequenz $\\omega_n$ und das Dämpfungsmaß $\\zeta_n$ des Systems $16\\ddot x + 16\\dot x + 4x = f$?",
+   "q_en": "How do you compute the natural frequency $\\omega_n$ and the damping ratio $\\zeta_n$ of the system $16\\ddot x + 16\\dot x + 4x = f$?",
+   "a_de": "Aus der Gleichung lesen wir $m = 16$, $b = 16$ und $k = 4$ ab. Mit den Formeln aus dem Tutorial ist $\\omega_n = \\sqrt{k/m} = \\sqrt{4/16} = 0.5$ rad/s. Das Dämpfungsmaß ist $\\zeta_n = \\frac{b}{2\\sqrt{km}} = \\frac{16}{2\\sqrt{64}} = 1$. Dafür setzen wir $f = 0$, also das System ohne Regler.",
+   "a_en": "From the equation we read $m = 16$, $b = 16$ and $k = 4$. With the formulas from the tutorial, $\\omega_n = \\sqrt{k/m} = \\sqrt{4/16} = 0.5$ rad/s. The damping ratio is $\\zeta_n = \\frac{b}{2\\sqrt{km}} = \\frac{16}{2\\sqrt{64}} = 1$. For this we set $f = 0$, so the system without a controller.",
+   "keywords_de": [
+    "$m = 16$, $b = 16$, $k = 4$ ablesen",
+    "$\\omega_n = \\sqrt{k/m} = 0.5$ rad/s",
+    "$\\zeta_n = \\frac{b}{2\\sqrt{km}} = 1$",
+    "natürliches System: $f = 0$"
+   ],
+   "keywords_en": [
+    "read off $m = 16$, $b = 16$, $k = 4$",
+    "$\\omega_n = \\sqrt{k/m} = 0.5$ rad/s",
+    "$\\zeta_n = \\frac{b}{2\\sqrt{km}} = 1$",
+    "natural system: $f = 0$"
+   ],
+   "chapter": "k12",
+   "code": null,
+   "source": "Bericht A3, Teil A, Task 1 (a)"
+  },
+  {
+   "id": "A3-Aa-2",
+   "assignment": 3,
+   "task": "3Aa",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Was für ein System ist das (schwingend, überdämpft, …)? Woran erkennt man es?",
+   "q_en": "What kind of system is it (oscillatory, overdamped, …)? How can you tell?",
+   "a_de": "Das Dämpfungsmaß ist genau $\\zeta_n = 1$, anders gesagt $b = 2\\sqrt{mk} = 16$. Das System ist also kritisch gedämpft (critically damped). Es geht so schnell wie möglich zurück nach $x = 0$, ohne zu schwingen. Laut Tutorial schwingt es für $b < 2\\sqrt{mk}$ (under-damped), für $b > 2\\sqrt{mk}$ ist es überdämpft (over-damped).",
+   "a_en": "The damping ratio is exactly $\\zeta_n = 1$, in other words $b = 2\\sqrt{mk} = 16$. So the system is critically damped. It goes back to $x = 0$ as fast as possible without oscillating. According to the tutorial it oscillates for $b < 2\\sqrt{mk}$ (under-damped) and is over-damped for $b > 2\\sqrt{mk}$.",
+   "keywords_de": [
+    "$\\zeta_n = 1$, also $b = 2\\sqrt{mk}$",
+    "kritisch gedämpft (critically damped)",
+    "schnellstmöglich zurück nach 0, ohne Schwingen",
+    "$b$ kleiner: schwingt, $b$ größer: überdämpft"
+   ],
+   "keywords_en": [
+    "$\\zeta_n = 1$, i.e. $b = 2\\sqrt{mk}$",
+    "critically damped",
+    "back to 0 as fast as possible, no oscillation",
+    "smaller $b$: oscillates, larger $b$: over-damped"
+   ],
+   "chapter": "k12",
+   "code": null,
+   "source": "Bericht A3, Teil A, Task 1 (a), Tutorial Linear Control"
+  },
+  {
+   "id": "A3-Aa-3",
+   "assignment": 3,
+   "task": "3Aa",
+   "part": "A",
+   "kind": "warum",
+   "q_de": "Was würde passieren, wenn die Dämpfung nur $b = 8$ wäre?",
+   "q_en": "What would happen if the damping were only $b = 8$?",
+   "a_de": "Dann wäre $\\zeta = \\frac{8}{2\\sqrt{4 \\cdot 16}} = 0.5$, also kleiner als 1. Das System wäre unterdämpft (under-damped): Die Masse schwingt um $x = 0$, bevor sie zur Ruhe kommt. Die Eigenfrequenz $\\omega_n = 0.5$ rad/s bleibt gleich, weil sie nur von $k$ und $m$ abhängt.",
+   "a_en": "Then $\\zeta = \\frac{8}{2\\sqrt{4 \\cdot 16}} = 0.5$, so smaller than 1. The system would be under-damped: the mass oscillates around $x = 0$ before it comes to rest. The natural frequency $\\omega_n = 0.5$ rad/s stays the same, because it only depends on $k$ and $m$.",
+   "keywords_de": [
+    "$\\zeta = 0.5 < 1$",
+    "unterdämpft, schwingt um 0",
+    "$\\omega_n$ bleibt 0.5 rad/s (nur $k$, $m$)"
+   ],
+   "keywords_en": [
+    "$\\zeta = 0.5 < 1$",
+    "under-damped, oscillates around 0",
+    "$\\omega_n$ stays 0.5 rad/s (only $k$, $m$)"
+   ],
+   "chapter": "k12",
+   "code": null,
+   "source": "Tutorial Linear Control (Einteilung), live gerechnet"
+  },
+  {
+   "id": "A3-Z-Aa",
+   "assignment": 3,
+   "task": "3Aa",
+   "part": "A",
+   "kind": "zahl",
+   "q_de": "Eigenfrequenz und Dämpfungsmaß des natürlichen Systems?",
+   "q_en": "Natural frequency and damping ratio of the natural system?",
+   "a_de": "$\\omega_n = 0.5$ rad/s und $\\zeta_n = 1$, also kritisch gedämpft.",
+   "a_en": "$\\omega_n = 0.5$ rad/s and $\\zeta_n = 1$, so critically damped.",
+   "keywords_de": [
+    "$\\omega_n = 0.5$ rad/s",
+    "$\\zeta_n = 1$"
+   ],
+   "keywords_en": [
+    "$\\omega_n = 0.5$ rad/s",
+    "$\\zeta_n = 1$"
+   ],
+   "chapter": "k12",
+   "code": null,
+   "source": "Bericht A3, Teil A, Task 1 (a)",
+   "drill": {
+    "fields": [
+     {
+      "label": "\\omega_n",
+      "answer": [
+       0.5
+      ],
+      "tol": 0.01,
+      "unit": "rad/s"
+     },
+     {
+      "label": "\\zeta_n",
+      "answer": [
+       1
+      ],
+      "tol": 0.01,
+      "unit": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "A3-Ab-1",
+   "assignment": 3,
+   "task": "3Ab",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Leite den PD-Regler für $k_{CLS} = 16$ und kritische Dämpfung her.",
+   "q_en": "Derive the PD controller for $k_{CLS} = 16$ and critical damping.",
+   "a_de": "Wir setzen $f = -k_p x - k_v\\dot x$ in die Bewegungsgleichung ein ($x_d = 0$). Dann ist $m\\ddot x = -(b + k_v)\\dot x - (k + k_p)x$, also $b' = b + k_v$ und $k' = k + k_p$. Die Steifigkeit soll 16 sein: $k_p = 16 - 4 = 12$. Für kritische Dämpfung brauchen wir $b' = 2\\sqrt{m k'} = 2\\sqrt{16 \\cdot 16} = 32$, also $k_v = 32 - 16 = 16$. Der Regler ist $f = -12x - 16\\dot x$.",
+   "a_en": "We insert $f = -k_p x - k_v\\dot x$ into the equation of motion ($x_d = 0$). Then $m\\ddot x = -(b + k_v)\\dot x - (k + k_p)x$, so $b' = b + k_v$ and $k' = k + k_p$. The stiffness should be 16: $k_p = 16 - 4 = 12$. For critical damping we need $b' = 2\\sqrt{m k'} = 2\\sqrt{16 \\cdot 16} = 32$, so $k_v = 32 - 16 = 16$. The controller is $f = -12x - 16\\dot x$.",
+   "keywords_de": [
+    "einsetzen: $b' = b + k_v$, $k' = k + k_p$",
+    "$k' = 16 \\Rightarrow k_p = 12$",
+    "$b' = 2\\sqrt{mk'} = 32 \\Rightarrow k_v = 16$",
+    "$f = -12x - 16\\dot x$"
+   ],
+   "keywords_en": [
+    "insert: $b' = b + k_v$, $k' = k + k_p$",
+    "$k' = 16 \\Rightarrow k_p = 12$",
+    "$b' = 2\\sqrt{mk'} = 32 \\Rightarrow k_v = 16$",
+    "$f = -12x - 16\\dot x$"
+   ],
+   "chapter": "k13",
+   "code": null,
+   "source": "Bericht A3, Teil A, Task 1 (b)"
+  },
+  {
+   "id": "A3-Ab-2",
+   "assignment": 3,
+   "task": "3Ab",
+   "part": "A",
+   "kind": "warum",
+   "q_de": "Warum ist $k_p = 12$ und nicht 16, obwohl die Steifigkeit 16 sein soll?",
+   "q_en": "Why is $k_p = 12$ and not 16, although the stiffness should be 16?",
+   "a_de": "Die Feder mit $k = 4$ ist schon da. Feder und Regler wirken zusammen, ihre Steifigkeiten addieren sich: $k' = k + k_p$. Der Regler muss deshalb nur noch $16 - 4 = 12$ beitragen. Genauso ist es bei der Dämpfung: $k_v = 32 - 16 = 16$.",
+   "a_en": "The spring with $k = 4$ is already there. Spring and controller act together, their stiffnesses add up: $k' = k + k_p$. So the controller only has to add $16 - 4 = 12$. It is the same with the damping: $k_v = 32 - 16 = 16$.",
+   "keywords_de": [
+    "Feder $k = 4$ ist schon da",
+    "Steifigkeiten addieren sich: $k' = k + k_p$",
+    "$k_p = 16 - 4 = 12$",
+    "genauso $k_v = b' - b$"
+   ],
+   "keywords_en": [
+    "the spring $k = 4$ is already there",
+    "stiffnesses add up: $k' = k + k_p$",
+    "$k_p = 16 - 4 = 12$",
+    "same for $k_v = b' - b$"
+   ],
+   "chapter": "k13",
+   "code": null,
+   "source": "Bericht A3, Teil A, Task 1 (b)"
+  },
+  {
+   "id": "A3-Ab-3",
+   "assignment": 3,
+   "task": "3Ab",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Wie prüft ihr, dass der geschlossene Regelkreis wirklich kritisch gedämpft ist?",
+   "q_en": "How do you check that the closed loop really is critically damped?",
+   "a_de": "Mit dem Regler wird die Gleichung zu $16\\ddot x + 32\\dot x + 16x = 0$. Darauf wenden wir wieder die Formel aus dem Tutorial an: $\\zeta = \\frac{32}{2\\sqrt{16 \\cdot 16}} = 1$. Die Steifigkeit ist 16, wie gefordert.",
+   "a_en": "With the controller the equation becomes $16\\ddot x + 32\\dot x + 16x = 0$. We apply the formula from the tutorial again: $\\zeta = \\frac{32}{2\\sqrt{16 \\cdot 16}} = 1$. The stiffness is 16, as required.",
+   "keywords_de": [
+    "geschlossener Kreis $16\\ddot x + 32\\dot x + 16x = 0$",
+    "$\\zeta = \\frac{32}{2\\sqrt{256}} = 1$",
+    "Steifigkeit 16 wie gefordert"
+   ],
+   "keywords_en": [
+    "closed loop $16\\ddot x + 32\\dot x + 16x = 0$",
+    "$\\zeta = \\frac{32}{2\\sqrt{256}} = 1$",
+    "stiffness 16 as required"
+   ],
+   "chapter": "k13",
+   "code": null,
+   "source": "Bericht A3, Teil A, Task 1 (b), Check"
+  },
+  {
+   "id": "A3-Z-Ab",
+   "assignment": 3,
+   "task": "3Ab",
+   "part": "A",
+   "kind": "zahl",
+   "q_de": "Welche Gains hat der PD-Regler aus (b)?",
+   "q_en": "Which gains does the PD controller from (b) have?",
+   "a_de": "$k_p = 12$ und $k_v = 16$, also $f = -12x - 16\\dot x$.",
+   "a_en": "$k_p = 12$ and $k_v = 16$, so $f = -12x - 16\\dot x$.",
+   "keywords_de": [
+    "$k_p = 12$",
+    "$k_v = 16$"
+   ],
+   "keywords_en": [
+    "$k_p = 12$",
+    "$k_v = 16$"
+   ],
+   "chapter": "k13",
+   "code": null,
+   "source": "Bericht A3, Teil A, Task 1 (b)",
+   "drill": {
+    "fields": [
+     {
+      "label": "k_p",
+      "answer": [
+       12
+      ],
+      "tol": 0,
+      "unit": ""
+     },
+     {
+      "label": "k_v",
+      "answer": [
+       16
+      ],
+      "tol": 0,
+      "unit": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "A3-Ac-1",
+   "assignment": 3,
+   "task": "3Ac",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Was ist Control-Law Partitioning, und wie wählt ihr $\\alpha$ und $\\beta$ für $16\\ddot x + 30\\,\\mathrm{sign}(\\dot x) + 4x = f$?",
+   "q_en": "What is control-law partitioning, and how do you choose $\\alpha$ and $\\beta$ for $16\\ddot x + 30\\,\\mathrm{sign}(\\dot x) + 4x = f$?",
+   "a_de": "Wir teilen den Regler in einen Modellteil und einen Servo-Teil: $f = \\alpha f' + \\beta$. Der Modellteil hebt alles auf, was nicht $m\\ddot x$ ist. Deshalb ist $\\alpha = m = 16$ und $\\beta = 30\\,\\mathrm{sign}(\\dot x) + 4x$. Eingesetzt bleibt $16\\ddot x = 16 f'$, also $\\ddot x = f'$: Es bleibt eine Einheitsmasse, die der Servo-Teil $f'$ regelt.",
+   "a_en": "We split the controller into a model-based part and a servo part: $f = \\alpha f' + \\beta$. The model-based part cancels everything that is not $m\\ddot x$. So $\\alpha = m = 16$ and $\\beta = 30\\,\\mathrm{sign}(\\dot x) + 4x$. Inserted, $16\\ddot x = 16 f'$ is left, so $\\ddot x = f'$: a unit mass remains, which the servo part $f'$ controls.",
+   "keywords_de": [
+    "$f = \\alpha f' + \\beta$: Modellteil und Servo-Teil",
+    "$\\alpha = m = 16$",
+    "$\\beta = 30\\,\\mathrm{sign}(\\dot x) + 4x$ hebt Reibung und Feder auf",
+    "übrig bleibt $\\ddot x = f'$ (Einheitsmasse)"
+   ],
+   "keywords_en": [
+    "$f = \\alpha f' + \\beta$: model-based part and servo part",
+    "$\\alpha = m = 16$",
+    "$\\beta = 30\\,\\mathrm{sign}(\\dot x) + 4x$ cancels friction and spring",
+    "left: $\\ddot x = f'$ (unit mass)"
+   ],
+   "chapter": "k13",
+   "code": null,
+   "source": "Bericht A3, Teil A, Task 1 (c)"
+  },
+  {
+   "id": "A3-Ac-2",
+   "assignment": 3,
+   "task": "3Ac",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Wie sieht der Servo-Teil $f'$ aus, und welche Fehlergleichung ergibt sich?",
+   "q_en": "What does the servo part $f'$ look like, and which error equation follows?",
+   "a_de": "Wir nehmen das Trajektorien-Folge-Gesetz aus dem Blatt: $f' = \\ddot x_d - k'_v(\\dot x - \\dot x_d) - k'_p(x - x_d)$. Mit $\\ddot x = f'$ und dem Fehler $e = x - x_d$ folgt $\\ddot e + k'_v\\dot e + k'_p e = 0$. Achtung: Das Blatt definiert $e = x - x_d$, das Tutorial $e = x_d - x$. Wir halten uns an das Blatt.",
+   "a_en": "We use the trajectory-following law from the sheet: $f' = \\ddot x_d - k'_v(\\dot x - \\dot x_d) - k'_p(x - x_d)$. With $\\ddot x = f'$ and the error $e = x - x_d$ this gives $\\ddot e + k'_v\\dot e + k'_p e = 0$. Careful: the sheet defines $e = x - x_d$, the tutorial $e = x_d - x$. We follow the sheet.",
+   "keywords_de": [
+    "$f' = \\ddot x_d - k'_v(\\dot x - \\dot x_d) - k'_p(x - x_d)$",
+    "mit $\\ddot x = f'$: $\\ddot e + k'_v\\dot e + k'_p e = 0$",
+    "$e = x - x_d$ (Blatt), Tutorial: $e = x_d - x$"
+   ],
+   "keywords_en": [
+    "$f' = \\ddot x_d - k'_v(\\dot x - \\dot x_d) - k'_p(x - x_d)$",
+    "with $\\ddot x = f'$: $\\ddot e + k'_v\\dot e + k'_p e = 0$",
+    "$e = x - x_d$ (sheet), tutorial: $e = x_d - x$"
+   ],
+   "chapter": "k13",
+   "code": null,
+   "source": "Bericht A3, Teil A, Task 1 (c)"
+  },
+  {
+   "id": "A3-Ac-3",
+   "assignment": 3,
+   "task": "3Ac",
+   "part": "A",
+   "kind": "warum",
+   "q_de": "Warum ist $k'_p = 1$ und nicht 16, obwohl $k_{CLS} = 16$ sein soll?",
+   "q_en": "Why is $k'_p = 1$ and not 16, although $k_{CLS} = 16$ is required?",
+   "a_de": "$f'$ regelt eine Einheitsmasse. Die echte Kraft ist $f = \\alpha f'$, also $m$-mal größer. Deshalb ist die Steifigkeit des echten Systems $k' = m\\,k'_p$ (Tutorial, Folie „Closed-loop stiffness“). Aus $16 = 16\\,k'_p$ folgt $k'_p = 1$. Für kritische Dämpfung der Einheitsmasse gilt dann $k'_v = 2\\sqrt{k'_p} = 2$.",
+   "a_en": "$f'$ controls a unit mass. The real force is $f = \\alpha f'$, so $m$ times bigger. That is why the stiffness of the real system is $k' = m\\,k'_p$ (tutorial, slide \"Closed-loop stiffness\"). From $16 = 16\\,k'_p$ we get $k'_p = 1$. For critical damping of the unit mass, $k'_v = 2\\sqrt{k'_p} = 2$.",
+   "keywords_de": [
+    "$f'$ ist Einheitsmassen-Regelung",
+    "echte Kraft $m$-mal größer: $k' = m\\,k'_p$",
+    "$k'_p = 16/16 = 1$",
+    "$k'_v = 2\\sqrt{k'_p} = 2$"
+   ],
+   "keywords_en": [
+    "$f'$ is a unit-mass control",
+    "real force is $m$ times bigger: $k' = m\\,k'_p$",
+    "$k'_p = 16/16 = 1$",
+    "$k'_v = 2\\sqrt{k'_p} = 2$"
+   ],
+   "chapter": "k13",
+   "code": null,
+   "source": "Bericht A3, Teil A, Task 1 (c)"
+  },
+  {
+   "id": "A3-Ac-4",
+   "assignment": 3,
+   "task": "3Ac",
+   "part": "A",
+   "kind": "warum",
+   "q_de": "Warum ist das System mit diesem Regler zu jeder Zeit kritisch gedämpft, obwohl die Reibung nicht linear ist?",
+   "q_en": "Why is the system critically damped at all times with this controller, although the friction is not linear?",
+   "a_de": "Die Coulomb-Reibung $30\\,\\mathrm{sign}(\\dot x)$ hängt nur vom Vorzeichen der Geschwindigkeit ab, nicht von ihrer Größe. Der Modellteil $\\beta$ hebt sie aber in jedem Moment genau auf, zusammen mit der Feder $4x$. Dadurch hängt die Fehlergleichung $\\ddot e + 2\\dot e + e = 0$ weder von $x$ noch von $\\dot x$ ab. Ihre Koeffizienten sind fest, also ist $\\zeta = 1$ immer.",
+   "a_en": "The Coulomb friction $30\\,\\mathrm{sign}(\\dot x)$ only depends on the sign of the velocity, not on its size. But the model-based part $\\beta$ cancels it exactly at every moment, together with the spring $4x$. So the error equation $\\ddot e + 2\\dot e + e = 0$ depends neither on $x$ nor on $\\dot x$. Its coefficients are fixed, so $\\zeta = 1$ always.",
+   "keywords_de": [
+    "Reibung hängt nur vom Vorzeichen von $\\dot x$ ab",
+    "$\\beta$ hebt Reibung und Feder in jedem Moment auf",
+    "Fehlergleichung unabhängig von $x$, $\\dot x$",
+    "feste Koeffizienten: $\\zeta = 1$ immer"
+   ],
+   "keywords_en": [
+    "friction only depends on the sign of $\\dot x$",
+    "$\\beta$ cancels friction and spring at every moment",
+    "error equation independent of $x$, $\\dot x$",
+    "fixed coefficients: $\\zeta = 1$ always"
+   ],
+   "chapter": "k13",
+   "code": null,
+   "source": "Bericht A3, Teil A, Task 1 (c)"
+  },
+  {
+   "id": "A3-Ac-5",
+   "assignment": 3,
+   "task": "3Ac",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Schreib den kompletten Regler aus (c) hin.",
+   "q_en": "Write down the complete controller from (c).",
+   "a_de": "$f = 16\\left[\\ddot x_d - 2(\\dot x - \\dot x_d) - (x - x_d)\\right] + 30\\,\\mathrm{sign}(\\dot x) + 4x$. Die 16 vorne ist $\\alpha = m$, die eckige Klammer ist der Servo-Teil $f'$ mit $k'_v = 2$ und $k'_p = 1$. Der Rest ist $\\beta$, der Reibung und Feder aufhebt.",
+   "a_en": "$f = 16\\left[\\ddot x_d - 2(\\dot x - \\dot x_d) - (x - x_d)\\right] + 30\\,\\mathrm{sign}(\\dot x) + 4x$. The 16 in front is $\\alpha = m$, the square bracket is the servo part $f'$ with $k'_v = 2$ and $k'_p = 1$. The rest is $\\beta$, which cancels friction and spring.",
+   "keywords_de": [
+    "$\\alpha = 16$ vor der Klammer",
+    "Klammer = $f'$ mit $k'_v = 2$, $k'_p = 1$",
+    "$+\\,30\\,\\mathrm{sign}(\\dot x) + 4x = \\beta$"
+   ],
+   "keywords_en": [
+    "$\\alpha = 16$ in front of the bracket",
+    "bracket = $f'$ with $k'_v = 2$, $k'_p = 1$",
+    "$+\\,30\\,\\mathrm{sign}(\\dot x) + 4x = \\beta$"
+   ],
+   "chapter": "k13",
+   "code": null,
+   "source": "Bericht A3, Teil A, Task 1 (c)"
+  },
+  {
+   "id": "A3-Z-Ac",
+   "assignment": 3,
+   "task": "3Ac",
+   "part": "A",
+   "kind": "zahl",
+   "q_de": "Welche Werte haben $\\alpha$, $k'_p$ und $k'_v$ in (c)?",
+   "q_en": "Which values do $\\alpha$, $k'_p$ and $k'_v$ have in (c)?",
+   "a_de": "$\\alpha = m = 16$, $k'_p = 1$, $k'_v = 2$. Dazu $\\beta = 30\\,\\mathrm{sign}(\\dot x) + 4x$.",
+   "a_en": "$\\alpha = m = 16$, $k'_p = 1$, $k'_v = 2$. Plus $\\beta = 30\\,\\mathrm{sign}(\\dot x) + 4x$.",
+   "keywords_de": [
+    "$\\alpha = 16$",
+    "$k'_p = 1$",
+    "$k'_v = 2$"
+   ],
+   "keywords_en": [
+    "$\\alpha = 16$",
+    "$k'_p = 1$",
+    "$k'_v = 2$"
+   ],
+   "chapter": "k13",
+   "code": null,
+   "source": "Bericht A3, Teil A, Task 1 (c)",
+   "drill": {
+    "fields": [
+     {
+      "label": "\\alpha",
+      "answer": [
+       16
+      ],
+      "tol": 0,
+      "unit": ""
+     },
+     {
+      "label": "k'_p",
+      "answer": [
+       1
+      ],
+      "tol": 0,
+      "unit": ""
+     },
+     {
+      "label": "k'_v",
+      "answer": [
+       2
+      ],
+      "tol": 0,
+      "unit": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "A3-Ad-1",
+   "assignment": 3,
+   "task": "3Ad",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Leite den bleibenden Fehler bei der Störkraft $f_{dist} = 8$ her.",
+   "q_en": "Derive the steady-state error for the disturbance force $f_{dist} = 8$.",
+   "a_de": "Die Störung wirkt in dieselbe Richtung wie $f$: $16\\ddot x + 30\\,\\mathrm{sign}(\\dot x) + 4x = f + f_{dist}$. Mit unserem Regler bleibt $16\\ddot x = 16 f' + f_{dist}$, also $\\ddot x = f' + f_{dist}/m$. Mit $e = x - x_d$ wird daraus $\\ddot e + k'_v\\dot e + k'_p e = f_{dist}/m$. Im Ruhezustand ist $\\ddot e = \\dot e = 0$, also $e = \\frac{f_{dist}}{m\\,k'_p} = \\frac{8}{16} = 0.5$.",
+   "a_en": "The disturbance acts in the same direction as $f$: $16\\ddot x + 30\\,\\mathrm{sign}(\\dot x) + 4x = f + f_{dist}$. With our controller, $16\\ddot x = 16 f' + f_{dist}$ is left, so $\\ddot x = f' + f_{dist}/m$. With $e = x - x_d$ this becomes $\\ddot e + k'_v\\dot e + k'_p e = f_{dist}/m$. In the steady state $\\ddot e = \\dot e = 0$, so $e = \\frac{f_{dist}}{m\\,k'_p} = \\frac{8}{16} = 0.5$.",
+   "keywords_de": [
+    "Störung in Richtung von $f$",
+    "$\\ddot x = f' + f_{dist}/m$",
+    "$\\ddot e + k'_v\\dot e + k'_p e = f_{dist}/m$",
+    "Ruhe: $e = \\frac{f_{dist}}{m\\,k'_p} = 0.5$"
+   ],
+   "keywords_en": [
+    "disturbance in the direction of $f$",
+    "$\\ddot x = f' + f_{dist}/m$",
+    "$\\ddot e + k'_v\\dot e + k'_p e = f_{dist}/m$",
+    "steady state: $e = \\frac{f_{dist}}{m\\,k'_p} = 0.5$"
+   ],
+   "chapter": "k13",
+   "code": null,
+   "source": "Bericht A3, Teil A, Task 1 (d)"
+  },
+  {
+   "id": "A3-Ad-2",
+   "assignment": 3,
+   "task": "3Ad",
+   "part": "A",
+   "kind": "warum",
+   "q_de": "Im Tutorial steht $e = f_{dist}/k_p$. Warum kommt bei euch nicht $8/1 = 8$ heraus?",
+   "q_en": "The tutorial says $e = f_{dist}/k_p$. Why don't you get $8/1 = 8$?",
+   "a_de": "Im Tutorial ist die Störung in der Bewegungsgleichung als $m f_{dist}$ geschrieben, dort kürzt sich die Masse weg. Im Blatt ist $f_{dist}$ eine Kraft, die direkt auf die Masse wirkt. Dann bleibt die Masse in der Formel: $e = \\frac{f_{dist}}{m\\,k'_p} = \\frac{8}{16 \\cdot 1} = 0.5$, nicht 8.",
+   "a_en": "In the tutorial the disturbance is written as $m f_{dist}$ in the equation of motion, so the mass cancels. In the sheet $f_{dist}$ is a force that acts directly on the mass. Then the mass stays in the formula: $e = \\frac{f_{dist}}{m\\,k'_p} = \\frac{8}{16 \\cdot 1} = 0.5$, not 8.",
+   "keywords_de": [
+    "Tutorial: Störung als $m f_{dist}$, Masse kürzt sich",
+    "Blatt: $f_{dist}$ ist eine Kraft",
+    "Masse bleibt: $e = 8/16 = 0.5$, nicht 8"
+   ],
+   "keywords_en": [
+    "tutorial: disturbance as $m f_{dist}$, the mass cancels",
+    "sheet: $f_{dist}$ is a force",
+    "mass stays: $e = 8/16 = 0.5$, not 8"
+   ],
+   "chapter": "k13",
+   "code": null,
+   "source": "Bericht A3, Teil A, Task 1 (d), Anmerkung"
+  },
+  {
+   "id": "A3-Ad-3",
+   "assignment": 3,
+   "task": "3Ad",
+   "part": "A",
+   "kind": "warum",
+   "q_de": "Wie kannst du $e = 0.5$ anschaulich prüfen, und in welche Richtung weicht die Masse aus?",
+   "q_en": "How can you check $e = 0.5$ intuitively, and in which direction is the mass pushed?",
+   "a_de": "Die Steifigkeit des geschlossenen Kreises ist $m\\,k'_p = k_{CLS} = 16$. Eine Feder mit Steifigkeit 16 wird von einer Kraft 8 um $8/16 = 0.5$ verschoben. Der Fehler $e = x - x_d$ ist positiv, die Masse bleibt also 0.5 in Richtung der Störung neben dem Sollwert stehen.",
+   "a_en": "The closed-loop stiffness is $m\\,k'_p = k_{CLS} = 16$. A spring with stiffness 16 is moved by $8/16 = 0.5$ by a force of 8. The error $e = x - x_d$ is positive, so the mass stays 0.5 away from the desired position, in the direction of the disturbance.",
+   "keywords_de": [
+    "$m\\,k'_p = k_{CLS} = 16$",
+    "Feder 16, Kraft 8: Verschiebung 0.5",
+    "$e > 0$: in Richtung der Störung"
+   ],
+   "keywords_en": [
+    "$m\\,k'_p = k_{CLS} = 16$",
+    "spring 16, force 8: displacement 0.5",
+    "$e > 0$: in the direction of the disturbance"
+   ],
+   "chapter": "k13",
+   "code": null,
+   "source": "Bericht A3, Teil A, Task 1 (d)"
+  },
+  {
+   "id": "A3-Z-Ad",
+   "assignment": 3,
+   "task": "3Ad",
+   "part": "A",
+   "kind": "zahl",
+   "q_de": "Wie groß ist der bleibende Fehler $e$ in (d)?",
+   "q_en": "How large is the steady-state error $e$ in (d)?",
+   "a_de": "$e = \\frac{f_{dist}}{m\\,k'_p} = \\frac{8}{16} = 0.5$ (gleich $f_{dist}/k_{CLS}$). Nicht 8.",
+   "a_en": "$e = \\frac{f_{dist}}{m\\,k'_p} = \\frac{8}{16} = 0.5$ (equal to $f_{dist}/k_{CLS}$). Not 8.",
+   "keywords_de": [
+    "$e = 0.5$",
+    "$= f_{dist}/(m\\,k'_p) = f_{dist}/k_{CLS}$"
+   ],
+   "keywords_en": [
+    "$e = 0.5$",
+    "$= f_{dist}/(m\\,k'_p) = f_{dist}/k_{CLS}$"
+   ],
+   "chapter": "k13",
+   "code": null,
+   "source": "Bericht A3, Teil A, Task 1 (d)",
+   "drill": {
+    "fields": [
+     {
+      "label": "e",
+      "answer": [
+       0.5
+      ],
+      "tol": 0.01,
+      "unit": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "A3-B1-1",
+   "assignment": 3,
+   "task": "3B1",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Welche drei Beispiele habt ihr in B1 verglichen, und wie sieht das Merkmal $s$ jeweils aus?",
+   "q_en": "Which three examples did you compare in B1, and what does the feature $s$ look like for each?",
+   "a_de": "Erstens ein einzelner Punkt, z. B. ein farbiger Fleck oder eine LED: $s = (u, v)$. Zweitens drei Punkte, z. B. die Ecken eines Dreiecks oder drei Punkte in verschiedenen Farben: $s = (u_1, v_1, u_2, v_2, u_3, v_3)$. Drittens die vier Ecken eines quadratischen Markers: $s = (u_1, v_1, \\dots, u_4, v_4)$. Gefragt war Position und Orientierung, also 6 DoF.",
+   "a_en": "First a single point, e.g. a coloured dot or an LED: $s = (u, v)$. Second three points, e.g. the corners of a triangle or three dots with different colours: $s = (u_1, v_1, u_2, v_2, u_3, v_3)$. Third the four corners of a square marker: $s = (u_1, v_1, \\dots, u_4, v_4)$. The task asks for position and orientation, so 6 DoF.",
+   "keywords_de": [
+    "ein Punkt (Fleck, LED): $s = (u, v)$",
+    "drei Punkte (Dreieck): $s \\in \\mathbb{R}^6$",
+    "vier Ecken eines Quadrats: 8 Werte",
+    "Ziel: Position und Orientierung, 6 DoF"
+   ],
+   "keywords_en": [
+    "one point (dot, LED): $s = (u, v)$",
+    "three points (triangle): $s \\in \\mathbb{R}^6$",
+    "four corners of a square: 8 values",
+    "goal: position and orientation, 6 DoF"
+   ],
+   "chapter": "k14",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 1 (Tabelle)"
+  },
+  {
+   "id": "A3-B1-2",
+   "assignment": 3,
+   "task": "3B1",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Warum kann man mit einem einzelnen Punkt nur 2 DoF regeln?",
+   "q_en": "Why can you control only 2 DoF with a single point?",
+   "a_de": "Ein Punkt liefert nur zwei Werte, $u$ und $v$. Die Bild-Jacobi-Matrix ist dann $2 \\times 6$, das sind 2 Gleichungen für 6 Unbekannte, also unterbestimmt. Man kann z. B. die Bewegung parallel zur Bildebene regeln. Abstand und Orientierung gehen nicht, und die Tiefe, die in $J_I$ vorkommt, kann man aus einem Punkt nicht messen.",
+   "a_en": "A point only gives two values, $u$ and $v$. The image Jacobian is then $2 \\times 6$, that is 2 equations for 6 unknowns, so underconstrained. You can control e.g. the motion parallel to the image plane. Distance and orientation are not possible, and the depth, which appears in $J_I$, cannot be measured from one point.",
+   "keywords_de": [
+    "nur 2 Werte $(u, v)$",
+    "$J_I \\in \\mathbb{R}^{2 \\times 6}$: unterbestimmt",
+    "z. B. Bewegung parallel zur Bildebene",
+    "Abstand, Orientierung, Tiefe nicht messbar"
+   ],
+   "keywords_en": [
+    "only 2 values $(u, v)$",
+    "$J_I \\in \\mathbb{R}^{2 \\times 6}$: underconstrained",
+    "e.g. motion parallel to the image plane",
+    "distance, orientation, depth not measurable"
+   ],
+   "chapter": "k14",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 1 (Tabelle)"
+  },
+  {
+   "id": "A3-B1-3",
+   "assignment": 3,
+   "task": "3B1",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Drei Punkte: Wie groß ist $J_I$, was ist gut daran, und wo ist das Problem?",
+   "q_en": "Three points: how big is $J_I$, what is good about it, and where is the problem?",
+   "a_de": "$J_I$ ist $6 \\times 6$: 6 Gleichungen für 6 Unbekannte, also wohlgeformt. Das ist das kleinste Merkmal, mit dem man alle 6 DoF regeln kann, und $J_I$ ist quadratisch, man kann es direkt invertieren. Das Problem: Für manche Lagen wird $J_I$ singulär, z. B. wenn die drei Punkte im Bild auf einer Linie liegen. Außerdem gibt es keine Redundanz, Rauschen geht direkt in die Bewegung.",
+   "a_en": "$J_I$ is $6 \\times 6$: 6 equations for 6 unknowns, so well-formed. It is the smallest feature that controls all 6 DoF, and $J_I$ is square, so it can be inverted directly. The problem: for some configurations $J_I$ becomes singular, e.g. if the three points are on one line in the image. Also there is no redundancy, so noise goes directly into the motion.",
+   "keywords_de": [
+    "$6 \\times 6$, wohlgeformt",
+    "kleinstes Merkmal für alle 6 DoF, direkt invertierbar",
+    "singulär z. B. bei drei Punkten auf einer Linie",
+    "keine Redundanz: Rauschen geht direkt in die Bewegung"
+   ],
+   "keywords_en": [
+    "$6 \\times 6$, well-formed",
+    "smallest feature for all 6 DoF, invertible directly",
+    "singular e.g. for three points on one line",
+    "no redundancy: noise goes directly into the motion"
+   ],
+   "chapter": "k14",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 1 (Tabelle)"
+  },
+  {
+   "id": "A3-B1-4",
+   "assignment": 3,
+   "task": "3B1",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Vier Ecken eines Quadrats liefern 8 Werte. Warum ist die minimale Parametrisierung trotzdem nur 6?",
+   "q_en": "The four corners of a square give 8 values. Why is the minimal parametrization still only 6?",
+   "a_de": "Das Quadrat ist ein starrer Körper mit 6 DoF. Zwei der 8 Werte folgen deshalb aus den anderen, die Parameter sind nicht unabhängig. $J_I$ ist $8 \\times 6$, das System ist überbestimmt: Meistens erfüllt keine Kamerageschwindigkeit alle 8 Gleichungen genau. Die Pseudoinverse liefert die Lösung mit den kleinsten Fehlerquadraten, dadurch stört Rauschen in einem Punkt weniger.",
+   "a_en": "The square is a rigid object with 6 DoF. So two of the 8 values follow from the others, the parameters are not independent. $J_I$ is $8 \\times 6$, the system is overconstrained: usually no camera velocity fulfils all 8 equations exactly. The pseudoinverse gives the least-squares solution, so noise in one point matters less.",
+   "keywords_de": [
+    "starrer Körper mit 6 DoF: 2 Werte abhängig",
+    "$J_I \\in \\mathbb{R}^{8 \\times 6}$: überbestimmt",
+    "Pseudoinverse = kleinste Quadrate",
+    "Rauschen in einem Punkt stört weniger"
+   ],
+   "keywords_en": [
+    "rigid object with 6 DoF: 2 values dependent",
+    "$J_I \\in \\mathbb{R}^{8 \\times 6}$: overconstrained",
+    "pseudoinverse = least squares",
+    "noise in one point matters less"
+   ],
+   "chapter": "k14",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 1 (Tabelle)"
+  },
+  {
+   "id": "A3-B1-5",
+   "assignment": 3,
+   "task": "3B1",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Was bedeuten unterbestimmt, wohlgeformt und überbestimmt bei $\\dot s = J_I\\,\\dot p_c$?",
+   "q_en": "What do underconstrained, well-formed and overconstrained mean for $\\dot s = J_I\\,\\dot p_c$?",
+   "a_de": "Es kommt darauf an, wie viele Gleichungen (Zeilen von $J_I$, Werte im Merkmal) es für die Unbekannten (die 6 Komponenten von $\\dot p_c$) gibt. Weniger Gleichungen als Unbekannte heißt unterbestimmt (ein Punkt: 2 für 6). Gleich viele heißt wohlgeformt (drei Punkte: 6 für 6). Mehr Gleichungen heißt überbestimmt (vier Punkte: 8 für 6).",
+   "a_en": "It depends on how many equations (rows of $J_I$, values in the feature) there are for the unknowns (the 6 components of $\\dot p_c$). Fewer equations than unknowns means underconstrained (one point: 2 for 6). The same number means well-formed (three points: 6 for 6). More equations means overconstrained (four points: 8 for 6).",
+   "keywords_de": [
+    "Zeilen von $J_I$ gegen 6 Unbekannte in $\\dot p_c$",
+    "weniger: unterbestimmt (2 für 6)",
+    "gleich: wohlgeformt (6 für 6)",
+    "mehr: überbestimmt (8 für 6)"
+   ],
+   "keywords_en": [
+    "rows of $J_I$ against 6 unknowns in $\\dot p_c$",
+    "fewer: underconstrained (2 for 6)",
+    "equal: well-formed (6 for 6)",
+    "more: overconstrained (8 for 6)"
+   ],
+   "chapter": "k14",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 1 (Tabelle)"
+  },
+  {
+   "id": "A3-B1-6",
+   "assignment": 3,
+   "task": "3B1",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Woher kommen die Zeilen von $J_I$, wenn das Merkmal aus mehreren Punkten besteht?",
+   "q_en": "Where do the rows of $J_I$ come from if the feature consists of several points?",
+   "a_de": "Jeder Punkt liefert die zwei Zeilen der Punkt-Jacobi-Matrix aus dem Tutorial, eine für $\\dot s_u$ und eine für $\\dot s_v$, mit je 6 Spalten für $(v_x, v_y, v_z, \\omega_x, \\omega_y, \\omega_z)$. Bei $n$ Punkten stapelt man sie zu einer $2n \\times 6$-Matrix. In allen Fällen braucht man die Tiefe $q_z$ der Punkte, weil sie in der Matrix vorkommt.",
+   "a_en": "Every point gives the two rows of the point Jacobian from the tutorial, one for $\\dot s_u$ and one for $\\dot s_v$, each with 6 columns for $(v_x, v_y, v_z, \\omega_x, \\omega_y, \\omega_z)$. For $n$ points you stack them into a $2n \\times 6$ matrix. In all cases you need the depth $q_z$ of the points, because it appears in the matrix.",
+   "keywords_de": [
+    "jeder Punkt: 2 Zeilen der Punkt-Jacobi-Matrix (Tutorial)",
+    "6 Spalten: $v_x, v_y, v_z, \\omega_x, \\omega_y, \\omega_z$",
+    "$n$ Punkte: $2n \\times 6$",
+    "Tiefe $q_z$ wird immer gebraucht"
+   ],
+   "keywords_en": [
+    "every point: 2 rows of the point Jacobian (tutorial)",
+    "6 columns: $v_x, v_y, v_z, \\omega_x, \\omega_y, \\omega_z$",
+    "$n$ points: $2n \\times 6$",
+    "the depth $q_z$ is always needed"
+   ],
+   "chapter": "k14",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 1 (Text unter der Tabelle), Tutorial Visual Servoing"
+  },
+  {
+   "id": "A3-B1-7",
+   "assignment": 3,
+   "task": "3B1",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Wie leicht lassen sich die drei Merkmale aus dem Bild holen?",
+   "q_en": "How easy is it to extract the three features from the image?",
+   "a_de": "Ein Punkt ist leicht: Man nimmt den Schwerpunkt eines Farbflecks. Drei Punkte sind mittel: Man muss drei Punkte finden und in jedem Bild wissen, welcher welcher ist. Vier Ecken sind am schwersten: Man braucht eine Eckenerkennung, und die vier Ecken müssen in die richtige Reihenfolge gebracht werden.",
+   "a_en": "One point is easy: you take the centroid of a colour blob. Three points are medium: you have to find three points and know in every image which one is which. Four corners are the hardest: you need corner detection, and the four corners must be put in the right order.",
+   "keywords_de": [
+    "ein Punkt: Schwerpunkt eines Farbflecks (leicht)",
+    "drei Punkte: finden und zuordnen (mittel)",
+    "vier Ecken: Eckenerkennung und Reihenfolge (schwer)"
+   ],
+   "keywords_en": [
+    "one point: centroid of a colour blob (easy)",
+    "three points: find and assign (medium)",
+    "four corners: corner detection and order (hard)"
+   ],
+   "chapter": "k14",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 1 (Tabelle)"
+  },
+  {
+   "id": "A3-B1-8",
+   "assignment": 3,
+   "task": "3B1",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "In B1 hat $J_I$ sechs Spalten, beim Kreis nur drei. Warum?",
+   "q_en": "In B1, $J_I$ has six columns, for the circle only three. Why?",
+   "a_de": "B1 fragt nach Position und Orientierung, also hat $\\dot p_c$ sechs Komponenten, drei Geschwindigkeiten und drei Winkelgeschwindigkeiten. Beim Kreis regeln wir nur die Position, die Orientierung bleibt fest. Dann ist $\\dot p_c = (v_x, v_y, v_z)$, und mit $s = (u, v, d)$ wird $J_I$ eine $3 \\times 3$-Matrix.",
+   "a_en": "B1 asks for position and orientation, so $\\dot p_c$ has six components, three velocities and three angular velocities. For the circle we only control the position, the orientation stays fixed. Then $\\dot p_c = (v_x, v_y, v_z)$, and with $s = (u, v, d)$, $J_I$ becomes a $3 \\times 3$ matrix.",
+   "keywords_de": [
+    "B1: 6 DoF, $\\dot p_c$ mit $\\omega$",
+    "Kreis: nur Position, Orientierung fest",
+    "$\\dot p_c = (v_x, v_y, v_z)$, $s = (u, v, d)$: $3 \\times 3$"
+   ],
+   "keywords_en": [
+    "B1: 6 DoF, $\\dot p_c$ with $\\omega$",
+    "circle: only position, orientation fixed",
+    "$\\dot p_c = (v_x, v_y, v_z)$, $s = (u, v, d)$: $3 \\times 3$"
+   ],
+   "chapter": "k14",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 1 und Task 3 (c)"
+  },
+  {
+   "id": "A3-Z-B1-dims",
+   "assignment": 3,
+   "task": "3B1",
+   "part": "B",
+   "kind": "zahl",
+   "q_de": "Wie viele Zeilen hat $J_I$ (für 6 DoF) bei einem, drei und vier Punkten?",
+   "q_en": "How many rows does $J_I$ (for 6 DoF) have for one, three and four points?",
+   "a_de": "2, 6 und 8 Zeilen, jeweils 6 Spalten: $2 \\times 6$ (unterbestimmt), $6 \\times 6$ (wohlgeformt), $8 \\times 6$ (überbestimmt).",
+   "a_en": "2, 6 and 8 rows, each with 6 columns: $2 \\times 6$ (underconstrained), $6 \\times 6$ (well-formed), $8 \\times 6$ (overconstrained).",
+   "keywords_de": [
+    "$2 \\times 6$, $6 \\times 6$, $8 \\times 6$",
+    "unterbestimmt, wohlgeformt, überbestimmt"
+   ],
+   "keywords_en": [
+    "$2 \\times 6$, $6 \\times 6$, $8 \\times 6$",
+    "underconstrained, well-formed, overconstrained"
+   ],
+   "chapter": "k14",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 1 (Tabelle)",
+   "drill": {
+    "fields": [
+     {
+      "label": "\\text{Zeilen (1, 3, 4 Punkte)}",
+      "answer": [
+       2,
+       6,
+       8
+      ],
+      "tol": 0,
+      "unit": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "A3-Z-B1-min",
+   "assignment": 3,
+   "task": "3B1",
+   "part": "B",
+   "kind": "zahl",
+   "q_de": "Wie groß ist die minimale Parametrisierung bei einem, drei und vier Punkten?",
+   "q_en": "What is the size of the minimal parametrization for one, three and four points?",
+   "a_de": "2, 6 und 6. Bei vier Punkten sind es zwar 8 Werte, aber das Quadrat ist ein starrer Körper mit 6 DoF.",
+   "a_en": "2, 6 and 6. Four points give 8 values, but the square is a rigid object with 6 DoF.",
+   "keywords_de": [
+    "2, 6, 6",
+    "vier Punkte: 8 Werte, nur 6 unabhängig"
+   ],
+   "keywords_en": [
+    "2, 6, 6",
+    "four points: 8 values, only 6 independent"
+   ],
+   "chapter": "k14",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 1 (Tabelle)",
+   "drill": {
+    "fields": [
+     {
+      "label": "\\text{minimal (1, 3, 4 Punkte)}",
+      "answer": [
+       2,
+       6,
+       6
+      ],
+      "tol": 0,
+      "unit": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "A3-B2-kurz",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Erkläre in wenigen Sätzen, wie <code>findCircleFeature</code> den Kreis findet.",
+   "q_en": "Explain in a few sentences how <code>findCircleFeature</code> finds the circle.",
+   "a_de": "Die Funktion bekommt das vorverarbeitete Bild <code>backproject</code>, das dort hell ist, wo die gewählte Farbe ist. Darauf sucht <code>HoughCircles</code> den Kreis mit den meisten Stimmen, mit begrenztem Radius. Dann prüfen wir, ob es wirklich ein gefüllter Kreis ist (72 Richtungen, Innen- und Außenpunkte). Zum Schluss glätten wir Mittelpunkt und Radius über die Zeit. Gibt es keinen gültigen Kreis, geben wir <code>false</code> zurück, und der Roboter bekommt keinen neuen Befehl.",
+   "a_en": "The function gets the preprocessed image <code>backproject</code>, which is bright where the selected colour is. On it, <code>HoughCircles</code> looks for the circle with the most votes, with a limited radius. Then we check that it really is a filled circle (72 directions, inner and outer points). Finally we smooth centre and radius over time. If there is no valid circle, we return <code>false</code> and the robot gets no new command.",
+   "keywords_de": [
+    "Hough-Transformation auf <code>backproject</code>",
+    "nur der beste Kreis, Radius begrenzt",
+    "Plausibilitätsprüfung: 72 Richtungen, innen/außen",
+    "Tiefpass über die Zeit",
+    "kein Kreis: <code>false</code>, kein Befehl"
+   ],
+   "keywords_en": [
+    "Hough transform on <code>backproject</code>",
+    "only the best circle, limited radius",
+    "plausibility check: 72 directions, inside/outside",
+    "low-pass filter over time",
+    "no circle: <code>false</code>, no command"
+   ],
+   "chapter": "k15",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "bool findCircleFeature",
+    "lines": null,
+    "mark": [
+     "HoughCircles(backproject, circles, HOUGH_GRADIENT",
+     "found = isPlausibleCircle(backproject, measured);"
+    ]
+   },
+   "source": "Bericht A3, Teil B, Task 2 (a)"
+  },
+  {
+   "id": "A3-B2-1",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Was ist das Bild <code>backproject</code>, und woher kommt es?",
+   "q_en": "What is the image <code>backproject</code>, and where does it come from?",
+   "a_de": "<code>backproject</code> macht die Bildschleife in <code>cv_main.cpp</code> aus dem Kamerabild. Sie projiziert das Farbhistogramm der gewählten Farbe zurück (back projection), setzt eine Schwelle von 200, maskiert, macht ein Closing mit 9×9 und glättet mit einem Gauß-Filter 13×13. Das Ergebnis ist ein Graubild, das hell ist, wo das Bild die gewählte Farbe hat. Darauf arbeitet unsere Funktion.",
+   "a_en": "<code>backproject</code> is made from the camera image by the vision loop in <code>cv_main.cpp</code>. It back-projects the colour histogram of the selected colour, applies a threshold of 200, a mask, a closing with 9×9 and a 13×13 Gaussian filter. The result is a grey image that is bright where the image has the selected colour. Our function works on it.",
+   "keywords_de": [
+    "kommt aus <code>cv_main.cpp</code> (Vorlage)",
+    "Rückprojektion des Farbhistogramms",
+    "Schwelle 200, Maske, Closing 9×9, Gauß 13×13",
+    "hell, wo die gewählte Farbe ist"
+   ],
+   "keywords_en": [
+    "comes from <code>cv_main.cpp</code> (template)",
+    "back projection of the colour histogram",
+    "threshold 200, mask, closing 9×9, Gaussian 13×13",
+    "bright where the selected colour is"
+   ],
+   "chapter": "k15",
+   "code": null,
+   "source": "eigene Notizen (Ablauf der Bildschleife), Kommentar in cv_control.cpp"
+  },
+  {
+   "id": "A3-B2-2",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Warum setzt ihr den Mindestabstand <code>hcd_min_distance</code> auf 2000 Pixel?",
+   "q_en": "Why do you set the minimum distance <code>hcd_min_distance</code> to 2000 pixels?",
+   "a_de": "Das ist der Mindestabstand zwischen zwei gefundenen Kreisen. 2000 Pixel sind größer als das ganze Bild (320×240). Deshalb gibt <code>HoughCircles</code> nur einen Kreis zurück, den mit den meisten Stimmen. Kleine falsche Kreise daneben werden so ignoriert.",
+   "a_en": "It is the minimum distance between two detected circles. 2000 pixels are larger than the whole image (320×240). So <code>HoughCircles</code> returns only one circle, the one with the most votes. Small wrong circles next to it are ignored this way.",
+   "keywords_de": [
+    "Mindestabstand zwischen zwei Kreisen",
+    "2000 px > Bild 320×240",
+    "nur der Kreis mit den meisten Stimmen",
+    "kleine falsche Kreise werden ignoriert"
+   ],
+   "keywords_en": [
+    "minimum distance between two circles",
+    "2000 px > image 320×240",
+    "only the circle with the most votes",
+    "small wrong circles are ignored"
+   ],
+   "chapter": "k15",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "bool findCircleFeature",
+    "lines": null,
+    "mark": [
+     "HoughCircles(backproject, circles, HOUGH_GRADIENT"
+    ]
+   },
+   "source": "Bericht A3, Teil B, Task 2 (a), Schritt 1"
+  },
+  {
+   "id": "A3-B2-3",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Warum begrenzt ihr den Radius auf 4 % bis 75 % der Bildhöhe?",
+   "q_en": "Why do you limit the radius to 4 % to 75 % of the image height?",
+   "a_de": "Kleinere Kreise sind meistens Rauschen. Größere Kreise passen nicht mehr ins Bild. Im Code stehen die Grenzen als Anteile der Bildhöhe (<code>img_height</code> kommt aus <code>cv_main.cpp</code>). Bei 240 Pixeln Höhe sind das 9 bis 180 Pixel Radius.",
+   "a_en": "Smaller circles are usually noise. Bigger circles do not fit into the image. In the code the limits are fractions of the image height (<code>img_height</code> comes from <code>cv_main.cpp</code>). For an image height of 240 pixels this is 9 to 180 pixels radius.",
+   "keywords_de": [
+    "kleiner: Rauschen",
+    "größer: passt nicht ins Bild",
+    "Anteil von <code>img_height</code>",
+    "bei 240 px: 9 bis 180 px"
+   ],
+   "keywords_en": [
+    "smaller: noise",
+    "bigger: does not fit into the image",
+    "fraction of <code>img_height</code>",
+    "for 240 px: 9 to 180 px"
+   ],
+   "chapter": "k15",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "const double HOUGH_ACCUMULATOR_RATIO",
+    "lines": 12,
+    "mark": [
+     "const float MIN_RADIUS_FRACTION = 0.04f;",
+     "const float MAX_RADIUS_FRACTION = 0.75f;"
+    ]
+   },
+   "source": "Bericht A3, Teil B, Task 2 (a), Schritt 2; Code"
+  },
+  {
+   "id": "A3-B2-4",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Wie habt ihr die Hough-Parameter gewählt (<code>dp</code> und Stimmen-Schwelle)?",
+   "q_en": "How did you choose the Hough parameters (<code>dp</code> and the vote threshold)?",
+   "a_de": "Mit Testbildern. Wir nehmen <code>dp</code> = 1, der Akkumulator hat also dieselbe Auflösung wie das Bild. In unseren Tests gab das den genauesten Mittelpunkt. Mit halber Auflösung (<code>dp</code> = 2) wurden kleine Kreise manchmal an der falschen Stelle gefunden. Die Schwelle ist mit 20 Stimmen niedrig, weil kleine Kreise und Kreise, die teilweise aus dem Bild ragen, wenig Stimmen bekommen.",
+   "a_en": "With test images. We use <code>dp</code> = 1, so the accumulator has the same resolution as the image. In our tests this gave the most accurate centre. With half the resolution (<code>dp</code> = 2) small circles were sometimes found at a wrong position. The threshold of 20 votes is low, because small circles and circles that are partly outside the image get few votes.",
+   "keywords_de": [
+    "<code>dp</code> = 1: volle Auflösung, genauester Mittelpunkt",
+    "in unseren Tests: <code>dp</code> = 2 fand kleine Kreise an falscher Stelle",
+    "20 Stimmen: niedrig für kleine Kreise und Kreise am Rand",
+    "mit Testbildern gewählt"
+   ],
+   "keywords_en": [
+    "<code>dp</code> = 1: full resolution, most accurate centre",
+    "in our tests: <code>dp</code> = 2 found small circles at wrong positions",
+    "20 votes: low for small circles and circles at the border",
+    "chosen with test images"
+   ],
+   "chapter": "k15",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "const double HOUGH_ACCUMULATOR_RATIO",
+    "lines": 10,
+    "mark": [
+     "const double HOUGH_ACCUMULATOR_RATIO = 1.0;",
+     "const double HOUGH_VOTES_THRESHOLD = 20.0;"
+    ]
+   },
+   "source": "Bericht A3, Teil B, Task 2 (a), Schritt 3"
+  },
+  {
+   "id": "A3-B2-5",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Warum prüft ihr den Kreis nach <code>HoughCircles</code> noch einmal?",
+   "q_en": "Why do you check the circle again after <code>HoughCircles</code>?",
+   "a_de": "Die Hough-Transformation schaut nur auf Kanten. Sie kann deshalb auch einen „Kreis“ in einer runden Ecke einer anderen Form finden. Ein echter Kreis ist mit der Farbe gefüllt und endet an seinem Rand. Deshalb schauen wir in 72 Richtungen um den Mittelpunkt: je ein Punkt innen bei $0.7\\,r$, der die Farbe haben soll, und ein Punkt außen bei $1.3\\,r$, der sie nicht haben soll.",
+   "a_en": "The Hough transform only looks at edges. So it can also find a \"circle\" in a round corner of another shape. A real circle is filled with the colour and ends at its border. That is why we look in 72 directions around the centre: one point inside at $0.7\\,r$, which should have the colour, and one point outside at $1.3\\,r$, which should not.",
+   "keywords_de": [
+    "Hough schaut nur auf Kanten",
+    "kann Kreis in runder Ecke einer anderen Form finden",
+    "echter Kreis: gefüllt, endet am Rand",
+    "72 Richtungen, innen $0.7\\,r$, außen $1.3\\,r$"
+   ],
+   "keywords_en": [
+    "Hough only looks at edges",
+    "can find a circle in a round corner of another shape",
+    "real circle: filled, ends at its border",
+    "72 directions, inside $0.7\\,r$, outside $1.3\\,r$"
+   ],
+   "chapter": "k15",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "bool isPlausibleCircle",
+    "lines": null,
+    "mark": [
+     "int inner_x =",
+     "int outer_x ="
+    ]
+   },
+   "source": "Bericht A3, Teil B, Task 2 (a), Schritt 4"
+  },
+  {
+   "id": "A3-B2-6",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Warum sind Innen- und Außenpunkte verschieden streng? Innen reichen 60 % mit Farbe, außen müssen 65 % ohne Farbe sein.",
+   "q_en": "Why are inner and outer points treated differently? Inside 60 % with colour are enough, outside 65 % must be without colour.",
+   "a_de": "Die beiden Prüfungen fangen verschiedene Fehler ab. Etwas vor dem Kreis, z. B. eine Hand, nimmt nur innen Farbe weg. Deshalb lassen wir innen viele fehlende Punkte zu, ein teilweise verdeckter Kreis bleibt gültig. Andere Formen, in die Hough einen Kreis gelegt hat, haben dagegen außerhalb des Kreises Farbe. Geht die Farbe außen in vielen Richtungen weiter, ist es ein Teil einer größeren Form. Deshalb erlauben wir außen weniger farbige Punkte.",
+   "a_en": "The two checks catch different errors. Something in front of the circle, e.g. a hand, only removes colour inside. So we tolerate many missing inner points, a partly hidden circle stays valid. Other shapes in which Hough put a circle have colour outside of the circle. If the colour continues outside in many directions, it is part of a bigger shape. So we allow fewer coloured outer points.",
+   "keywords_de": [
+    "innen: Verdeckung nimmt nur Farbe weg, deshalb großzügig (60 %)",
+    "teilweise verdeckter Kreis bleibt gültig",
+    "außen: Farbe außerhalb heißt Teil einer größeren Form",
+    "deshalb außen strenger (65 % ohne Farbe)"
+   ],
+   "keywords_en": [
+    "inside: occlusion only removes colour, so tolerant (60 %)",
+    "a partly hidden circle stays valid",
+    "outside: colour outside means part of a bigger shape",
+    "so stricter outside (65 % without colour)"
+   ],
+   "chapter": "k15",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "bool isPlausibleCircle",
+    "lines": null,
+    "mark": [
+     "return coloured_inner_points >= MIN_INNER_FRACTION * visible_directions"
+    ]
+   },
+   "source": "Bericht A3, Teil B, Task 2 (a), Schritt 4; Kommentar in isPlausibleCircle"
+  },
+  {
+   "id": "A3-B2-7",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Warum ist die Außenprüfung nicht noch strenger, z. B. 85 %?",
+   "q_en": "Why is the outer check not even stricter, e.g. 85 %?",
+   "a_de": "Das haben wir ausprobiert: In unseren Tests hat eine Außenprüfung mit 85 % kleine Kreise verworfen. Der Grund ist das Closing in <code>cv_main.cpp</code>. Es lässt Kreis, Dreieck und Balken in der Maske zusammenwachsen, ein kleiner Kreis berührt dann die Nachbarformen. Ein paar Außenpunkte haben deshalb Farbe, obwohl es der richtige Kreis ist.",
+   "a_en": "We tried it: in our tests an outer check with 85 % rejected small circles. The reason is the closing in <code>cv_main.cpp</code>. It lets circle, triangle and bar grow together in the mask, so a small circle touches the neighbouring shapes. Then a few outer points have colour although it is the right circle.",
+   "keywords_de": [
+    "in unseren Tests: 85 % verwarf kleine Kreise",
+    "Closing in <code>cv_main.cpp</code> lässt Formen zusammenwachsen",
+    "kleiner Kreis berührt Nachbarformen",
+    "einige Außenpunkte farbig, obwohl richtiger Kreis"
+   ],
+   "keywords_en": [
+    "in our tests: 85 % rejected small circles",
+    "closing in <code>cv_main.cpp</code> lets shapes grow together",
+    "a small circle touches neighbouring shapes",
+    "some outer points coloured although it is the right circle"
+   ],
+   "chapter": "k15",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "const float MIN_INNER_FRACTION",
+    "lines": 7,
+    "mark": [
+     "const float MIN_OUTER_FRACTION = 0.65f;"
+    ]
+   },
+   "source": "Kommentar in cv_control.cpp (MIN_OUTER_FRACTION), eigene Notizen (eigene Tests)"
+  },
+  {
+   "id": "A3-B2-8",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Was passiert bei der Prüfung, wenn der Kreis teilweise aus dem Bild ragt?",
+   "q_en": "What happens in the check if the circle is partly outside the image?",
+   "a_de": "Richtungen, deren Innen- oder Außenpunkt außerhalb des Bildes liegt, überspringen wir einfach. Gezählt wird nur in den sichtbaren Richtungen, und die Anteile beziehen sich auf diese. So wird ein Kreis am Bildrand trotzdem akzeptiert. Damit die Prüfung noch aussagekräftig ist, müssen aber mindestens 30 % der Richtungen sichtbar sein.",
+   "a_en": "Directions whose inner or outer point is outside the image are simply skipped. We only count in the visible directions, and the fractions refer to them. So a circle at the image border is still accepted. To keep the check meaningful, at least 30 % of the directions must be visible.",
+   "keywords_de": [
+    "Richtungen außerhalb des Bildes werden übersprungen",
+    "Anteile beziehen sich auf sichtbare Richtungen",
+    "Kreis am Rand bleibt gültig",
+    "mindestens 30 % sichtbar"
+   ],
+   "keywords_en": [
+    "directions outside the image are skipped",
+    "fractions refer to the visible directions",
+    "a circle at the border stays valid",
+    "at least 30 % visible"
+   ],
+   "chapter": "k15",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "bool isPlausibleCircle",
+    "lines": null,
+    "mark": [
+     "if (!inner_in_image || !outer_in_image) {",
+     "if (visible_directions < MIN_VISIBLE_FRACTION * CHECKED_DIRECTIONS) {"
+    ]
+   },
+   "source": "Bericht A3, Teil B, Task 2 (a), Schritt 4"
+  },
+  {
+   "id": "A3-B2-9",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Wozu dient der Tiefpass über die Zeit, und wie funktioniert er?",
+   "q_en": "What is the low-pass filter over time for, and how does it work?",
+   "a_de": "Mittelpunkt und Radius werden mit den Werten des vorigen Bildes gemischt: 60 % neuer Wert, 40 % alter Wert. Eine einzelne verrauschte Messung lässt den Roboter dann nicht springen. Nach mehr als 5 Bildern ohne Kreis in Folge fängt der Filter neu an, damit ein alter Kreis nicht in eine neue Messung hineingemischt wird.",
+   "a_en": "Centre and radius are mixed with the values of the previous image: 60 % new value, 40 % old value. A single noisy measurement then does not make the robot jump. After more than 5 images in a row without a circle the filter starts again, so that an old circle is not mixed into a new measurement.",
+   "keywords_de": [
+    "60 % neu, 40 % alt",
+    "für Mittelpunkt und Radius",
+    "einzelne verrauschte Messung: kein Sprung",
+    "nach mehr als 5 Bildern ohne Kreis Neustart"
+   ],
+   "keywords_en": [
+    "60 % new, 40 % old",
+    "for centre and radius",
+    "single noisy measurement: no jump",
+    "restart after more than 5 images without a circle"
+   ],
+   "chapter": "k15",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "bool findCircleFeature",
+    "lines": null,
+    "mark": [
+     "if (previous_circle_valid) {",
+     "previous_circle_valid = false;"
+    ]
+   },
+   "source": "Bericht A3, Teil B, Task 2 (a), Schritt 5"
+  },
+  {
+   "id": "A3-B2-10",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Was passiert, wenn kein gültiger Kreis im Bild ist?",
+   "q_en": "What happens if there is no valid circle in the image?",
+   "a_de": "<code>findCircleFeature</code> gibt <code>false</code> zurück und schreibt „no circle“ ins Kamerabild. Dann ruft die Bildschleife <code>controlRobot</code> nicht auf. Es wird also kein neuer Befehl geschickt, und der Roboter bleibt, wo er ist. Gleichzeitig zählen wir die Bilder ohne Kreis für den Neustart des Filters.",
+   "a_en": "<code>findCircleFeature</code> returns <code>false</code> and writes \"no circle\" into the camera image. Then the vision loop does not call <code>controlRobot</code>. So no new command is sent and the robot stays where it is. At the same time we count the images without a circle for the restart of the filter.",
+   "keywords_de": [
+    "Rückgabe <code>false</code>, Text „no circle“",
+    "<code>controlRobot</code> wird nicht aufgerufen",
+    "kein neuer Befehl, Roboter bleibt stehen",
+    "Zähler für den Neustart des Filters"
+   ],
+   "keywords_en": [
+    "returns <code>false</code>, text \"no circle\"",
+    "<code>controlRobot</code> is not called",
+    "no new command, the robot stays",
+    "counter for the restart of the filter"
+   ],
+   "chapter": "k15",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "bool findCircleFeature",
+    "lines": null,
+    "mark": [
+     "if (!found) {"
+    ]
+   },
+   "source": "Bericht A3, Teil B, Task 2 (a), Schritt 6"
+  },
+  {
+   "id": "A3-B2-11",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Auf der Textur sind auch ein Dreieck und ein Balken in derselben Farbe. Warum stören sie nicht?",
+   "q_en": "The texture also has a triangle and a bar in the same colour. Why do they not disturb?",
+   "a_de": "Zwei Schritte schützen davor. Wegen des großen Mindestabstands gibt <code>HoughCircles</code> nur den Kreis mit den meisten Stimmen zurück, und das ist normalerweise der echte Kreis. Findet Hough doch einen Kreis in einer Ecke des Dreiecks, fällt er bei der Plausibilitätsprüfung durch: Innen fehlt Farbe oder außen ist zu viel Farbe. In unseren Tests mit 120 Bildern nur mit Dreieck und Balken wurde nie ein Kreis erkannt.",
+   "a_en": "Two steps protect against it. Because of the large minimum distance, <code>HoughCircles</code> only returns the circle with the most votes, and that is normally the real circle. If Hough still finds a circle in a corner of the triangle, it fails the plausibility check: colour is missing inside or there is too much colour outside. In our tests with 120 images with only triangle and bar, a circle was never detected.",
+   "keywords_de": [
+    "nur der Kreis mit den meisten Stimmen",
+    "Kreis in einer Ecke fällt bei der Prüfung durch",
+    "innen fehlt Farbe oder außen zu viel Farbe",
+    "in unseren Tests: 120 Bilder ohne Kreis, nichts erkannt"
+   ],
+   "keywords_en": [
+    "only the circle with the most votes",
+    "a circle in a corner fails the check",
+    "colour missing inside or too much colour outside",
+    "in our tests: 120 images without circle, nothing detected"
+   ],
+   "chapter": "k15",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 2 (a), Tests; Bildunterschrift Fig. 1 des Berichts",
+   "scene": {
+    "view": "mask"
+   }
+  },
+  {
+   "id": "A3-B2-12",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Wie habt ihr die Kreiserkennung getestet?",
+   "q_en": "How did you test the circle detection?",
+   "a_de": "Wir haben aus der Textur des Simulators Testbilder gemacht (Kreis, Dreieck, Balken) und sie durch dieselbe Vorverarbeitung wie in <code>cv_main.cpp</code> geschickt. In 336 Bildern mit Kreis (Radius 14 bis 71 Pixel, auch teilweise außerhalb) wurde der Kreis immer gefunden, nur in einem Bild war der Fehler über 5 Pixel. Mit Flecken, Löchern und einem Balken vor dem Kreis lag der Mittelpunkt unter 1 Pixel daneben. In 120 Bildern ohne Kreis wurde nichts erkannt.",
+   "a_en": "We made test images from the texture of the simulator (circle, triangle, bar) and put them through the same preprocessing as in <code>cv_main.cpp</code>. In 336 images with the circle (radius 14 to 71 pixels, also partly outside) the circle was always found, only in one image the error was above 5 pixels. With blobs, holes and a bar in front of the circle the centre error was below 1 pixel. In 120 images without the circle nothing was detected.",
+   "keywords_de": [
+    "Testbilder aus der Textur, gleiche Vorverarbeitung",
+    "336 Bilder mit Kreis: immer gefunden",
+    "Flecken, Löcher, Balken davor: Fehler unter 1 px",
+    "120 Bilder ohne Kreis: nichts erkannt"
+   ],
+   "keywords_en": [
+    "test images from the texture, same preprocessing",
+    "336 images with circle: always found",
+    "blobs, holes, bar in front: error below 1 px",
+    "120 images without circle: nothing detected"
+   ],
+   "chapter": "k15",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 2 (a), How we tested it"
+  },
+  {
+   "id": "A3-B2-ff",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "B2 (b): Wie rechnet ihr vom OpenCV-Frame in den Feature-Frame um?",
+   "q_en": "B2 (b): How do you transform from the OpenCV frame to the feature frame?",
+   "a_de": "Der OpenCV-Frame hat seinen Ursprung oben links im Bild, der Feature-Frame in der Bildmitte. Die Achsen zeigen in dieselbe Richtung, also verschieben wir nur um die halbe Bildgröße: $u_{ff} = u_{cv} - w/2$, $v_{ff} = v_{cv} - h/2$, mit $w = 320$ und $h = 240$. Der Durchmesser ist eine Länge und ändert sich nicht: $d_{ff} = d_{cv}$. Das Blatt sagt auch: nur Verschiebung.",
+   "a_en": "The OpenCV frame has its origin in the upper left corner of the image, the feature frame in the centre. The axes point in the same direction, so we only shift by half of the image size: $u_{ff} = u_{cv} - w/2$, $v_{ff} = v_{cv} - h/2$, with $w = 320$ and $h = 240$. The diameter is a length and does not change: $d_{ff} = d_{cv}$. The sheet also says: only translation.",
+   "keywords_de": [
+    "OpenCV: Ursprung oben links, Feature: Bildmitte",
+    "Achsen gleich, nur Verschiebung",
+    "$u - 160$, $v - 120$",
+    "Durchmesser bleibt (Länge)"
+   ],
+   "keywords_en": [
+    "OpenCV: origin upper left, feature: image centre",
+    "same axes, only translation",
+    "$u - 160$, $v - 120$",
+    "diameter stays (a length)"
+   ],
+   "chapter": "k15",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "void transformFromOpenCVFToFF",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Bericht A3, Teil B, Task 2 (b)",
+   "scene": {
+    "view": "image"
+   }
+  },
+  {
+   "id": "A3-K-isPlausibleCircle",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "code",
+   "q_de": "Was macht <code>isPlausibleCircle</code>, Zeile für Zeile?",
+   "q_en": "What does <code>isPlausibleCircle</code> do, line by line?",
+   "a_de": "Die Schleife läuft über 72 Richtungen. Für jeden Winkel rechnet sie einen Innenpunkt bei $0.7\\,r$ und einen Außenpunkt bei $1.3\\,r$ aus. Liegt einer davon außerhalb des Bildes, wird die Richtung übersprungen, sonst zählt sie als sichtbar. Ein Pixel gilt als farbig, wenn sein Wert in <code>backproject</code> über 127 liegt. Am Ende: Sind weniger als 30 % der Richtungen sichtbar, ist das Ergebnis <code>false</code>. Sonst müssen mindestens 60 % der Innenpunkte farbig und 65 % der Außenpunkte leer sein.",
+   "a_en": "The loop runs over 72 directions. For every angle it computes an inner point at $0.7\\,r$ and an outer point at $1.3\\,r$. If one of them is outside the image, the direction is skipped, otherwise it counts as visible. A pixel counts as coloured if its value in <code>backproject</code> is above 127. At the end: if fewer than 30 % of the directions are visible, the result is <code>false</code>. Otherwise at least 60 % of the inner points must be coloured and 65 % of the outer points empty.",
+   "keywords_de": [
+    "72 Richtungen, innen $0.7\\,r$, außen $1.3\\,r$",
+    "Punkte außerhalb des Bildes: Richtung überspringen",
+    "farbig heißt Wert über 127",
+    "mindestens 30 % sichtbar",
+    "60 % innen farbig, 65 % außen leer"
+   ],
+   "keywords_en": [
+    "72 directions, inside $0.7\\,r$, outside $1.3\\,r$",
+    "points outside the image: skip the direction",
+    "coloured means value above 127",
+    "at least 30 % visible",
+    "60 % inside coloured, 65 % outside empty"
+   ],
+   "chapter": "k15",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "bool isPlausibleCircle",
+    "lines": null,
+    "mark": [
+     "if (backproject.at<uchar>(inner_y, inner_x) > COLOUR_THRESHOLD) {"
+    ]
+   },
+   "source": "Code cv_control.cpp und Bericht A3"
+  },
+  {
+   "id": "A3-K-findCircleFeature",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "code",
+   "q_de": "Was macht <code>findCircleFeature</code>, Zeile für Zeile? Was steht am Ende in <code>crcl</code>?",
+   "q_en": "What does <code>findCircleFeature</code> do, line by line? What is in <code>crcl</code> at the end?",
+   "a_de": "Zuerst rechnet sie aus der Bildhöhe den kleinsten und größten Radius. <code>HoughCircles</code> liefert höchstens einen Kreis (Mindestabstand 2000). Den prüft <code>isPlausibleCircle</code>. Ohne gültigen Kreis zählt sie die Bilder ohne Kreis, schreibt „no circle“ und gibt <code>false</code> zurück. Sonst mischt der Tiefpass die Messung mit dem vorigen Kreis (60 % neu). Das Ergebnis steht in <code>crcl</code> (Mittelpunkt und Radius im OpenCV-Frame), wird als <code>previous_circle</code> gemerkt und grün ins Bild gezeichnet, mit $u$, $v$, $d$ als Text.",
+   "a_en": "First it computes the smallest and largest radius from the image height. <code>HoughCircles</code> returns at most one circle (minimum distance 2000). <code>isPlausibleCircle</code> checks it. Without a valid circle it counts the images without a circle, writes \"no circle\" and returns <code>false</code>. Otherwise the low-pass filter mixes the measurement with the previous circle (60 % new). The result is in <code>crcl</code> (centre and radius in the OpenCV frame), is stored as <code>previous_circle</code> and drawn in green into the image, with $u$, $v$, $d$ as text.",
+   "keywords_de": [
+    "Radiusgrenzen aus der Bildhöhe",
+    "<code>HoughCircles</code>, dann <code>isPlausibleCircle</code>",
+    "kein Kreis: Zähler, „no circle“, <code>false</code>",
+    "Tiefpass 60/40, Ergebnis in crcl (OpenCV-Frame)",
+    "Kreis und u, v, d ins Bild zeichnen"
+   ],
+   "keywords_en": [
+    "radius limits from the image height",
+    "<code>HoughCircles</code>, then <code>isPlausibleCircle</code>",
+    "no circle: counter, \"no circle\", <code>false</code>",
+    "low-pass 60/40, result in crcl (OpenCV frame)",
+    "draw circle and u, v, d into the image"
+   ],
+   "chapter": "k15",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "bool findCircleFeature",
+    "lines": null,
+    "mark": [
+     "crcl.center.x = w * measured.center.x"
+    ]
+   },
+   "source": "Code cv_control.cpp und Bericht A3"
+  },
+  {
+   "id": "A3-K-transformFromOpenCVFToFF",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "code",
+   "q_de": "Was macht <code>transformFromOpenCVFToFF</code>? Woher kommen <code>img_width</code> und <code>img_height</code>?",
+   "q_en": "What does <code>transformFromOpenCVFToFF</code> do? Where do <code>img_width</code> and <code>img_height</code> come from?",
+   "a_de": "Sie zieht von $u$ die halbe Bildbreite und von $v$ die halbe Bildhöhe ab, $d$ kopiert sie unverändert. Breite und Höhe sind globale Variablen, die <code>initVisualServoing</code> aus <code>cv_main.cpp</code> setzt. Wir codieren 160 und 120 also nicht fest. <code>controlRobot</code> ruft die Funktion zweimal auf, für den Sollwert und für den gemessenen Kreis.",
+   "a_en": "It subtracts half of the image width from $u$ and half of the image height from $v$, and copies $d$ unchanged. Width and height are global variables that <code>initVisualServoing</code> sets from <code>cv_main.cpp</code>. So we do not hard-code 160 and 120. <code>controlRobot</code> calls the function twice, for the desired feature and for the measured circle.",
+   "keywords_de": [
+    "$u - w/2$, $v - h/2$, $d$ bleibt",
+    "<code>img_width</code>, <code>img_height</code> aus <code>initVisualServoing</code>",
+    "160 und 120 nicht fest codiert",
+    "zweimal aufgerufen in <code>controlRobot</code> (Soll und Ist)"
+   ],
+   "keywords_en": [
+    "$u - w/2$, $v - h/2$, $d$ stays",
+    "<code>img_width</code>, <code>img_height</code> from <code>initVisualServoing</code>",
+    "160 and 120 not hard-coded",
+    "called twice in <code>controlRobot</code> (desired and measured)"
+   ],
+   "chapter": "k15",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "void transformFromOpenCVFToFF",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Code cv_control.cpp und Bericht A3",
+   "scene": {
+    "view": "image"
+   }
+  },
+  {
+   "id": "A3-K-params",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "code",
+   "q_de": "Geh die Parameter der Kreiserkennung oben in <code>cv_control.cpp</code> durch: Was bedeutet jede Konstante?",
+   "q_en": "Go through the parameters of the circle detection at the top of <code>cv_control.cpp</code>: what does each constant mean?",
+   "a_de": "<code>HOUGH_ACCUMULATOR_RATIO</code> = 1: Akkumulator in voller Auflösung. <code>HOUGH_EDGE_THRESHOLD</code> = 100: obere Schwelle des Canny-Kantendetektors in <code>HoughCircles</code>. <code>HOUGH_VOTES_THRESHOLD</code> = 20 Stimmen. Radius 4 % bis 75 % der Bildhöhe. Für die Prüfung: 72 Richtungen, Punkte bei 0.7 und 1.3 Radien, farbig ab Helligkeit 127, mindestens 30 % sichtbar, 60 % innen, 65 % außen. Tiefpass mit 60 % neuem Wert, Neustart nach mehr als 5 Bildern ohne Kreis.",
+   "a_en": "<code>HOUGH_ACCUMULATOR_RATIO</code> = 1: accumulator in full resolution. <code>HOUGH_EDGE_THRESHOLD</code> = 100: upper threshold of the Canny edge detector in <code>HoughCircles</code>. <code>HOUGH_VOTES_THRESHOLD</code> = 20 votes. Radius 4 % to 75 % of the image height. For the check: 72 directions, points at 0.7 and 1.3 radii, coloured from brightness 127, at least 30 % visible, 60 % inside, 65 % outside. Low-pass with 60 % new value, restart after more than 5 images without a circle.",
+   "keywords_de": [
+    "dp 1, Canny 100, 20 Stimmen",
+    "Radius 4 % bis 75 % der Bildhöhe",
+    "72 Richtungen, 0.7 r und 1.3 r, Schwelle 127",
+    "30 % sichtbar, 60 % innen, 65 % außen",
+    "Tiefpass 60 %, Neustart nach 5 Bildern"
+   ],
+   "keywords_en": [
+    "dp 1, Canny 100, 20 votes",
+    "radius 4 % to 75 % of the image height",
+    "72 directions, 0.7 r and 1.3 r, threshold 127",
+    "30 % visible, 60 % inside, 65 % outside",
+    "low-pass 60 %, restart after 5 images"
+   ],
+   "chapter": "k15",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "const double HOUGH_ACCUMULATOR_RATIO",
+    "lines": 32,
+    "mark": []
+   },
+   "source": "Code cv_control.cpp und Bericht A3"
+  },
+  {
+   "id": "A3-Z-dirs",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "zahl",
+   "q_de": "In wie vielen Richtungen prüft ihr den Kreis, und wo liegen Innen- und Außenpunkt (in Radien)?",
+   "q_en": "In how many directions do you check the circle, and where are the inner and outer points (in radii)?",
+   "a_de": "72 Richtungen (alle 5°), Innenpunkt bei $0.7\\,r$, Außenpunkt bei $1.3\\,r$.",
+   "a_en": "72 directions (every 5°), inner point at $0.7\\,r$, outer point at $1.3\\,r$.",
+   "keywords_de": [
+    "72 Richtungen",
+    "$0.7\\,r$ und $1.3\\,r$"
+   ],
+   "keywords_en": [
+    "72 directions",
+    "$0.7\\,r$ and $1.3\\,r$"
+   ],
+   "chapter": "k15",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 2 (a), Schritt 4",
+   "drill": {
+    "fields": [
+     {
+      "label": "\\text{Richtungen}",
+      "answer": [
+       72
+      ],
+      "tol": 0,
+      "unit": ""
+     },
+     {
+      "label": "\\text{innen, außen}",
+      "answer": [
+       0.7,
+       1.3
+      ],
+      "tol": 0.01,
+      "unit": "r"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A3-Z-fractions",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "zahl",
+   "q_de": "Welche Anteile verlangt die Plausibilitätsprüfung: innen farbig, außen leer, sichtbare Richtungen?",
+   "q_en": "Which fractions does the plausibility check require: inside coloured, outside empty, visible directions?",
+   "a_de": "Mindestens 60 % der Innenpunkte farbig, mindestens 65 % der Außenpunkte ohne Farbe, mindestens 30 % der Richtungen sichtbar.",
+   "a_en": "At least 60 % of the inner points coloured, at least 65 % of the outer points without colour, at least 30 % of the directions visible.",
+   "keywords_de": [
+    "innen 60 %",
+    "außen 65 %",
+    "sichtbar 30 %"
+   ],
+   "keywords_en": [
+    "inside 60 %",
+    "outside 65 %",
+    "visible 30 %"
+   ],
+   "chapter": "k15",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 2 (a), Schritt 4",
+   "drill": {
+    "fields": [
+     {
+      "label": "\\text{innen, außen, sichtbar}",
+      "answer": [
+       60,
+       65,
+       30
+      ],
+      "tol": 0,
+      "unit": "%"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A3-Z-hough",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "zahl",
+   "q_de": "Welche Werte gebt ihr <code>HoughCircles</code>: <code>dp</code>, Stimmen-Schwelle, Mindestabstand und Radiusbereich?",
+   "q_en": "Which values do you give to <code>HoughCircles</code>: <code>dp</code>, vote threshold, minimum distance and radius range?",
+   "a_de": "<code>dp</code> = 1, 20 Stimmen, Mindestabstand 2000 Pixel, Radius 4 % bis 75 % der Bildhöhe. Dazu die Canny-Schwelle 100.",
+   "a_en": "<code>dp</code> = 1, 20 votes, minimum distance 2000 pixels, radius 4 % to 75 % of the image height. Plus the Canny threshold 100.",
+   "keywords_de": [
+    "dp = 1, 20 Stimmen",
+    "Mindestabstand 2000 px",
+    "Radius 4 % bis 75 %"
+   ],
+   "keywords_en": [
+    "dp = 1, 20 votes",
+    "minimum distance 2000 px",
+    "radius 4 % to 75 %"
+   ],
+   "chapter": "k15",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 2 (a), Schritte 1 bis 3",
+   "drill": {
+    "fields": [
+     {
+      "label": "dp",
+      "answer": [
+       1
+      ],
+      "tol": 0,
+      "unit": ""
+     },
+     {
+      "label": "\\text{Stimmen}",
+      "answer": [
+       20
+      ],
+      "tol": 0,
+      "unit": ""
+     },
+     {
+      "label": "\\text{Mindestabstand}",
+      "answer": [
+       2000
+      ],
+      "tol": 0,
+      "unit": "px"
+     },
+     {
+      "label": "r_{min},\\ r_{max}",
+      "answer": [
+       4,
+       75
+      ],
+      "tol": 0,
+      "unit": "% der Bildhöhe"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A3-Z-lowpass",
+   "assignment": 3,
+   "task": "3B2",
+   "part": "B",
+   "kind": "zahl",
+   "q_de": "Wie viel Prozent des neuen Werts nimmt der Tiefpass, und nach mehr als wie vielen Bildern ohne Kreis startet er neu?",
+   "q_en": "What percentage of the new value does the low-pass filter take, and after more than how many images without a circle does it restart?",
+   "a_de": "60 % neuer Wert, 40 % alter Wert. Neustart nach mehr als 5 Bildern ohne Kreis in Folge (also beim sechsten).",
+   "a_en": "60 % new value, 40 % old value. Restart after more than 5 images in a row without a circle (so at the sixth).",
+   "keywords_de": [
+    "60 % neu",
+    "Neustart nach mehr als 5 Bildern"
+   ],
+   "keywords_en": [
+    "60 % new",
+    "restart after more than 5 images"
+   ],
+   "chapter": "k15",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 2 (a), Schritt 5",
+   "drill": {
+    "fields": [
+     {
+      "label": "\\text{neu}",
+      "answer": [
+       60
+      ],
+      "tol": 0,
+      "unit": "%"
+     },
+     {
+      "label": "\\text{Neustart nach mehr als … Bildern}",
+      "answer": [
+       5
+      ],
+      "tol": 0,
+      "unit": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "A3-B3-1",
+   "assignment": 3,
+   "task": "3B3",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Leite die Formel für die Tiefe $z$ des Kreises her.",
+   "q_en": "Derive the formula for the depth $z$ of the circle.",
+   "a_de": "Wir nehmen die Projektion aus dem Tutorial: Ein Punkt $(q_x, q_y, q_z)$ im Kamera-Frame erscheint bei $s_u = f q_x / q_z$. Der Kreis soll parallel zur Bildebene sein, dann haben alle Punkte dieselbe Tiefe $q_z = z$. Der linke und der rechte Randpunkt liegen in Wirklichkeit $D$ auseinander, im Bild $d$: $d = f q_{x,2}/z - f q_{x,1}/z = fD/z$. Umgestellt ist $z = \\frac{fD}{d}$. Das sind die ähnlichen Dreiecke der Lochkamera: $d/f = D/z$.",
+   "a_en": "We use the projection from the tutorial: a point $(q_x, q_y, q_z)$ in the camera frame appears at $s_u = f q_x / q_z$. The circle is assumed to be parallel to the image plane, then all its points have the same depth $q_z = z$. The left and the right border point are $D$ apart in reality and $d$ in the image: $d = f q_{x,2}/z - f q_{x,1}/z = fD/z$. Solved for the depth: $z = \\frac{fD}{d}$. These are the similar triangles of the pinhole camera: $d/f = D/z$.",
+   "keywords_de": [
+    "Projektion $s_u = f q_x / q_z$",
+    "Kreis parallel zur Bildebene: gleiche Tiefe",
+    "zwei Randpunkte: $d = fD/z$",
+    "$z = fD/d$, ähnliche Dreiecke $d/f = D/z$"
+   ],
+   "keywords_en": [
+    "projection $s_u = f q_x / q_z$",
+    "circle parallel to the image plane: same depth",
+    "two border points: $d = fD/z$",
+    "$z = fD/d$, similar triangles $d/f = D/z$"
+   ],
+   "chapter": "k16",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 3 (a)",
+   "scene": {
+    "view": "camera"
+   }
+  },
+  {
+   "id": "A3-B3-2",
+   "assignment": 3,
+   "task": "3B3",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Welche Annahme steckt in $z = fD/d$, und passt sie zu eurem Aufbau?",
+   "q_en": "Which assumption is in $z = fD/d$, and does it fit your setup?",
+   "a_de": "Wir nehmen an, dass der Kreis parallel zur Bildebene liegt, die Kamera also gerade darauf schaut. Nur dann haben alle Randpunkte dieselbe Tiefe. Ist der Kreis gekippt, stimmt diese Annahme nicht mehr, und die Formel gilt nur ungefähr. In unserem Aufbau bleibt die Orientierung fest: In der Startpose zeigt $Z_{EE}$ nach $(0, -1, 0)$, also genau auf die Ebene bei $y = -1$ m.",
+   "a_en": "We assume that the circle is parallel to the image plane, so the camera looks straight at it. Only then do all border points have the same depth. If the circle is tilted, this assumption does not hold any more and the formula is only approximate. In our setup the orientation stays fixed: in the start pose $Z_{EE}$ points to $(0, -1, 0)$, exactly towards the plane at $y = -1$ m.",
+   "keywords_de": [
+    "Annahme: Kreis parallel zur Bildebene",
+    "nur dann gleiche Tiefe aller Randpunkte",
+    "gekippt: Formel nur ungefähr",
+    "Orientierung fest, $Z_{EE} = (0, -1, 0)$ zeigt auf die Ebene"
+   ],
+   "keywords_en": [
+    "assumption: circle parallel to the image plane",
+    "only then all border points have the same depth",
+    "tilted: the formula is only approximate",
+    "fixed orientation, $Z_{EE} = (0, -1, 0)$ points to the plane"
+   ],
+   "chapter": "k16",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 3 (a); Bericht Task 4 (Checks)"
+  },
+  {
+   "id": "A3-B3-3",
+   "assignment": 3,
+   "task": "3B3",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "B3 (b): Wie kann man die Brennweite $f$ experimentell bestimmen?",
+   "q_en": "B3 (b): How can you determine the focal length $f$ experimentally?",
+   "a_de": "Wir drehen die Formel aus (a) um: $f = d \\cdot z / D$. Man druckt einen Kreis mit bekanntem Durchmesser $D$ aus und stellt ihn parallel zur Bildebene vor die Kamera. Den Abstand $z$ misst man mit einem Lineal, den Durchmesser $d$ im Bild in Pixeln, z. B. mit unserer Kreiserkennung. Dann rechnet man $f$ aus, das Ergebnis ist in Pixeln. Das wiederholt man für mehrere Abstände und nimmt den Mittelwert, damit Messfehler weniger ausmachen.",
+   "a_en": "We turn the formula from (a) around: $f = d \\cdot z / D$. You print a circle with a known diameter $D$ and put it in front of the camera, parallel to the image plane. You measure the distance $z$ with a ruler and the diameter $d$ in the image in pixels, e.g. with our circle detection. Then you compute $f$, the result is in pixels. You repeat this for several distances and take the mean, so that measurement errors matter less.",
+   "keywords_de": [
+    "$f = d\\,z / D$",
+    "Kreis mit bekanntem $D$, parallel zur Bildebene",
+    "$z$ mit Lineal, $d$ in Pixeln (Kreiserkennung)",
+    "mehrere Abstände, Mittelwert"
+   ],
+   "keywords_en": [
+    "$f = d\\,z / D$",
+    "circle with known $D$, parallel to the image plane",
+    "$z$ with a ruler, $d$ in pixels (circle detection)",
+    "several distances, take the mean"
+   ],
+   "chapter": "k16",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 3 (b)"
+  },
+  {
+   "id": "A3-B3-4",
+   "assignment": 3,
+   "task": "3B3",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Warum schlagt ihr zusätzlich eine Messung mit zwei Kamerapositionen vor?",
+   "q_en": "Why do you also suggest a measurement with two camera positions?",
+   "a_de": "Den Abstand $z$ genau zu messen ist schwer, weil man nicht weiß, wo genau in der Kamera die Lochblende liegt. Misst man an zwei Positionen und nur, wie weit sich die Kamera entlang ihrer Blickrichtung bewegt hat ($\\Delta z$), fällt das weg: Aus $z = fD/d$ folgt $\\Delta z = fD\\,(1/d_1 - 1/d_2)$, also $f = \\frac{\\Delta z}{D\\,(1/d_1 - 1/d_2)}$. Am Roboter ist das leicht, er weiß, wie weit er gefahren ist.",
+   "a_en": "It is hard to measure $z$ exactly, because we do not know where exactly inside the camera the pinhole is. If we measure at two positions and only how far the camera moved along its viewing direction ($\\Delta z$), this problem disappears: from $z = fD/d$ follows $\\Delta z = fD\\,(1/d_1 - 1/d_2)$, so $f = \\frac{\\Delta z}{D\\,(1/d_1 - 1/d_2)}$. On the robot this is easy, because it knows how far it moved.",
+   "keywords_de": [
+    "Lage der Lochblende unbekannt",
+    "nur Verschiebung $\\Delta z$ messen",
+    "$f = \\frac{\\Delta z}{D(1/d_1 - 1/d_2)}$",
+    "Roboter kennt seinen Weg"
+   ],
+   "keywords_en": [
+    "position of the pinhole unknown",
+    "only measure the displacement $\\Delta z$",
+    "$f = \\frac{\\Delta z}{D(1/d_1 - 1/d_2)}$",
+    "the robot knows how far it moved"
+   ],
+   "chapter": "k16",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 3 (b)"
+  },
+  {
+   "id": "A3-B3-5",
+   "assignment": 3,
+   "task": "3B3",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Warum braucht ihr überhaupt die Tiefe $z$, und warum kann man sie beim Kreis messen?",
+   "q_en": "Why do you need the depth $z$ at all, and why can you measure it for the circle?",
+   "a_de": "$z$ steht in der Bild-Jacobi-Matrix: Wie stark sich der Kreis im Bild bewegt, hängt davon ab, wie weit er weg ist. Bei einem einzelnen Punkt kann man die Tiefe nicht messen. Beim Kreis kennen wir den echten Durchmesser $D$ und messen den Durchmesser $d$ im Bild, daraus folgt $z = fD/d$. In <code>controlRobot</code> wird $z$ deshalb vor der Jacobi-Matrix berechnet.",
+   "a_en": "$z$ is in the image Jacobian: how much the circle moves in the image depends on how far away it is. For a single point the depth cannot be measured. For the circle we know the real diameter $D$ and measure the diameter $d$ in the image, which gives $z = fD/d$. That is why in <code>controlRobot</code> $z$ is computed before the Jacobian.",
+   "keywords_de": [
+    "$z$ steht in $J_I$",
+    "einzelner Punkt: Tiefe nicht messbar",
+    "Kreis: bekanntes $D$, gemessenes $d$: $z = fD/d$",
+    "in <code>controlRobot</code> vor $J_I$ berechnet"
+   ],
+   "keywords_en": [
+    "$z$ appears in $J_I$",
+    "single point: depth not measurable",
+    "circle: known $D$, measured $d$: $z = fD/d$",
+    "computed before $J_I$ in <code>controlRobot</code>"
+   ],
+   "chapter": "k16",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "void controlRobot",
+    "lines": null,
+    "mark": [
+     "float z = estimateCircleDepth(f, diameter_real, crcl);"
+    ]
+   },
+   "source": "Bericht A3, Teil B, Task 1 und Task 3 (a)"
+  },
+  {
+   "id": "A3-K-estimateCircleDepth",
+   "assignment": 3,
+   "task": "3B3",
+   "part": "B",
+   "kind": "code",
+   "q_de": "Was macht <code>estimateCircleDepth</code>, Zeile für Zeile?",
+   "q_en": "What does <code>estimateCircleDepth</code> do, line by line?",
+   "a_de": "Der Durchmesser im Bild ist zweimal der Radius des gefundenen Kreises. Ist er 0 oder kleiner, gibt die Funktion 0 zurück, damit wir nie durch null teilen. Sonst gibt sie $z = fD/d$ zurück, in Metern. $f$ und der echte Durchmesser kommen als Parameter; <code>controlRobot</code> übergibt die globalen Werte aus <code>initVisualServoing</code>.",
+   "a_en": "The diameter in the image is two times the radius of the detected circle. If it is 0 or smaller, the function returns 0, so that we never divide by zero. Otherwise it returns $z = fD/d$, in metres. $f$ and the real diameter come as parameters; <code>controlRobot</code> passes the global values from <code>initVisualServoing</code>.",
+   "keywords_de": [
+    "$d = 2r$",
+    "d ≤ 0: Rückgabe 0, keine Division durch null",
+    "$z = fD/d$ in Metern",
+    "$f$, $D$ als Parameter"
+   ],
+   "keywords_en": [
+    "$d = 2r$",
+    "d ≤ 0: return 0, no division by zero",
+    "$z = fD/d$ in metres",
+    "$f$, $D$ as parameters"
+   ],
+   "chapter": "k16",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "float estimateCircleDepth",
+    "lines": null,
+    "mark": [
+     "return f * diameter / diameter_px;"
+    ]
+   },
+   "source": "Code cv_control.cpp und Bericht A3, Task 3 (a)"
+  },
+  {
+   "id": "A3-Z-cam",
+   "assignment": 3,
+   "task": "3B3",
+   "part": "B",
+   "kind": "zahl",
+   "q_de": "Brennweite und Kreisdurchmesser der simulierten Kamera?",
+   "q_en": "Focal length and circle diameter of the simulated camera?",
+   "a_de": "$f = 320$ px und $D = 0.25 \\cdot 110/256 \\approx 0.107$ m (aus <code>cv_main.cpp</code>). Das Bild ist 320×240 Pixel groß.",
+   "a_en": "$f = 320$ px and $D = 0.25 \\cdot 110/256 \\approx 0.107$ m (from <code>cv_main.cpp</code>). The image is 320×240 pixels.",
+   "keywords_de": [
+    "$f = 320$ px",
+    "$D = 0.107$ m",
+    "Bild 320×240"
+   ],
+   "keywords_en": [
+    "$f = 320$ px",
+    "$D = 0.107$ m",
+    "image 320×240"
+   ],
+   "chapter": "k16",
+   "code": null,
+   "source": "Bericht A3, Task 3 (a); cv_main.cpp",
+   "drill": {
+    "fields": [
+     {
+      "label": "f",
+      "answer": [
+       320
+      ],
+      "tol": 0,
+      "unit": "px"
+     },
+     {
+      "label": "D",
+      "answer": [
+       0.107
+      ],
+      "tol": 0.0015,
+      "unit": "m"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A3-Z-depth",
+   "assignment": 3,
+   "task": "3B3",
+   "part": "B",
+   "kind": "zahl",
+   "q_de": "Wie weit ist der Kreis weg, wenn er im Bild den Soll-Durchmesser $d = 55$ px hat?",
+   "q_en": "How far away is the circle if it has the desired diameter $d = 55$ px in the image?",
+   "a_de": "$z = fD/d = 320 \\cdot 0.107 / 55 = 0.62$ m.",
+   "a_en": "$z = fD/d = 320 \\cdot 0.107 / 55 = 0.62$ m.",
+   "keywords_de": [
+    "$z = fD/d$",
+    "$0.62$ m"
+   ],
+   "keywords_en": [
+    "$z = fD/d$",
+    "$0.62$ m"
+   ],
+   "chapter": "k16",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 3 (a), Beispiel",
+   "drill": {
+    "fields": [
+     {
+      "label": "z",
+      "answer": [
+       0.62
+      ],
+      "tol": 0.006,
+      "unit": "m"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A3-Z-fmeas",
+   "assignment": 3,
+   "task": "3B3",
+   "part": "B",
+   "kind": "zahl",
+   "q_de": "Eure Probe im Simulator: $d_1 = 55.2$ px, $d_2 = 85.6$ px, $\\Delta z = 0.218$ m. Welches $f$ kommt heraus?",
+   "q_en": "Your check in the simulator: $d_1 = 55.2$ px, $d_2 = 85.6$ px, $\\Delta z = 0.218$ m. Which $f$ do you get?",
+   "a_de": "$f = 0.218 / (0.107 \\cdot (1/55.2 - 1/85.6)) \\approx 315$ px. Der Wert in <code>cv_main.cpp</code> ist 320 px. Das war eine eigene Probe im Simulator.",
+   "a_en": "$f = 0.218 / (0.107 \\cdot (1/55.2 - 1/85.6)) \\approx 315$ px. The value in <code>cv_main.cpp</code> is 320 px. This was our own check in the simulator.",
+   "keywords_de": [
+    "$f \\approx 315$ px",
+    "Soll 320 px",
+    "eigene Probe im Simulator"
+   ],
+   "keywords_en": [
+    "$f \\approx 315$ px",
+    "nominal 320 px",
+    "own check in the simulator"
+   ],
+   "chapter": "k16",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 3 (b) (eigene Probe)",
+   "drill": {
+    "fields": [
+     {
+      "label": "f",
+      "answer": [
+       315
+      ],
+      "tol": 3,
+      "unit": "px"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A3-B3-herl",
+   "assignment": 3,
+   "task": "3B3",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Leite die Bild-Jacobi-Matrix für $s = (u, v, d)$ her.",
+   "q_en": "Derive the image Jacobian for $s = (u, v, d)$.",
+   "a_de": "Drei Schritte wie im Tutorial. 1. Projektion: $u = f q_x/q_z$, $v = f q_y/q_z$, $d = fD/q_z$ mit $q_z = z$. 2. Ableitung nach der Zeit (Quotientenregel), z. B. $\\dot d = -\\frac{fD}{z^2}\\dot q_z$. 3. Bewegung der Kamera: Der Kreis steht still, bewegt sich die Kamera mit $v$ ohne Drehung, bewegt sich der Kreis im Kamera-Frame mit $-v$ (Tutorial: $\\dot q = -\\Omega \\times q - v$, $\\Omega = 0$). Einsetzen und $q_x/q_z = u/f$ ersetzen ergibt $$J_I = \\begin{pmatrix} -\\frac{f}{z} & 0 & \\frac{u}{z} \\\\ 0 & -\\frac{f}{z} & \\frac{v}{z} \\\\ 0 & 0 & \\frac{fD}{z^2} \\end{pmatrix}$$Wir haben die Matrix im Code mit einer numerischen Ableitung geprüft, Abweichung unter $10^{-6}$.",
+   "a_en": "Three steps as in the tutorial. 1. Projection: $u = f q_x/q_z$, $v = f q_y/q_z$, $d = fD/q_z$ with $q_z = z$. 2. Derivative with respect to time (quotient rule), e.g. $\\dot d = -\\frac{fD}{z^2}\\dot q_z$. 3. Motion of the camera: the circle does not move; if the camera moves with $v$ without rotating, the circle moves with $-v$ in the camera frame (tutorial: $\\dot q = -\\Omega \\times q - v$, $\\Omega = 0$). Inserting and replacing $q_x/q_z = u/f$ gives $$J_I = \\begin{pmatrix} -\\frac{f}{z} & 0 & \\frac{u}{z} \\\\ 0 & -\\frac{f}{z} & \\frac{v}{z} \\\\ 0 & 0 & \\frac{fD}{z^2} \\end{pmatrix}$$We checked the matrix in the code against a numeric derivative, difference below $10^{-6}$.",
+   "keywords_de": [
+    "1. Projektion $u = f q_x/q_z$, $d = fD/q_z$",
+    "2. Zeitableitung (Quotientenregel)",
+    "3. $\\dot q = -v$ (Kamera dreht nicht)",
+    "Ergebnis: Diagonale $-f/z$, $-f/z$, $fD/z^2$; dritte Spalte $u/z$, $v/z$",
+    "numerisch geprüft"
+   ],
+   "keywords_en": [
+    "1. projection $u = f q_x/q_z$, $d = fD/q_z$",
+    "2. time derivative (quotient rule)",
+    "3. $\\dot q = -v$ (camera does not rotate)",
+    "result: diagonal $-f/z$, $-f/z$, $fD/z^2$; third column $u/z$, $v/z$",
+    "checked numerically"
+   ],
+   "chapter": "k17",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "void getImageJacobianCFToFF",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Bericht A3, Teil B, Task 3 (c)"
+  },
+  {
+   "id": "A3-B3-minus",
+   "assignment": 3,
+   "task": "3B3",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Warum steht in $J_{11} = -f/z$ ein Minuszeichen?",
+   "q_en": "Why is there a minus sign in $J_{11} = -f/z$?",
+   "a_de": "Der Kreis steht still, nur die Kamera bewegt sich. Fährt die Kamera nach rechts, wandert der Kreis im Bild nach links, also in die Gegenrichtung. Mathematisch kommt das aus Schritt 3: $\\dot q = -v$. Der Betrag $f/z$ heißt: Je weiter der Kreis weg ist, desto weniger bewegt er sich im Bild. Genauso ist es bei $J_{22}$ für $v$ und $v_y$.",
+   "a_en": "The circle does not move, only the camera does. If the camera moves to the right, the circle moves to the left in the image, so in the opposite direction. Mathematically this comes from step 3: $\\dot q = -v$. The size $f/z$ means: the further away the circle is, the less it moves in the image. It is the same for $J_{22}$ with $v$ and $v_y$.",
+   "keywords_de": [
+    "Kamera bewegt sich, Kreis steht still",
+    "Kamera nach rechts: Kreis im Bild nach links",
+    "kommt aus $\\dot q = -v$",
+    "$f/z$: weiter weg, weniger Bewegung im Bild"
+   ],
+   "keywords_en": [
+    "the camera moves, the circle stands still",
+    "camera to the right: circle to the left in the image",
+    "comes from $\\dot q = -v$",
+    "$f/z$: further away, less motion in the image"
+   ],
+   "chapter": "k17",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 3 (c), Bedeutung der Elemente"
+  },
+  {
+   "id": "A3-B3-col3",
+   "assignment": 3,
+   "task": "3B3",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Was bedeutet die dritte Spalte $(u/z,\\ v/z,\\ fD/z^2)$?",
+   "q_en": "What does the third column $(u/z,\\ v/z,\\ fD/z^2)$ mean?",
+   "a_de": "Sie beschreibt, was passiert, wenn die Kamera auf den Kreis zufährt ($v_z$). Das Bild wird größer, alles wandert von der Bildmitte weg: $J_{13} = u/z$ und $J_{23} = v/z$. Ein Kreis genau in der Mitte ($u = v = 0$) bleibt dort. Der Durchmesser wächst mit $J_{33} = fD/z^2$, das ist dasselbe wie $d/z$. Der Effekt ist viel stärker, wenn der Kreis nah ist.",
+   "a_en": "It describes what happens when the camera moves towards the circle ($v_z$). The image gets bigger, everything moves away from the image centre: $J_{13} = u/z$ and $J_{23} = v/z$. A circle exactly in the centre ($u = v = 0$) stays there. The diameter grows with $J_{33} = fD/z^2$, which is the same as $d/z$. The effect is much stronger when the circle is close.",
+   "keywords_de": [
+    "Spalte zu $v_z$: auf den Kreis zu",
+    "$u/z$, $v/z$: alles wandert von der Mitte weg",
+    "Kreis in der Mitte bleibt dort",
+    "$J_{33} = fD/z^2 = d/z$, stärker wenn nah"
+   ],
+   "keywords_en": [
+    "column for $v_z$: towards the circle",
+    "$u/z$, $v/z$: everything moves away from the centre",
+    "a circle in the centre stays there",
+    "$J_{33} = fD/z^2 = d/z$, stronger when close"
+   ],
+   "chapter": "k17",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 3 (c), Bedeutung der Elemente"
+  },
+  {
+   "id": "A3-B3-zeros",
+   "assignment": 3,
+   "task": "3B3",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Warum ist $J_I$ eine $3 \\times 3$-Matrix, und was bedeuten die Nullen darin?",
+   "q_en": "Why is $J_I$ a $3 \\times 3$ matrix, and what do the zeros in it mean?",
+   "a_de": "Das Merkmal hat drei Werte $(u, v, d)$, und wir regeln nur die Position der Kamera, $\\dot p_c = (v_x, v_y, v_z)$. Jede Zeile ist ein Merkmal, jede Spalte eine Richtung der Kamerageschwindigkeit. $J_{12} = J_{21} = 0$: Bewegung entlang $x$ ändert $v$ nicht, Bewegung entlang $y$ ändert $u$ nicht. $J_{31} = J_{32} = 0$: Seitwärts fahren ändert den Durchmesser nicht.",
+   "a_en": "The feature has three values $(u, v, d)$, and we only control the position of the camera, $\\dot p_c = (v_x, v_y, v_z)$. Every row is one feature, every column one direction of the camera velocity. $J_{12} = J_{21} = 0$: moving along $x$ does not change $v$, moving along $y$ does not change $u$. $J_{31} = J_{32} = 0$: moving sideways does not change the diameter.",
+   "keywords_de": [
+    "3 Merkmale, 3 Geschwindigkeiten (nur Position)",
+    "Zeile = Merkmal, Spalte = Richtung",
+    "$J_{12} = J_{21} = 0$: $x$ ändert $v$ nicht, $y$ ändert $u$ nicht",
+    "$J_{31} = J_{32} = 0$: seitwärts ändert $d$ nicht"
+   ],
+   "keywords_en": [
+    "3 features, 3 velocities (only position)",
+    "row = feature, column = direction",
+    "$J_{12} = J_{21} = 0$: $x$ does not change $v$, $y$ does not change $u$",
+    "$J_{31} = J_{32} = 0$: sideways does not change $d$"
+   ],
+   "chapter": "k17",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 3 (c)"
+  },
+  {
+   "id": "A3-B3-far",
+   "assignment": 3,
+   "task": "3B3",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Was passiert mit $J_I$, wenn der Kreis doppelt so weit weg ist? Was heißt das für die Kamerageschwindigkeit?",
+   "q_en": "What happens to $J_I$ if the circle is twice as far away? What does that mean for the camera velocity?",
+   "a_de": "$-f/z$ und (bei gleichem $u$, $v$) $u/z$, $v/z$ werden halb so groß, $fD/z^2$ wird ein Viertel. Der Kreis reagiert im Bild also schwächer auf dieselbe Kamerabewegung. Weil wir mit $J_I^{-1}$ rechnen, ergibt derselbe Fehler in Pixeln dann eine größere Kamerageschwindigkeit. Deshalb muss $z$ in jeder Runde neu geschätzt werden.",
+   "a_en": "$-f/z$ and (for the same $u$, $v$) $u/z$, $v/z$ become half as large, $fD/z^2$ becomes a quarter. So the circle reacts less in the image to the same camera motion. Because we compute with $J_I^{-1}$, the same error in pixels then gives a larger camera velocity. That is why $z$ has to be estimated again in every cycle.",
+   "keywords_de": [
+    "$f/z$, $u/z$, $v/z$ halb so groß",
+    "$fD/z^2$ ein Viertel",
+    "mit $J_I^{-1}$: gleicher Pixelfehler, größere Geschwindigkeit",
+    "$z$ in jeder Runde neu schätzen"
+   ],
+   "keywords_en": [
+    "$f/z$, $u/z$, $v/z$ half as large",
+    "$fD/z^2$ a quarter",
+    "with $J_I^{-1}$: same pixel error, larger velocity",
+    "estimate $z$ again in every cycle"
+   ],
+   "chapter": "k17",
+   "code": null,
+   "source": "aus der Matrix im Bericht A3, Task 3 (c) gerechnet"
+  },
+  {
+   "id": "A3-B3-inv",
+   "assignment": 3,
+   "task": "3B3",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Der Code invertiert $J_I$ mit <code>pseudoInverse</code>. Ist $J_I$ überhaupt invertierbar?",
+   "q_en": "The code inverts $J_I$ with <code>pseudoInverse</code>. Is $J_I$ invertible at all?",
+   "a_de": "Ja, solange $z$ endlich und größer als 0 ist. $J_I$ ist eine obere Dreiecksmatrix, ihre Determinante ist das Produkt der Diagonale: $\\frac{f}{z} \\cdot \\frac{f}{z} \\cdot \\frac{fD}{z^2} > 0$. Für eine invertierbare quadratische Matrix ist die Pseudoinverse dasselbe wie die Inverse. Das Blatt spricht allgemein von der Pseudoinversen. Diese Überlegung steht so nicht im Bericht, sie folgt aber direkt aus der Matrix.",
+   "a_en": "Yes, as long as $z$ is finite and larger than 0. $J_I$ is an upper triangular matrix, its determinant is the product of the diagonal: $\\frac{f}{z} \\cdot \\frac{f}{z} \\cdot \\frac{fD}{z^2} > 0$. For an invertible square matrix the pseudoinverse is the same as the inverse. The sheet talks about the pseudoinverse in general. This argument is not written in the report, but it follows directly from the matrix.",
+   "keywords_de": [
+    "obere Dreiecksmatrix, $\\det = \\frac{f^3 D}{z^4} > 0$",
+    "invertierbar für endliches z > 0",
+    "Pseudoinverse = Inverse bei invertierbarer Matrix",
+    "nicht im Bericht, folgt aus der Matrix"
+   ],
+   "keywords_en": [
+    "upper triangular, $\\det = \\frac{f^3 D}{z^4} > 0$",
+    "invertible for finite z > 0",
+    "pseudoinverse = inverse for an invertible matrix",
+    "not in the report, follows from the matrix"
+   ],
+   "chapter": "k17",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "void controlRobot",
+    "lines": null,
+    "mark": [
+     "Jv.pseudoInverse(Jv_inv);"
+    ]
+   },
+   "source": "Aufgabenblatt A3 (Pseudoinverse), Code controlRobot; eigene Überlegung zur Matrix"
+  },
+  {
+   "id": "A3-B3-ff",
+   "assignment": 3,
+   "task": "3B3",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Warum müssen $u$ und $v$ in $J_I$ im Feature-Frame stehen und nicht im OpenCV-Frame?",
+   "q_en": "Why must $u$ and $v$ in $J_I$ be in the feature frame and not in the OpenCV frame?",
+   "a_de": "Die Projektion $u = f q_x/q_z$ misst von der Bildmitte aus, dort trifft die optische Achse das Bild. Die Herleitung setzt $q_x/q_z = u/f$ ein, also mit diesem $u$. Mit OpenCV-Werten wären $u/z$ und $v/z$ in der dritten Spalte um $160/z$ bzw. $120/z$ falsch. Deshalb rechnet <code>controlRobot</code> erst in den Feature-Frame um und gibt dann <code>current_s_ff</code> an die Jacobi-Funktion.",
+   "a_en": "The projection $u = f q_x/q_z$ measures from the image centre, where the optical axis hits the image. The derivation inserts $q_x/q_z = u/f$, so with this $u$. With OpenCV values, $u/z$ and $v/z$ in the third column would be wrong by $160/z$ and $120/z$. That is why <code>controlRobot</code> first transforms into the feature frame and then passes <code>current_s_ff</code> to the Jacobian function.",
+   "keywords_de": [
+    "Projektion misst von der Bildmitte",
+    "Herleitung: $q_x/q_z = u/f$",
+    "mit OpenCV-Werten wäre die dritte Spalte falsch",
+    "<code>current_s_ff</code> geht in die Jacobi-Funktion"
+   ],
+   "keywords_en": [
+    "the projection measures from the image centre",
+    "derivation: $q_x/q_z = u/f$",
+    "with OpenCV values the third column would be wrong",
+    "<code>current_s_ff</code> goes into the Jacobian function"
+   ],
+   "chapter": "k17",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "void controlRobot",
+    "lines": null,
+    "mark": [
+     "getImageJacobianCFToFF(Jv, current_s_ff[0], current_s_ff[1], z, f, diameter_real);"
+    ]
+   },
+   "source": "Bericht A3, Teil B, Task 3 (c); Kommentar in getImageJacobianCFToFF",
+   "scene": {
+    "view": "image"
+   }
+  },
+  {
+   "id": "A3-K-getImageJacobianCFToFF",
+   "assignment": 3,
+   "task": "3B3",
+   "part": "B",
+   "kind": "code",
+   "q_de": "Was macht <code>getImageJacobianCFToFF</code>? Achtung beim Parameter <code>f</code>.",
+   "q_en": "What does <code>getImageJacobianCFToFF</code> do? Careful with the parameter <code>f</code>.",
+   "a_de": "Sie füllt die $3 \\times 3$-Matrix <code>Jv</code> Element für Element mit der hergeleiteten Formel: Diagonale $-f/z$, $-f/z$, $fD/z^2$, dritte Spalte $u/z$ und $v/z$, sonst Nullen. $u$ und $v$ kommen im Feature-Frame, $z$ aus <code>estimateCircleDepth</code>. Der Parameter <code>f</code> heißt genauso wie die globale Brennweite und verdeckt sie, <code>controlRobot</code> übergibt aber genau die globale. Die Matrix bildet die Kamerageschwindigkeit auf die Merkmalsgeschwindigkeit ab, <code>controlRobot</code> invertiert sie danach.",
+   "a_en": "It fills the $3 \\times 3$ matrix <code>Jv</code> element by element with the derived formula: diagonal $-f/z$, $-f/z$, $fD/z^2$, third column $u/z$ and $v/z$, zeros elsewhere. $u$ and $v$ come in the feature frame, $z$ from <code>estimateCircleDepth</code>. The parameter <code>f</code> has the same name as the global focal length and hides it, but <code>controlRobot</code> passes exactly the global one. The matrix maps camera velocity to feature velocity, <code>controlRobot</code> inverts it afterwards.",
+   "keywords_de": [
+    "Diagonale $-f/z$, $-f/z$, $fD/z^2$",
+    "dritte Spalte $u/z$, $v/z$, sonst 0",
+    "$u$, $v$ im Feature-Frame, $z$ geschätzt",
+    "Parameter <code>f</code> verdeckt die globale Variable",
+    "Kamera → Merkmal, Inverse in <code>controlRobot</code>"
+   ],
+   "keywords_en": [
+    "diagonal $-f/z$, $-f/z$, $fD/z^2$",
+    "third column $u/z$, $v/z$, zeros elsewhere",
+    "$u$, $v$ in the feature frame, $z$ estimated",
+    "the parameter <code>f</code> hides the global variable",
+    "camera → feature, inverse in <code>controlRobot</code>"
+   ],
+   "chapter": "k17",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "void getImageJacobianCFToFF",
+    "lines": null,
+    "mark": [
+     "Jv[2][2] = f * diameter / (z * z);"
+    ]
+   },
+   "source": "Code cv_control.cpp und Bericht A3, Task 3 (c)"
+  },
+  {
+   "id": "A3-B4-1",
+   "assignment": 3,
+   "task": "3B4",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Wie rechnet ihr eine Geschwindigkeit vom Kamera-Frame in den Endeffektor-Frame um?",
+   "q_en": "How do you transform a velocity from the camera frame to the end-effector frame?",
+   "a_de": "Die Kamera ist fest am Endeffektor, die Drehung ist also konstant. Wir lesen sie aus Fig. 2 des Blatts ab: Beide $z$-Achsen zeigen in dieselbe Richtung, $X_c$ zeigt entlang $Y_{EE}$ und $Y_c$ gegen $X_{EE}$. Die Spalten der Drehmatrix sind die Kameraachsen im Endeffektor-Frame: $(0, 1, 0)$, $(-1, 0, 0)$, $(0, 0, 1)$. Damit ist ${}^{EE}v = (-v_y,\\ v_x,\\ v_z)$.",
+   "a_en": "The camera is fixed on the end effector, so the rotation is constant. We read it from Fig. 2 of the sheet: both $z$ axes point in the same direction, $X_c$ points along $Y_{EE}$ and $Y_c$ against $X_{EE}$. The columns of the rotation matrix are the camera axes in the end-effector frame: $(0, 1, 0)$, $(-1, 0, 0)$, $(0, 0, 1)$. So ${}^{EE}v = (-v_y,\\ v_x,\\ v_z)$.",
+   "keywords_de": [
+    "Kamera fest am Endeffektor: konstante Drehung",
+    "Fig. 2: $Z_c = Z_{EE}$, $X_c = Y_{EE}$, $Y_c = -X_{EE}$",
+    "Spalten = Kameraachsen im EE-Frame",
+    "${}^{EE}v = (-v_y,\\ v_x,\\ v_z)$"
+   ],
+   "keywords_en": [
+    "camera fixed on the end effector: constant rotation",
+    "Fig. 2: $Z_c = Z_{EE}$, $X_c = Y_{EE}$, $Y_c = -X_{EE}$",
+    "columns = camera axes in the EE frame",
+    "${}^{EE}v = (-v_y,\\ v_x,\\ v_z)$"
+   ],
+   "chapter": "k18",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "void transformVelocityFromCFToEEF",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Bericht A3, Teil B, Task 4, Camera frame to end-effector frame"
+  },
+  {
+   "id": "A3-B4-2",
+   "assignment": 3,
+   "task": "3B4",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Kamera und Endeffektor haben verschiedene Ursprünge. Warum spielt der Abstand für die Geschwindigkeit keine Rolle?",
+   "q_en": "Camera and end effector have different origins. Why does the offset not matter for the velocity?",
+   "a_de": "Eine Geschwindigkeit ist ein freier Vektor. Sie hat eine Richtung und eine Größe, aber keinen festen Ort. Beim Umrechnen in einen anderen Frame drehen wir sie deshalb nur, eine Verschiebung zwischen den Ursprüngen fällt weg. Das passt zu unserem Aufbau, weil die Orientierung fest bleibt: Kamera und Endeffektor verschieben sich nur gemeinsam.",
+   "a_en": "A velocity is a free vector. It has a direction and a size, but no fixed position. So when we transform it into another frame we only rotate it, the offset between the origins does not matter. This fits our setup, because the orientation stays fixed: camera and end effector only translate together.",
+   "keywords_de": [
+    "Geschwindigkeit ist ein freier Vektor",
+    "nur drehen, nicht verschieben",
+    "Abstand der Ursprünge fällt weg"
+   ],
+   "keywords_en": [
+    "a velocity is a free vector",
+    "only rotate, do not translate",
+    "the offset between the origins does not matter"
+   ],
+   "chapter": "k18",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 4; Kommentar in transformVelocityFromEEFToBF"
+  },
+  {
+   "id": "A3-B4-3",
+   "assignment": 3,
+   "task": "3B4",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Warum darf man die Drehung vom Endeffektor zur Basis nicht fest einprogrammieren?",
+   "q_en": "Why must the rotation from the end effector to the base not be hard-coded?",
+   "a_de": "Sie ändert sich, sobald sich der Roboter bewegt. Das Blatt sagt ausdrücklich, dass sie nicht als konstant angenommen werden soll. Deshalb lesen wir sie in jeder Runde aus der aktuellen Pose <code>x_current_bf</code>: Die letzten vier Werte sind die Orientierung als Quaternion. Daraus bauen wir die Drehmatrix.",
+   "a_en": "It changes as soon as the robot moves. The sheet says explicitly that it should not be assumed constant. So we read it in every cycle from the current pose <code>x_current_bf</code>: the last four values are the orientation as a quaternion. From it we build the rotation matrix.",
+   "keywords_de": [
+    "ändert sich mit der Bewegung des Roboters",
+    "Blatt: nicht konstant annehmen",
+    "in jeder Runde aus <code>x_current_bf</code>",
+    "Quaternion → Drehmatrix"
+   ],
+   "keywords_en": [
+    "changes when the robot moves",
+    "sheet: do not assume it constant",
+    "in every cycle from <code>x_current_bf</code>",
+    "quaternion → rotation matrix"
+   ],
+   "chapter": "k18",
+   "code": null,
+   "source": "Aufgabenblatt A3, B4; Bericht A3, Teil B, Task 4"
+  },
+  {
+   "id": "A3-B4-quat",
+   "assignment": 3,
+   "task": "3B4",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "In welcher Reihenfolge stehen die Quaternion-Werte in <code>x_current_bf</code>, und wie habt ihr das geprüft?",
+   "q_en": "In which order are the quaternion values in <code>x_current_bf</code>, and how did you check it?",
+   "a_de": "<code>x_current_bf</code> = $(x, y, z, w, q_x, q_y, q_z)$: erst die Position, dann das Quaternion mit dem Skalarteil $w$ zuerst. Geprüft haben wir das so: Im Simulator haben wir in einer Debug-Kopie des Reglers die Orientierung, die der Simulator als Quaternion-Objekt speichert (<code>gv.T</code>), neben <code>x</code> ausgegeben. Der Skalarteil ist der erste der vier Werte. Außerdem haben wir unsere Formel mit der Drehmatrix der Simulator-Klasse <code>PrQuaternion</code> für fünf Quaternionen verglichen, gleiches Ergebnis. Und der Regelkreis läuft: Mit falscher Reihenfolge würde der Roboter seitlich vom Kreis wegfahren.",
+   "a_en": "<code>x_current_bf</code> = $(x, y, z, w, q_x, q_y, q_z)$: first the position, then the quaternion with the scalar part $w$ first. We checked it like this: in the simulator we printed the orientation that the simulator stores as a quaternion object (<code>gv.T</code>) next to <code>x</code> in a debug copy of the controller. The scalar part is the first of the four values. We also compared our formula with the rotation matrix of the simulator class <code>PrQuaternion</code> for five quaternions, same result. And the control loop works: with the wrong order the robot would move sideways away from the circle.",
+   "keywords_de": [
+    "Position, dann $(w, q_x, q_y, q_z)$, Skalar zuerst",
+    "<code>gv.T</code> neben <code>x</code> ausgegeben",
+    "Vergleich mit <code>PrQuaternion</code> (fünf Quaternionen)",
+    "Regelkreis konvergiert nur mit richtiger Reihenfolge"
+   ],
+   "keywords_en": [
+    "position, then $(w, q_x, q_y, q_z)$, scalar first",
+    "printed <code>gv.T</code> next to <code>x</code>",
+    "compared with <code>PrQuaternion</code> (five quaternions)",
+    "the loop only converges with the right order"
+   ],
+   "chapter": "k18",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "void transformVelocityFromEEFToBF",
+    "lines": null,
+    "mark": [
+     "float w = x_current_bf[3];"
+    ]
+   },
+   "source": "Bericht A3, Teil B, Task 4, Checks"
+  },
+  {
+   "id": "A3-B4-wrong",
+   "assignment": 3,
+   "task": "3B4",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Was wäre, wenn ihr die Reihenfolge falsch gelesen hättet, also $(q_x, q_y, q_z, w)$?",
+   "q_en": "What if you had read the order wrongly, i.e. $(q_x, q_y, q_z, w)$?",
+   "a_de": "Dann käme eine falsche Drehmatrix heraus. In der Startpose $(0.5, 0.5, -0.5, 0.5)$ wäre $Z_{EE}$ zufällig immer noch $(0, -1, 0)$, also zur Ebene hin. Aber $X_{EE}$ und $Y_{EE}$ wären umgedreht. Der Roboter würde dann seitlich und in der Höhe in die falsche Richtung fahren, und der Kreis würde aus dem Bild wandern statt zur Mitte. Deshalb reicht $Z_{EE}$ allein nicht als Probe. Wir haben die Reihenfolge am Quaternion-Objekt <code>gv.T</code> des Simulators geprüft, und der Regelkreis konvergiert.",
+   "a_en": "Then we would get a wrong rotation matrix. In the start pose $(0.5, 0.5, -0.5, 0.5)$ $Z_{EE}$ would by chance still be $(0, -1, 0)$, so towards the plane. But $X_{EE}$ and $Y_{EE}$ would be turned around. The robot would then move in the wrong direction sideways and in height, and the circle would leave the image instead of going to the centre. So $Z_{EE}$ alone is not enough as a check. We checked the order with the quaternion object <code>gv.T</code> of the simulator, and the control loop converges.",
+   "keywords_de": [
+    "falsche Drehmatrix",
+    "$Z_{EE}$ bleibt zufällig gleich",
+    "$X_{EE}$ und $Y_{EE}$ umgedreht",
+    "Roboter fährt seitlich falsch, Kreis wandert weg",
+    "geprüft mit <code>gv.T</code> und am Regelkreis"
+   ],
+   "keywords_en": [
+    "wrong rotation matrix",
+    "$Z_{EE}$ stays the same by chance",
+    "$X_{EE}$ and $Y_{EE}$ turned around",
+    "robot moves the wrong way sideways, circle leaves",
+    "checked with <code>gv.T</code> and the loop"
+   ],
+   "chapter": "k18",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 4, Checks"
+  },
+  {
+   "id": "A3-B4-norm",
+   "assignment": 3,
+   "task": "3B4",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Warum normiert ihr das Quaternion, bevor ihr die Drehmatrix baut?",
+   "q_en": "Why do you normalise the quaternion before you build the rotation matrix?",
+   "a_de": "Die Formel für die Drehmatrix gilt nur für ein Einheitsquaternion. Ist die Länge nicht genau 1, z. B. durch Rundung, würde $R$ den Vektor nicht nur drehen, sondern auch strecken oder stauchen. Deshalb teilen wir alle vier Werte durch die Länge, solange sie größer als 0 ist.",
+   "a_en": "The formula for the rotation matrix only holds for a unit quaternion. If the length is not exactly 1, e.g. because of rounding, $R$ would not only rotate the vector but also scale it. So we divide all four values by the length, as long as it is larger than 0.",
+   "keywords_de": [
+    "Formel gilt nur für Einheitsquaternion",
+    "sonst skaliert R den Vektor",
+    "alle vier Werte durch die Länge teilen"
+   ],
+   "keywords_en": [
+    "the formula only holds for a unit quaternion",
+    "otherwise R scales the vector",
+    "divide all four values by the length"
+   ],
+   "chapter": "k18",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "void transformVelocityFromEEFToBF",
+    "lines": null,
+    "mark": [
+     "float length = sqrt(w * w + qx * qx + qy * qy + qz * qz);"
+    ]
+   },
+   "source": "Bericht A3, Teil B, Task 4; Kommentar im Code"
+  },
+  {
+   "id": "A3-B4-chain",
+   "assignment": 3,
+   "task": "3B4",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Durch welche Frames geht die gewünschte Geschwindigkeit, bis daraus ein Befehl wird?",
+   "q_en": "Through which frames does the desired velocity go before it becomes a command?",
+   "a_de": "$J_I^{-1}$ liefert die Geschwindigkeit im Kamera-Frame. Die feste Drehung aus Fig. 2 bringt sie in den Endeffektor-Frame, die Drehung aus dem Quaternion in den Basis-Frame: ${}^{0}v = {}^{0}_{EE}R\\ {}^{EE}_{\\;C}R\\ {}^{C}v$. Nur im Basis-Frame können wir eine Position kommandieren. Mal $\\Delta t$ wird daraus ein Schritt, der zur aktuellen Position addiert wird.",
+   "a_en": "$J_I^{-1}$ gives the velocity in the camera frame. The fixed rotation from Fig. 2 brings it into the end-effector frame, the rotation from the quaternion into the base frame: ${}^{0}v = {}^{0}_{EE}R\\ {}^{EE}_{\\;C}R\\ {}^{C}v$. We can only command a position in the base frame. Multiplied by $\\Delta t$ it becomes a step that is added to the current position.",
+   "keywords_de": [
+    "Kamera-Frame (aus der Inversen)",
+    "→ Endeffektor-Frame (fest, Fig. 2)",
+    "→ Basis-Frame (Quaternion)",
+    "Schritt $= v\\,\\Delta t$, zur Position addiert"
+   ],
+   "keywords_en": [
+    "camera frame (from the inverse)",
+    "→ end-effector frame (fixed, Fig. 2)",
+    "→ base frame (quaternion)",
+    "step $= v\\,\\Delta t$, added to the position"
+   ],
+   "chapter": "k18",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "void controlRobot",
+    "lines": null,
+    "mark": [
+     "transformVelocityFromCFToEEF(vel_ee_cf, vel_ee_eef);",
+     "transformVelocityFromEEFToBF(x, vel_ee_eef, vel_ee_bf);"
+    ]
+   },
+   "source": "Bericht A3, Teil B, Task 4; Aufgabenblatt B4"
+  },
+  {
+   "id": "A3-B4-wall",
+   "assignment": 3,
+   "task": "3B4",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Wohin zeigen die Achsen der Kamera in der Startpose der Bildschleife, im Basis-Frame?",
+   "q_en": "Where do the camera axes point in the start pose of the vision loop, in the base frame?",
+   "a_de": "In der Startpose (<code>jgoto 90 -135 0 0 45 0</code>, Quaternion $(0.5, 0.5, -0.5, 0.5)$) ist $Z_{EE} = Z_c = -y$ der Basis, die Kamera schaut also zur Wand mit der Textur. $X_c = -x$ der Basis, das ist im Bild rechts. $Y_c = -z$ der Basis, das ist im Bild unten. Das folgt aus unserer Drehmatrix und der festen Drehung aus Fig. 2.",
+   "a_en": "In the start pose (<code>jgoto 90 -135 0 0 45 0</code>, quaternion $(0.5, 0.5, -0.5, 0.5)$), $Z_{EE} = Z_c = -y$ of the base, so the camera looks at the wall with the texture. $X_c = -x$ of the base, which is right in the image. $Y_c = -z$ of the base, which is down in the image. This follows from our rotation matrix and the fixed rotation from Fig. 2.",
+   "keywords_de": [
+    "Startpose, Quaternion $(0.5, 0.5, -0.5, 0.5)$",
+    "$Z_c = -y$: Blick zur Wand",
+    "$X_c = -x$ (Bild rechts)",
+    "$Y_c = -z$ (Bild unten)"
+   ],
+   "keywords_en": [
+    "start pose, quaternion $(0.5, 0.5, -0.5, 0.5)$",
+    "$Z_c = -y$: looking at the wall",
+    "$X_c = -x$ (image right)",
+    "$Y_c = -z$ (image down)"
+   ],
+   "chapter": "k18",
+   "code": null,
+   "source": "eigene Notizen (B4, Startpose), Bericht A3, Teil B, Task 4",
+   "scene": {
+    "view": "frames"
+   }
+  },
+  {
+   "id": "A3-K-transformVelocityFromCFToEEF",
+   "assignment": 3,
+   "task": "3B4",
+   "part": "B",
+   "kind": "code",
+   "q_de": "Was macht <code>transformVelocityFromCFToEEF</code>, und warum ist sie fest codiert?",
+   "q_en": "What does <code>transformVelocityFromCFToEEF</code> do, and why is it hard-coded?",
+   "a_de": "Sie multipliziert mit der festen Drehmatrix aus Fig. 2, ausgeschrieben: $x_{EE} = -v_y$, $y_{EE} = v_x$, $z_{EE} = v_z$. Die Matrix steht im Kommentar darüber, ihre Spalten sind die Kameraachsen im Endeffektor-Frame. Fest codieren ist hier erlaubt und auch im Blatt so gemeint, weil die Kamera starr am Endeffektor sitzt.",
+   "a_en": "It multiplies with the fixed rotation matrix from Fig. 2, written out: $x_{EE} = -v_y$, $y_{EE} = v_x$, $z_{EE} = v_z$. The matrix is in the comment above, its columns are the camera axes in the end-effector frame. Hard-coding is allowed here and meant like that in the sheet, because the camera is rigidly attached to the end effector.",
+   "keywords_de": [
+    "$(-v_y,\\ v_x,\\ v_z)$",
+    "Matrix im Kommentar, Spalten = Kameraachsen",
+    "fest, weil die Kamera starr am Endeffektor sitzt (Blatt)"
+   ],
+   "keywords_en": [
+    "$(-v_y,\\ v_x,\\ v_z)$",
+    "matrix in the comment, columns = camera axes",
+    "fixed because the camera is rigidly attached (sheet)"
+   ],
+   "chapter": "k18",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "void transformVelocityFromCFToEEF",
+    "lines": null,
+    "mark": [
+     "vector_eef[0] = -vector_cf[1];"
+    ]
+   },
+   "source": "Code cv_control.cpp; Aufgabenblatt B4",
+   "scene": {
+    "view": "frames"
+   }
+  },
+  {
+   "id": "A3-K-transformVelocityFromEEFToBF",
+   "assignment": 3,
+   "task": "3B4",
+   "part": "B",
+   "kind": "code",
+   "q_de": "Was macht <code>transformVelocityFromEEFToBF</code>, Zeile für Zeile?",
+   "q_en": "What does <code>transformVelocityFromEEFToBF</code> do, line by line?",
+   "a_de": "Sie liest das Quaternion aus <code>x_current_bf[3]</code> bis <code>[6]</code>, mit $w$ zuerst. Dann normiert sie es, damit es ein Einheitsquaternion ist. Danach berechnet sie die neun Einträge der Drehmatrix mit der Formel aus dem Bericht, z. B. $r_{00} = 1 - 2(q_y^2 + q_z^2)$. Zum Schluss multipliziert sie die Matrix mit dem Vektor aus dem Endeffektor-Frame. Die Position in <code>x_current_bf[0..2]</code> braucht sie nicht, für eine Geschwindigkeit zählt nur die Orientierung.",
+   "a_en": "It reads the quaternion from <code>x_current_bf[3]</code> to <code>[6]</code>, with $w$ first. Then it normalises it so that it is a unit quaternion. After that it computes the nine entries of the rotation matrix with the formula from the report, e.g. $r_{00} = 1 - 2(q_y^2 + q_z^2)$. Finally it multiplies the matrix with the vector from the end-effector frame. It does not need the position in <code>x_current_bf[0..2]</code>, for a velocity only the orientation matters.",
+   "keywords_de": [
+    "Quaternion aus Index 3 bis 6, $w$ zuerst",
+    "normieren",
+    "neun Einträge der Drehmatrix",
+    "$R \\cdot {}^{EE}v$",
+    "Position wird nicht gebraucht"
+   ],
+   "keywords_en": [
+    "quaternion from index 3 to 6, $w$ first",
+    "normalise",
+    "nine entries of the rotation matrix",
+    "$R \\cdot {}^{EE}v$",
+    "the position is not needed"
+   ],
+   "chapter": "k18",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "void transformVelocityFromEEFToBF",
+    "lines": null,
+    "mark": [
+     "float r00 = 1.0f - 2.0f * (qy * qy + qz * qz);",
+     "vector_bf[0] = r00 * vector_eef[0]"
+    ]
+   },
+   "source": "Code cv_control.cpp und Bericht A3, Task 4"
+  },
+  {
+   "id": "A3-Z-quat",
+   "assignment": 3,
+   "task": "3B4",
+   "part": "B",
+   "kind": "zahl",
+   "q_de": "Welches Quaternion $(w, q_x, q_y, q_z)$ hat die Startpose und der <code>goto</code>-Befehl?",
+   "q_en": "Which quaternion $(w, q_x, q_y, q_z)$ do the start pose and the <code>goto</code> command have?",
+   "a_de": "$(0.5,\\ 0.5,\\ -0.5,\\ 0.5)$, Skalarteil zuerst. Damit zeigt $Z_{EE}$ nach $(0, -1, 0)$, zur Ebene bei $y = -1$ m.",
+   "a_en": "$(0.5,\\ 0.5,\\ -0.5,\\ 0.5)$. With it, $Z_{EE}$ points to $(0, -1, 0)$, towards the plane at $y = -1$ m.",
+   "keywords_de": [
+    "$(0.5, 0.5, -0.5, 0.5)$",
+    "$Z_{EE} = (0, -1, 0)$"
+   ],
+   "keywords_en": [
+    "$(0.5, 0.5, -0.5, 0.5)$",
+    "$Z_{EE} = (0, -1, 0)$"
+   ],
+   "chapter": "k18",
+   "code": null,
+   "source": "Bericht A3, Teil B, Task 4, Checks; Code controlRobot",
+   "drill": {
+    "fields": [
+     {
+      "label": "(w, q_x, q_y, q_z)",
+      "answer": [
+       0.5,
+       0.5,
+       -0.5,
+       0.5
+      ],
+      "tol": 0.01,
+      "unit": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "A3-B5-1",
+   "assignment": 3,
+   "task": "3B5",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Wie begrenzt ihr die kommandierte Position auf den Arbeitsraum?",
+   "q_en": "How do you limit the commanded position to the workspace?",
+   "a_de": "Die neue Position ist die aktuelle Position plus Schritt, $p = p_{current} + \\dot p\\,\\Delta t$. Bevor wir sie schicken, prüfen wir ihren Abstand zum Ursprung des Basis-Frames. Liegt sie außerhalb der Kugel mit $R = 0.85$ m, schieben wir sie entlang der Linie zum Ursprung zurück auf die Kugeloberfläche: $p_{cmd} = p \\cdot R/\\lVert p\\rVert$. Die Richtung von der Basis bleibt gleich, nur der Abstand wird gekürzt. Der Roboter kann sich so weiter auf der Kugeloberfläche bewegen und wieder nach innen.",
+   "a_en": "The new position is the current position plus the step, $p = p_{current} + \\dot p\\,\\Delta t$. Before we send it, we check its distance from the origin of the base frame. If it is outside the sphere with $R = 0.85$ m, we move it back onto the surface of the sphere along the line to the origin: $p_{cmd} = p \\cdot R/\\lVert p\\rVert$. The direction from the base stays the same, only the distance is cut. So the robot can still move along the surface of the sphere and back inside.",
+   "keywords_de": [
+    "$p = p_{current} + \\dot p\\,\\Delta t$",
+    "Abstand zum Ursprung prüfen, $R = 0.85$ m",
+    "außerhalb: $p \\cdot R/\\lVert p\\rVert$ (zurück auf die Kugel)",
+    "Richtung bleibt, nur Abstand gekürzt",
+    "Bewegung auf der Kugel und nach innen bleibt möglich"
+   ],
+   "keywords_en": [
+    "$p = p_{current} + \\dot p\\,\\Delta t$",
+    "check the distance to the origin, $R = 0.85$ m",
+    "outside: $p \\cdot R/\\lVert p\\rVert$ (back onto the sphere)",
+    "direction stays, only the distance is cut",
+    "motion along the sphere and back inside still possible"
+   ],
+   "chapter": "k19",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "if (distance_to_base > WORKSPACE_RADIUS)",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Bericht A3, Teil B, Task 5"
+  },
+  {
+   "id": "A3-B5-2",
+   "assignment": 3,
+   "task": "3B5",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Warum braucht man die Arbeitsraumgrenze überhaupt?",
+   "q_en": "Why do you need the workspace limit at all?",
+   "a_de": "Das Blatt verlangt sie, um singuläre Stellungen zu vermeiden, und gibt eine Kugel mit 0.85 m Radius um die Basis als erreichbaren Arbeitsraum vor. Ohne Grenze würde der Roboter einem weit entfernten Kreis immer weiter folgen, bis der Arm ganz gestreckt ist. In dieser Stellung ist er singulär. Die Grenze hält ihn davon fern.",
+   "a_en": "The sheet asks for it to avoid singular configurations, and it gives a sphere with 0.85 m radius around the base as the reachable workspace. Without the limit the robot would follow a circle that is far away further and further, until the arm is fully stretched. In this configuration it is singular. The limit keeps it away from there.",
+   "keywords_de": [
+    "Blatt: singuläre Stellungen vermeiden",
+    "Kugel mit 0.85 m um die Basis",
+    "ohne Grenze: Arm folgt bis ganz gestreckt",
+    "gestreckter Arm ist singulär"
+   ],
+   "keywords_en": [
+    "sheet: avoid singular configurations",
+    "sphere of 0.85 m around the base",
+    "without the limit: the arm follows until fully stretched",
+    "the stretched arm is singular"
+   ],
+   "chapter": "k19",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "if (distance_to_base > WORKSPACE_RADIUS)",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Aufgabenblatt B5; Kommentar in controlRobot"
+  },
+  {
+   "id": "A3-B5-3",
+   "assignment": 3,
+   "task": "3B5",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "An der Arbeitsraumgrenze bleibt der Kreis nicht in der Bildmitte. Warum?",
+   "q_en": "At the workspace limit the circle does not stay in the image centre. Why?",
+   "a_de": "Der Roboter kann die Position, die er für einen mittigen Kreis bräuchte, nicht erreichen, sie liegt außerhalb der Kugel. Er steht deshalb an dem Punkt der Kugel, der der Wunschposition am nächsten liegt. Von dort sieht die Kamera den Kreis etwas seitlich und zu klein, die Fehler gehen nicht auf null. In unserer Aufnahme waren das bis etwa 20 Pixel. Kommt die Ebene zurück, verlässt der Roboter die Grenze, und die Fehler gehen wieder auf null.",
+   "a_en": "The robot cannot reach the position it would need for a centred circle, it is outside the sphere. So it stands at the point of the sphere that is closest to the wanted position. From there the camera sees the circle a bit to the side and too small, the errors do not go to zero. In our recording this was up to about 20 pixels. When the plane comes back, the robot leaves the limit and the errors go to zero again.",
+   "keywords_de": [
+    "Wunschposition außerhalb der Kugel",
+    "Roboter steht am nächsten Punkt der Kugel",
+    "Kreis seitlich und zu klein, Fehler nicht null",
+    "in unserer Aufnahme bis etwa 20 px",
+    "Ebene zurück: Fehler wieder null"
+   ],
+   "keywords_en": [
+    "wanted position outside the sphere",
+    "the robot stands at the closest point of the sphere",
+    "circle to the side and too small, errors not zero",
+    "in our recording up to about 20 px",
+    "plane back: errors zero again"
+   ],
+   "chapter": "k19",
+   "code": null,
+   "source": "Bericht A3, Teil B, Test in the simulator; eigene Notizen (Beobachtung)",
+   "scene": {
+    "view": "limit"
+   }
+  },
+  {
+   "id": "A3-B5-kurz",
+   "assignment": 3,
+   "task": "3B5",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Erklär den Ablauf von <code>controlRobot</code> von der Messung bis zum Befehl.",
+   "q_en": "Explain the steps of <code>controlRobot</code> from the measurement to the command.",
+   "a_de": "Sollwert und gemessener Kreis kommen in den Feature-Frame, der Fehler ist $e = s_d - s$. Dann schätzen wir die Tiefe $z = fD/d$ und bauen $J_I$. Die gewünschte Merkmalsgeschwindigkeit ist $\\dot s = e/t_0$, mit der Inversen wird daraus die Kamerageschwindigkeit $\\dot p_c = J_I^{-1}\\dot s$. Die drehen wir in den Endeffektor- und dann in den Basis-Frame. Mal $\\Delta t$ gibt das einen Schritt, der zur aktuellen Position addiert wird. Nach der Arbeitsraumgrenze geht <code>goto x y z 0.5 0.5 -0.5 0.5</code> an den Roboter.",
+   "a_en": "The desired and the measured feature go into the feature frame, the error is $e = s_d - s$. Then we estimate the depth $z = fD/d$ and build $J_I$. The desired feature velocity is $\\dot s = e/t_0$, with the inverse this becomes the camera velocity $\\dot p_c = J_I^{-1}\\dot s$. We rotate it into the end-effector frame and then into the base frame. Multiplied by $\\Delta t$ this gives a step that is added to the current position. After the workspace limit, <code>goto x y z 0.5 0.5 -0.5 0.5</code> is sent to the robot.",
+   "keywords_de": [
+    "Feature-Frame, $e = s_d - s$",
+    "$z = fD/d$, $J_I$",
+    "$\\dot s = e/t_0$, $\\dot p_c = J_I^{-1}\\dot s$",
+    "Kamera → EE → Basis, Schritt = v Δt",
+    "Grenze, dann <code>goto</code> mit fester Orientierung"
+   ],
+   "keywords_en": [
+    "feature frame, $e = s_d - s$",
+    "$z = fD/d$, $J_I$",
+    "$\\dot s = e/t_0$, $\\dot p_c = J_I^{-1}\\dot s$",
+    "camera → EE → base, step = v Δt",
+    "limit, then <code>goto</code> with fixed orientation"
+   ],
+   "chapter": "k19",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "void controlRobot",
+    "lines": null,
+    "mark": []
+   },
+   "source": "Bericht A3, Teil B (Task 2 bis 5), Code controlRobot"
+  },
+  {
+   "id": "A3-B5-t0",
+   "assignment": 3,
+   "task": "3B5",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "Was bedeuten $t_0 = 0.3$ s und $\\Delta t = 0.1$ s? Wie viel vom Fehler wird pro Runde abgebaut?",
+   "q_en": "What do $t_0 = 0.3$ s and $\\Delta t = 0.1$ s mean? How much of the error is removed per cycle?",
+   "a_de": "$t_0$ macht aus dem Fehler eine Geschwindigkeit: $\\dot s = e/t_0$. Kleinere Werte ergeben höhere Geschwindigkeiten (Kommentar in der Vorlage). $\\Delta t = 0.1$ s ist der Takt der Bildschleife, 10 Hz. Der Schritt ist Geschwindigkeit mal $\\Delta t$, pro Runde soll sich also $\\Delta t/t_0 = 1/3$ des Fehlers abbauen. In unserem Test war der Kreis nach etwa 2 s in der Mitte.",
+   "a_en": "$t_0$ turns the error into a velocity: $\\dot s = e/t_0$. Smaller values give higher velocities (comment in the template). $\\Delta t = 0.1$ s is the period of the vision loop, 10 Hz. The step is velocity times $\\Delta t$, so per cycle $\\Delta t/t_0 = 1/3$ of the error should be removed. In our test the circle was in the centre after about 2 s.",
+   "keywords_de": [
+    "$\\dot s = e/t_0$, $t_0 = 0.3$ s",
+    "kleineres t0: schneller",
+    "$\\Delta t = 0.1$ s, 10 Hz Bildschleife",
+    "pro Runde $\\Delta t/t_0 = 1/3$ des Fehlers",
+    "in unserem Test etwa 2 s bis zur Mitte"
+   ],
+   "keywords_en": [
+    "$\\dot s = e/t_0$, $t_0 = 0.3$ s",
+    "smaller t0: faster",
+    "$\\Delta t = 0.1$ s, 10 Hz vision loop",
+    "per cycle $\\Delta t/t_0 = 1/3$ of the error",
+    "in our test about 2 s to the centre"
+   ],
+   "chapter": "k19",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "void controlRobot",
+    "lines": null,
+    "mark": [
+     "PrVector3 vel_f_ff = error_s_ff / t0;",
+     "PrVector3 step_ee_bf = vel_ee_bf * dt;"
+    ]
+   },
+   "source": "Code (initVisualServoing, controlRobot), eigene Notizen (Ablauf), Bericht A3, Teil B, Test in the simulator"
+  },
+  {
+   "id": "A3-B5-sign",
+   "assignment": 3,
+   "task": "3B5",
+   "part": "B",
+   "kind": "warum",
+   "q_de": "In Teil A ist der Fehler $e = x - x_d$, in <code>controlRobot</code> aber $e = s_d - s$. Ist das ein Widerspruch?",
+   "q_en": "In part A the error is $e = x - x_d$, but in <code>controlRobot</code> it is $e = s_d - s$. Is that a contradiction?",
+   "a_de": "Nein, es sind zwei verschiedene Definitionen, man muss nur die Vorzeichen passend setzen. In Teil A steht im Regler $-k'_p(x - x_d)$, das Minus zieht zum Sollwert. In <code>controlRobot</code> ist $e = s_d - s$ schon die Richtung zum Sollwert, deshalb ist $\\dot s = +e/t_0$. Wer hier $s - s_d$ nimmt, ohne das Vorzeichen zu ändern, treibt den Kreis vom Sollwert weg statt hin.",
+   "a_en": "No, they are two different definitions, you only have to set the signs accordingly. In part A the controller has $-k'_p(x - x_d)$, the minus pulls towards the desired value. In <code>controlRobot</code>, $e = s_d - s$ already is the direction to the desired value, so $\\dot s = +e/t_0$. If you take $s - s_d$ here without changing the sign, the circle is driven away from the desired value instead of towards it.",
+   "keywords_de": [
+    "Teil A: $e = x - x_d$, Regler mit $-k'_p e$",
+    "B: $e = s_d - s$ zeigt zum Soll, $\\dot s = +e/t_0$",
+    "Vorzeichen muss zur Definition passen",
+    "falsches Vorzeichen: Kreis läuft vom Soll weg"
+   ],
+   "keywords_en": [
+    "part A: $e = x - x_d$, controller with $-k'_p e$",
+    "B: $e = s_d - s$ points to the target, $\\dot s = +e/t_0$",
+    "the sign must fit the definition",
+    "wrong sign: the circle moves away from the target"
+   ],
+   "chapter": "k19",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "void controlRobot",
+    "lines": null,
+    "mark": [
+     "PrVector3 error_s_ff = desired_s_ff - current_s_ff;"
+    ]
+   },
+   "source": "Bericht A3, Teil A (c) und Code controlRobot"
+  },
+  {
+   "id": "A3-B5-goto",
+   "assignment": 3,
+   "task": "3B5",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Was genau schickt <code>controlRobot</code> an den Roboter, und wer setzt den Befehl um?",
+   "q_en": "What exactly does <code>controlRobot</code> send to the robot, and who executes the command?",
+   "a_de": "Einen Text <code>goto x y z 0.5 0.5 -0.5 0.5</code>: die neue Position im Basis-Frame und immer dasselbe Quaternion. Die Orientierung bleibt also fest, geregelt wird nur die Position. Laut Blatt geht das Ziel an einen Positionsregler im Arbeitsraum (operational space position controller), der den Arm dorthin fährt. Unsere Bildschleife rechnet nur alle 0.1 s ein neues Ziel.",
+   "a_en": "A text <code>goto x y z 0.5 0.5 -0.5 0.5</code>: the new position in the base frame and always the same quaternion. So the orientation stays fixed, only the position is controlled. According to the sheet, the target goes to an operational space position controller, which moves the arm there. Our vision loop only computes a new target every 0.1 s.",
+   "keywords_de": [
+    "<code>goto x y z 0.5 0.5 -0.5 0.5</code>",
+    "Position im Basis-Frame, Orientierung fest",
+    "Positionsregler im Arbeitsraum setzt ihn um",
+    "neues Ziel alle 0.1 s"
+   ],
+   "keywords_en": [
+    "<code>goto x y z 0.5 0.5 -0.5 0.5</code>",
+    "position in the base frame, fixed orientation",
+    "an operational space position controller executes it",
+    "new target every 0.1 s"
+   ],
+   "chapter": "k19",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "void controlRobot",
+    "lines": null,
+    "mark": [
+     "sprintf(cmdbuf,\"goto %.4f"
+    ]
+   },
+   "source": "Aufgabenblatt A3, Teil B (Einleitung); Code controlRobot"
+  },
+  {
+   "id": "A3-B5-test",
+   "assignment": 3,
+   "task": "3B5",
+   "part": "B",
+   "kind": "erklaeren",
+   "q_de": "Was hat euer Test im Simulator gezeigt?",
+   "q_en": "What did your test in the simulator show?",
+   "a_de": "Nach der Farbwahl gehen die Fehler in etwa 2 s auf null, am Ende liegt der Kreis höchstens 3 Pixel neben den Sollwerten. Wird die Ebene zur Seite oder nach oben verschoben, springt der Kreis im Bild, und der Roboter holt ihn in etwa 2 s zurück. Fährt die Ebene weiter weg, folgt der Roboter bis 0.85 m Abstand und bleibt dort stehen, der Abstand wird nie größer. Der Kreis wurde in 564 von 566 Bildern gefunden, auch noch bei $d = 26$ Pixeln.",
+   "a_en": "After the colour is selected, the errors go to zero in about 2 s, at the end the circle is within 3 pixels of the desired values. When the plane is moved to the side or up, the circle jumps in the image and the robot brings it back in about 2 s. When the plane moves further away, the robot follows up to a distance of 0.85 m and stops there, the distance never gets bigger. The circle was found in 564 of 566 images, also at $d = 26$ pixels.",
+   "keywords_de": [
+    "Fehler in etwa 2 s auf null, am Ende ≤ 3 px",
+    "Ebene seitlich oder hoch: in etwa 2 s zurück",
+    "Ebene weit weg: stoppt bei 0.85 m",
+    "564 von 566 Bildern, auch bei d = 26 px"
+   ],
+   "keywords_en": [
+    "errors to zero in about 2 s, finally ≤ 3 px",
+    "plane to the side or up: back in about 2 s",
+    "plane far away: stops at 0.85 m",
+    "564 of 566 images, also at d = 26 px"
+   ],
+   "chapter": "k19",
+   "code": null,
+   "source": "Bericht A3, Teil B, Test in the simulator"
+  },
+  {
+   "id": "A3-B5-float",
+   "assignment": 3,
+   "task": "3B5",
+   "part": "B",
+   "kind": "code",
+   "q_de": "Was passiert am Anfang von <code>controlRobot</code>, wenn der Radius des Kreises 0 ist?",
+   "q_en": "What happens at the beginning of <code>controlRobot</code> if the radius of the circle is 0?",
+   "a_de": "Dann wird statt <code>goto</code> der Befehl <code>float</code> geschickt und die Funktion beendet. Mit Radius 0 könnte man keine Tiefe schätzen, $z = fD/d$ wäre nicht definiert. Normalerweise kommt das nicht vor, weil <code>controlRobot</code> nur aufgerufen wird, wenn <code>findCircleFeature</code> einen gültigen Kreis gefunden hat.",
+   "a_en": "Then the command <code>float</code> is sent instead of <code>goto</code> and the function returns. With radius 0 no depth could be estimated, $z = fD/d$ would not be defined. Normally this does not happen, because <code>controlRobot</code> is only called when <code>findCircleFeature</code> found a valid circle.",
+   "keywords_de": [
+    "Radius 0: Befehl <code>float</code>, Funktion endet",
+    "keine Tiefe schätzbar",
+    "wird nur nach gültigem Kreis aufgerufen"
+   ],
+   "keywords_en": [
+    "radius 0: command <code>float</code>, function returns",
+    "no depth can be estimated",
+    "only called after a valid circle"
+   ],
+   "chapter": "k19",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "void controlRobot",
+    "lines": 6,
+    "mark": [
+     "sprintf(cmdbuf,\"float\");"
+    ]
+   },
+   "source": "Code controlRobot"
+  },
+  {
+   "id": "A3-K-controlRobot",
+   "assignment": 3,
+   "task": "3B5",
+   "part": "B",
+   "kind": "code",
+   "q_de": "Geh <code>controlRobot</code> durch: Welche Funktion wird wann aufgerufen, und was steht in welchem Frame?",
+   "q_en": "Go through <code>controlRobot</code>: which function is called when, and what is in which frame?",
+   "a_de": "Der gemessene Kreis wird zu $s = (u, v, 2r)$ im OpenCV-Frame. <code>transformFromOpenCVFToFF</code> bringt Soll und Ist in den Feature-Frame, der Fehler ist Soll minus Ist. <code>estimateCircleDepth</code> gibt $z$, <code>getImageJacobianCFToFF</code> die Matrix, <code>pseudoInverse</code> ihre Inverse. Fehler durch $t_0$ ist die Merkmalsgeschwindigkeit, mal Inverse die Kamerageschwindigkeit. Dann <code>transformVelocityFromCFToEEF</code> und <code>transformVelocityFromEEFToBF</code>, Schritt mal <code>dt</code>, zur Position addieren, Grenze prüfen, <code>goto</code> schreiben.",
+   "a_en": "The measured circle becomes $s = (u, v, 2r)$ in the OpenCV frame. <code>transformFromOpenCVFToFF</code> brings desired and measured values into the feature frame, the error is desired minus measured. <code>estimateCircleDepth</code> gives $z$, <code>getImageJacobianCFToFF</code> the matrix, <code>pseudoInverse</code> its inverse. Error divided by $t_0$ is the feature velocity, times the inverse the camera velocity. Then <code>transformVelocityFromCFToEEF</code> and <code>transformVelocityFromEEFToBF</code>, step times <code>dt</code>, add to the position, check the limit, write <code>goto</code>.",
+   "keywords_de": [
+    "$s = (u, v, 2r)$, dann Feature-Frame",
+    "Fehler = Soll − Ist",
+    "$z$, $J_I$, Inverse",
+    "$e/t_0$ → Kamera → EE → Basis",
+    "mal <code>dt</code>, Grenze, <code>goto</code>"
+   ],
+   "keywords_en": [
+    "$s = (u, v, 2r)$, then feature frame",
+    "error = desired − measured",
+    "$z$, $J_I$, inverse",
+    "$e/t_0$ → camera → EE → base",
+    "times <code>dt</code>, limit, <code>goto</code>"
+   ],
+   "chapter": "k19",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "void controlRobot",
+    "lines": null,
+    "mark": [
+     "PrVector3 vel_ee_cf = Jv_inv*vel_f_ff;"
+    ]
+   },
+   "source": "Code cv_control.cpp"
+  },
+  {
+   "id": "A3-K-workspace",
+   "assignment": 3,
+   "task": "3B5",
+   "part": "B",
+   "kind": "code",
+   "q_de": "Erklär den Block mit <code>distance_to_base</code> in <code>controlRobot</code>.",
+   "q_en": "Explain the block with <code>distance_to_base</code> in <code>controlRobot</code>.",
+   "a_de": "<code>distance_to_base</code> ist die Länge des Zielvektors, also der Abstand der gewünschten Position vom Ursprung des Basis-Frames. Ist er größer als <code>WORKSPACE_RADIUS</code> (0.85 m), rechnen wir <code>scale</code> $= R/\\lVert p\\rVert$ aus und multiplizieren $x$, $y$ und $z$ damit. Das Ziel liegt dann genau auf der Kugel, in derselben Richtung. Zusätzlich steht „workspace limit“ im Kamerabild. Die Orientierung im Befehl ändern wir nicht.",
+   "a_en": "<code>distance_to_base</code> is the length of the target vector, i.e. the distance of the desired position from the origin of the base frame. If it is larger than <code>WORKSPACE_RADIUS</code> (0.85 m), we compute <code>scale</code> $= R/\\lVert p\\rVert$ and multiply $x$, $y$ and $z$ with it. The target is then exactly on the sphere, in the same direction. In addition, \"workspace limit\" is written into the camera image. We do not change the orientation in the command.",
+   "keywords_de": [
+    "<code>distance_to_base</code> = Länge des Zielvektors",
+    "Vergleich mit 0.85 m",
+    "<code>scale</code> $= R/\\lVert p\\rVert$ auf x, y, z",
+    "Ziel auf der Kugel, gleiche Richtung",
+    "Text „workspace limit“, Orientierung unverändert"
+   ],
+   "keywords_en": [
+    "<code>distance_to_base</code> = length of the target vector",
+    "compare with 0.85 m",
+    "<code>scale</code> $= R/\\lVert p\\rVert$ on x, y, z",
+    "target on the sphere, same direction",
+    "text \"workspace limit\", orientation unchanged"
+   ],
+   "chapter": "k19",
+   "code": {
+    "file": "cv_control.cpp",
+    "anchor": "float distance_to_base",
+    "lines": 10,
+    "mark": [
+     "float scale = WORKSPACE_RADIUS / distance_to_base;"
+    ]
+   },
+   "source": "Code cv_control.cpp; Bericht A3, Task 5",
+   "scene": {
+    "view": "limit"
+   }
+  },
+  {
+   "id": "A3-Z-desired",
+   "assignment": 3,
+   "task": "3B5",
+   "part": "B",
+   "kind": "zahl",
+   "q_de": "Welche Sollwerte $u_d$, $v_d$, $d_d$ hat die simulierte Kamera (OpenCV-Frame)?",
+   "q_en": "Which desired values $u_d$, $v_d$, $d_d$ does the simulated camera have (OpenCV frame)?",
+   "a_de": "$u_d = 160$ px, $v_d = 120$ px (Bildmitte von 320×240), $d_d = 55$ px. Im Feature-Frame ist das $(0, 0, 55)$.",
+   "a_en": "$u_d = 160$ px, $v_d = 120$ px (centre of 320×240), $d_d = 55$ px. In the feature frame this is $(0, 0, 55)$.",
+   "keywords_de": [
+    "160 / 120 / 55 px",
+    "Feature-Frame: (0, 0, 55)"
+   ],
+   "keywords_en": [
+    "160 / 120 / 55 px",
+    "feature frame: (0, 0, 55)"
+   ],
+   "chapter": "k19",
+   "code": null,
+   "source": "Bericht A3, Teil B, Test in the simulator; cv_main.cpp",
+   "drill": {
+    "fields": [
+     {
+      "label": "u_d,\\ v_d,\\ d_d",
+      "answer": [
+       160,
+       120,
+       55
+      ],
+      "tol": 0,
+      "unit": "px"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A3-Z-loop",
+   "assignment": 3,
+   "task": "3B5",
+   "part": "B",
+   "kind": "zahl",
+   "q_de": "Wie groß sind $t_0$ und $\\Delta t$, und welcher Anteil des Fehlers wird pro Runde abgebaut?",
+   "q_en": "How large are $t_0$ and $\\Delta t$, and which fraction of the error is removed per cycle?",
+   "a_de": "$t_0 = 0.3$ s, $\\Delta t = 0.1$ s (10 Hz), pro Runde $\\Delta t/t_0 = 1/3$ des Fehlers.",
+   "a_en": "$t_0 = 0.3$ s, $\\Delta t = 0.1$ s (10 Hz), per cycle $\\Delta t/t_0 = 1/3$ of the error.",
+   "keywords_de": [
+    "$t_0 = 0.3$ s",
+    "$\\Delta t = 0.1$ s",
+    "$1/3$ pro Runde"
+   ],
+   "keywords_en": [
+    "$t_0 = 0.3$ s",
+    "$\\Delta t = 0.1$ s",
+    "$1/3$ per cycle"
+   ],
+   "chapter": "k19",
+   "code": null,
+   "source": "Code initVisualServoing; eigene Notizen (Ablauf)",
+   "drill": {
+    "fields": [
+     {
+      "label": "t_0",
+      "answer": [
+       0.3
+      ],
+      "tol": 0.01,
+      "unit": "s"
+     },
+     {
+      "label": "\\Delta t",
+      "answer": [
+       0.1
+      ],
+      "tol": 0.01,
+      "unit": "s"
+     },
+     {
+      "label": "\\Delta t / t_0",
+      "answer": [
+       0.3333333333333333
+      ],
+      "tol": 0.01,
+      "unit": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "A3-Z-radius",
+   "assignment": 3,
+   "task": "3B5",
+   "part": "B",
+   "kind": "zahl",
+   "q_de": "Welchen Radius hat die Kugel, die den Arbeitsraum begrenzt?",
+   "q_en": "What radius does the sphere that limits the workspace have?",
+   "a_de": "$R = 0.85$ m um den Ursprung des Basis-Frames (Vorgabe des Blatts).",
+   "a_en": "$R = 0.85$ m around the origin of the base frame (given by the sheet).",
+   "keywords_de": [
+    "$R = 0.85$ m"
+   ],
+   "keywords_en": [
+    "$R = 0.85$ m"
+   ],
+   "chapter": "k19",
+   "code": null,
+   "source": "Aufgabenblatt B5; Bericht A3, Task 5",
+   "drill": {
+    "fields": [
+     {
+      "label": "R",
+      "answer": [
+       0.85
+      ],
+      "tol": 0.005,
+      "unit": "m"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A3-Z-run",
+   "assignment": 3,
+   "task": "3B5",
+   "part": "B",
+   "kind": "zahl",
+   "q_de": "Euer Test im Simulator: Nach wie vielen Sekunden ist der Kreis in der Mitte, und wie genau (in Pixeln)?",
+   "q_en": "Your test in the simulator: after how many seconds is the circle in the centre, and how accurately (in pixels)?",
+   "a_de": "Nach etwa 2 s, am Ende höchstens 3 Pixel neben den Sollwerten. Gefunden wurde der Kreis in 564 von 566 Bildern.",
+   "a_en": "After about 2 s, at the end within 3 pixels of the desired values. The circle was found in 564 of 566 images.",
+   "keywords_de": [
+    "etwa 2 s",
+    "≤ 3 px",
+    "564 von 566 Bildern"
+   ],
+   "keywords_en": [
+    "about 2 s",
+    "≤ 3 px",
+    "564 of 566 images"
+   ],
+   "chapter": "k19",
+   "code": null,
+   "source": "Bericht A3, Teil B, Test in the simulator",
+   "drill": {
+    "fields": [
+     {
+      "label": "t",
+      "answer": [
+       2
+      ],
+      "tol": 0.5,
+      "unit": "s"
+     },
+     {
+      "label": "\\text{Abweichung}",
+      "answer": [
+       3
+      ],
+      "tol": 0,
+      "unit": "px"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A3-G-ibvs",
+   "assignment": 3,
+   "task": "3Allg",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Was ist der Unterschied zwischen positionsbasiertem und bildbasiertem Visual Servoing? Was macht ihr?",
+   "q_en": "What is the difference between position-based and image-based visual servoing? Which one do you use?",
+   "a_de": "Beim positionsbasierten Visual Servoing (position-based) regelt man die Pose des Endeffektors relativ zu einem Zielobjekt. Beim bildbasierten (image-based) regelt man direkt Merkmale im Bild. Wir machen bildbasiertes Visual Servoing: Unser Fehler ist der Unterschied der Kreismerkmale $(u, v, d)$ im Bild, die Bild-Jacobi-Matrix rechnet ihn in eine Kamerageschwindigkeit um.",
+   "a_en": "In position-based visual servoing you control the pose of the end effector relative to a target object. In image-based visual servoing you directly control features in the image. We do image-based visual servoing: our error is the difference of the circle features $(u, v, d)$ in the image, and the image Jacobian turns it into a camera velocity.",
+   "keywords_de": [
+    "positionsbasiert: Pose relativ zum Objekt",
+    "bildbasiert: Merkmale im Bild",
+    "wir: bildbasiert, Fehler in $(u, v, d)$",
+    "Bild-Jacobi macht daraus eine Kamerageschwindigkeit"
+   ],
+   "keywords_en": [
+    "position-based: pose relative to the object",
+    "image-based: features in the image",
+    "we: image-based, error in $(u, v, d)$",
+    "the image Jacobian turns it into a camera velocity"
+   ],
+   "chapter": "k11",
+   "code": null,
+   "source": "Aufgabenblatt A3, Teil B (Einleitung)"
+  },
+  {
+   "id": "A3-G-eol",
+   "assignment": 3,
+   "task": "3Allg",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Was bedeuten Endpoint Open-Loop (EOL) und Endpoint Closed-Loop (ECL)? Welches ist euer System?",
+   "q_en": "What do endpoint open-loop (EOL) and endpoint closed-loop (ECL) mean? Which one is your system?",
+   "a_de": "Ein EOL-System beobachtet nur das Ziel, ein ECL-System beobachtet das Ziel und den Endeffektor. Unser System ist EOL: Die Kamera sitzt am Endeffektor und sieht nur den Kreis, nicht den Endeffektor selbst. Wo der Endeffektor ist, wissen wir aus der Pose des Roboters (<code>x_current_bf</code>), nicht aus dem Bild.",
+   "a_en": "An EOL system only observes the target, an ECL system observes target and end effector. Our system is EOL: the camera is on the end effector and only sees the circle, not the end effector itself. Where the end effector is, we know from the pose of the robot (<code>x_current_bf</code>), not from the image.",
+   "keywords_de": [
+    "EOL: nur das Ziel beobachtet",
+    "ECL: Ziel und Endeffektor beobachtet",
+    "wir: EOL, Kamera sieht nur den Kreis",
+    "Endeffektor-Pose aus <code>x_current_bf</code>"
+   ],
+   "keywords_en": [
+    "EOL: only the target is observed",
+    "ECL: target and end effector observed",
+    "we: EOL, the camera only sees the circle",
+    "end-effector pose from <code>x_current_bf</code>"
+   ],
+   "chapter": "k11",
+   "code": null,
+   "source": "Aufgabenblatt A3, Teil B (Einleitung)"
+  },
+  {
+   "id": "A3-G-eye",
+   "assignment": 3,
+   "task": "3Allg",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Was heißt „eye-in-hand“, und welche Folgen hat das für eure Rechnung?",
+   "q_en": "What does \"eye-in-hand\" mean, and what does it mean for your computation?",
+   "a_de": "Die Kamera ist am Endeffektor des Roboters montiert und bewegt sich mit ihm. Bewegt sich der Roboter, bewegt sich deshalb das ganze Bild. Die Bild-Jacobi-Matrix liefert eine Geschwindigkeit im Kamera-Frame. Weil die Kamera starr am Endeffektor sitzt, ist die Drehung Kamera → Endeffektor fest, nur die Drehung Endeffektor → Basis müssen wir in jeder Runde neu ausrechnen.",
+   "a_en": "The camera is mounted on the end effector of the robot and moves with it. So when the robot moves, the whole image moves. The image Jacobian gives a velocity in the camera frame. Because the camera is rigidly attached to the end effector, the rotation camera → end effector is fixed, only the rotation end effector → base has to be computed again in every cycle.",
+   "keywords_de": [
+    "Kamera am Endeffektor, bewegt sich mit",
+    "Roboterbewegung bewegt das ganze Bild",
+    "Kamera → EE fest",
+    "EE → Basis in jeder Runde neu"
+   ],
+   "keywords_en": [
+    "camera on the end effector, moves with it",
+    "robot motion moves the whole image",
+    "camera → EE fixed",
+    "EE → base new in every cycle"
+   ],
+   "chapter": "k11",
+   "code": null,
+   "source": "Aufgabenblatt A3, Teil B (Einleitung); Aufgabenblatt B4"
+  },
+  {
+   "id": "A3-G-kurz",
+   "assignment": 3,
+   "task": "3Allg",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Fass Teil B in drei, vier Sätzen zusammen.",
+   "q_en": "Summarise part B in three or four sentences.",
+   "a_de": "Eine Kamera am Endeffektor des Puma soll einen blauen Kreis in der Bildmitte und in einem festen Abstand halten, die Orientierung bleibt fest. In jeder Runde der Bildschleife (10 Hz) finden wir den Kreis mit der Hough-Transformation und prüfen ihn. Aus dem Fehler im Bild wird über die Bild-Jacobi-Matrix eine Kamerageschwindigkeit, die wir in den Basis-Frame drehen. Daraus wird ein neues Ziel für den Roboter, begrenzt auf eine Kugel mit 0.85 m Radius.",
+   "a_en": "A camera on the end effector of the Puma should keep a blue circle in the image centre and at a fixed distance, the orientation stays fixed. In every cycle of the vision loop (10 Hz) we find the circle with the Hough transform and check it. The error in the image becomes a camera velocity via the image Jacobian, which we rotate into the base frame. From it we get a new target for the robot, limited to a sphere with 0.85 m radius.",
+   "keywords_de": [
+    "Kreis mittig und im festen Abstand halten, Orientierung fest",
+    "Hough-Transformation plus Prüfung, 10 Hz",
+    "Fehler → Bild-Jacobi → Kamerageschwindigkeit → Basis",
+    "neues Ziel, Kugel 0.85 m"
+   ],
+   "keywords_en": [
+    "keep the circle centred and at a fixed distance, orientation fixed",
+    "Hough transform plus check, 10 Hz",
+    "error → image Jacobian → camera velocity → base",
+    "new target, sphere 0.85 m"
+   ],
+   "chapter": "k11",
+   "code": null,
+   "source": "Bericht A3, Teil B; Aufgabenblatt A3"
+  },
+  {
+   "id": "A3-G-jac",
+   "assignment": 3,
+   "task": "3Allg",
+   "part": "A",
+   "kind": "warum",
+   "q_de": "Was hat die Bild-Jacobi-Matrix mit der Jacobi-Matrix des Roboters aus Assignment 2 gemeinsam?",
+   "q_en": "What does the image Jacobian have in common with the robot Jacobian from Assignment 2?",
+   "a_de": "Beide bilden Geschwindigkeiten aufeinander ab. Die Roboter-Jacobi-Matrix macht aus Gelenkgeschwindigkeiten die Geschwindigkeit des Endeffektors, die Bild-Jacobi-Matrix macht aus der Kamerageschwindigkeit die Geschwindigkeit der Merkmale im Bild: $\\dot s = J_I\\,\\dot p_c$. Beide hängen vom aktuellen Zustand ab, $J_I$ z. B. von $z$, $u$ und $v$. Wir brauchen die umgekehrte Richtung, also die (Pseudo-)Inverse. Das Blatt sagt dazu: ein Konzept, das ihr schon kennt.",
+   "a_en": "Both map velocities onto each other. The robot Jacobian turns joint velocities into the velocity of the end effector, the image Jacobian turns the camera velocity into the velocity of the features in the image: $\\dot s = J_I\\,\\dot p_c$. Both depend on the current state, $J_I$ e.g. on $z$, $u$ and $v$. We need the opposite direction, so the (pseudo)inverse. The sheet calls it a concept you are already familiar with.",
+   "keywords_de": [
+    "beide bilden Geschwindigkeiten ab",
+    "Roboter: Gelenke → Endeffektor; Bild: Kamera → Merkmale",
+    "beide hängen vom Zustand ab ($z$, $u$, $v$)",
+    "wir brauchen die (Pseudo-)Inverse"
+   ],
+   "keywords_en": [
+    "both map velocities",
+    "robot: joints → end effector; image: camera → features",
+    "both depend on the state ($z$, $u$, $v$)",
+    "we need the (pseudo)inverse"
+   ],
+   "chapter": "k11",
+   "code": null,
+   "source": "Aufgabenblatt A3, Teil B (Einleitung)"
+  },
+  {
+   "id": "A3-G-deliv",
+   "assignment": 3,
+   "task": "3Allg",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Was gehört zur Abgabe von Assignment 3, und welche Regeln gibt es dafür?",
+   "q_en": "What belongs to the submission of Assignment 3, and which rules are there?",
+   "a_de": "Nur die kommentierte Datei <code>cv_control.cpp</code> und ein PDF. Andere Quelltexte dürfen nicht geändert oder hochgeladen werden, und der Code muss ohne zusätzliche Abhängigkeiten kompilieren. Das PDF enthält die Lösung von Teil A, die Tabelle und die Texte zu Teil B und die Contribution-Tabelle mit den Spalten B2 bis B5. Jedes Gruppenmitglied muss allgemeine Fragen zu allen Aufgaben beantworten können.",
+   "a_en": "Only the commented file <code>cv_control.cpp</code> and a PDF. Other source files must not be changed or uploaded, and the code must compile without extra dependencies. The PDF contains the solution of part A, the table and the texts for part B and the contribution table with the columns B2 to B5. Every group member must be able to answer general questions about all tasks.",
+   "keywords_de": [
+    "nur <code>cv_control.cpp</code> und ein PDF",
+    "keine anderen Quelltexte, keine zusätzlichen Abhängigkeiten",
+    "PDF: Teil A, Tabelle und Texte Teil B, Contribution-Tabelle B2–B5",
+    "jeder beantwortet allgemeine Fragen zu allem"
+   ],
+   "keywords_en": [
+    "only <code>cv_control.cpp</code> and a PDF",
+    "no other source files, no extra dependencies",
+    "PDF: part A, table and texts part B, contribution table B2–B5",
+    "everyone answers general questions about everything"
+   ],
+   "chapter": "k11",
+   "code": null,
+   "source": "Aufgabenblatt A3, Deliverables"
+  },
+  {
+   "id": "A3-G-real",
+   "assignment": 3,
+   "task": "3Allg",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Was ändert sich, wenn ihr statt der simulierten Kamera die echte Kamera am Roboter benutzt?",
+   "q_en": "What changes if you use the real camera on the robot instead of the simulated one?",
+   "a_de": "Die Parameter: Die echte Kamera hat $f = 355$ px, der ausgedruckte Kreis $D = 0.15$ m, der Soll-Durchmesser ist 65 px. Diese Werte kommen aus <code>cv_main.cpp</code> als Parameter, unser Code hat sie nicht fest eingebaut, deshalb muss er nicht geändert werden. Umgeschaltet wird beim Kompilieren (laut Blatt <code>#undef USE_SIMULATED_CAMERA</code> in <code>cv_control.h</code>, laut Readme der Build-Typ <code>RealCamera</code>).",
+   "a_en": "The parameters: the real camera has $f = 355$ px, the printed circle $D = 0.15$ m, the desired diameter is 65 px. These values come from <code>cv_main.cpp</code> as parameters, our code does not hard-code them, so it does not have to be changed. The switch happens at compile time (according to the sheet <code>#undef USE_SIMULATED_CAMERA</code> in <code>cv_control.h</code>, according to the readme the build type <code>RealCamera</code>).",
+   "keywords_de": [
+    "echte Kamera: $f = 355$ px, $D = 0.15$ m, Soll 65 px",
+    "Werte kommen als Parameter aus <code>cv_main.cpp</code>",
+    "nichts fest codiert, Code bleibt gleich",
+    "Umschalten beim Kompilieren"
+   ],
+   "keywords_en": [
+    "real camera: $f = 355$ px, $D = 0.15$ m, desired 65 px",
+    "values come as parameters from <code>cv_main.cpp</code>",
+    "nothing hard-coded, the code stays the same",
+    "switch at compile time"
+   ],
+   "chapter": "k11",
+   "code": null,
+   "source": "Aufgabenblatt A3, B2 (Hinweis); cv_main.cpp; Readme der Vorlage"
+  },
+  {
+   "id": "A3-G-sim",
+   "assignment": 3,
+   "task": "3Allg",
+   "part": "A",
+   "kind": "erklaeren",
+   "q_de": "Wie startet ihr Visual Servoing im Simulator?",
+   "q_en": "How do you start visual servoing in the simulator?",
+   "a_de": "In der GUI „Textured Plane“ einschalten, dann steht eine Ebene mit Kreis, Dreieck und Balken bei $y = -1$ m. Dann den CV-Knopf drücken. Dann im Kamerabild mit der Maus ein Rechteck im Kreis aufziehen, damit wird die Farbe gewählt. In unseren Versuchen musste das Rechteck größer als etwa 200 Pixel sein (z. B. 15×15), sonst blieb die Rückprojektion schwarz. Die Datei <code>texture.png</code> muss im Startordner liegen.",
+   "a_en": "In the GUI, switch on \"Textured Plane\", then there is a plane with circle, triangle and bar at $y = -1$ m. Then press the CV button. Then drag a rectangle inside the circle in the camera image with the mouse, this selects the colour. In our trials the rectangle had to be larger than about 200 pixels (e.g. 15×15), otherwise the back projection stayed black. The file <code>texture.png</code> must be in the start folder.",
+   "keywords_de": [
+    "„Textured Plane“, Ebene bei $y = -1$ m",
+    "CV-Knopf drücken",
+    "Rechteck im Kreis wählt die Farbe",
+    "in unseren Versuchen: Rechteck größer als etwa 200 px",
+    "<code>texture.png</code> im Startordner"
+   ],
+   "keywords_en": [
+    "\"Textured Plane\", plane at $y = -1$ m",
+    "press the CV button",
+    "a rectangle inside the circle selects the colour",
+    "in our trials: rectangle larger than about 200 px",
+    "<code>texture.png</code> in the start folder"
+   ],
+   "chapter": "k11",
+   "code": null,
+   "source": "eigene Notizen (Simulator, Beobachtungen)"
+  },
+  {
+   "id": "A3-Z-real",
+   "assignment": 3,
+   "task": "3Allg",
+   "part": "A",
+   "kind": "zahl",
+   "q_de": "Welche Parameter hat die echte Kamera: Brennweite, Kreisdurchmesser, Soll-Durchmesser im Bild?",
+   "q_en": "Which parameters does the real camera have: focal length, circle diameter, desired diameter in the image?",
+   "a_de": "$f = 355$ px, $D = 0.15$ m (ausgedruckter Kreis), Soll-Durchmesser 65 px. Zum Vergleich die Simulation: 320 px, 0.107 m, 55 px.",
+   "a_en": "$f = 355$ px, $D = 0.15$ m (printed circle), desired diameter 65 px. For comparison the simulation: 320 px, 0.107 m, 55 px.",
+   "keywords_de": [
+    "$f = 355$ px",
+    "$D = 0.15$ m",
+    "65 px"
+   ],
+   "keywords_en": [
+    "$f = 355$ px",
+    "$D = 0.15$ m",
+    "65 px"
+   ],
+   "chapter": "k11",
+   "code": null,
+   "source": "cv_main.cpp; eigene Notizen",
+   "drill": {
+    "fields": [
+     {
+      "label": "f",
+      "answer": [
+       355
+      ],
+      "tol": 0,
+      "unit": "px"
+     },
+     {
+      "label": "D",
+      "answer": [
+       0.15
+      ],
+      "tol": 0.005,
+      "unit": "m"
+     },
+     {
+      "label": "d_d",
+      "answer": [
+       65
+      ],
+      "tol": 0,
+      "unit": "px"
+     }
+    ]
+   }
+  }
+ ]
+}

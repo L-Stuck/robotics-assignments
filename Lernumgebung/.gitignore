@@ -1,0 +1,4 @@
+# developer notes and caches stay local
+/API.md
+/ARCHITEKTUR.md
+__pycache__/

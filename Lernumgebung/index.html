@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robotics – Lernumgebung</title>
+  <script>
+    // Theme and layout before the first paint (no flash of the wrong theme). js/core/theme.js and
+    // js/core/layout.js take over later and use the same keys.
+    (function () {
+      var root = document.documentElement, pref = "system", lay = null, design = null;
+      try {
+        pref = localStorage.getItem("robotics-a2-theme-v1") || "system";
+        lay = JSON.parse(localStorage.getItem("robotics-a2-layout-v1") || "null");
+        design = JSON.parse(localStorage.getItem("robotics-a2-design-v1") || "null");
+      } catch (e) { /* storage blocked: defaults */ }
+      var styles = ["skript", "blaupause", "tafel", "labor", "klassisch"];
+      root.setAttribute("data-style", design && styles.indexOf(design.style) >= 0 ? design.style : "skript");
+      var motion = design ? design.motion : "auto";
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      root.setAttribute("data-motion", motion === "off" || (motion !== "on" && reduce) ? "off" : "on");
+      if (pref !== "light" && pref !== "dark") pref = "system";
+      var dark = pref === "dark" || (pref === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      root.setAttribute("data-theme", dark ? "dark" : "light");
+      root.setAttribute("data-theme-pref", pref);
+      root.style.colorScheme = dark ? "dark" : "light";
+      if (lay && typeof lay === "object") {
+        if (lay.collapsed === true) root.setAttribute("data-sidebar", "collapsed");
+        if (typeof lay.sidebarW === "number" && lay.sidebarW >= 180 && lay.sidebarW <= 420) root.style.setProperty("--sb-w-user", lay.sidebarW + "px");
+        if (typeof lay.exFrac === "number" && lay.exFrac > 0.1 && lay.exFrac < 0.9) {
+          root.style.setProperty("--ex-fr", lay.exFrac + "fr");
+          root.style.setProperty("--st-fr", (1 - lay.exFrac) + "fr");
+        }
+        if (typeof lay.robotFrac === "number" && lay.robotFrac > 0.1 && lay.robotFrac < 0.95) root.style.setProperty("--rv-basis", (lay.robotFrac * 100) + "%");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/shapes.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/examples/jsm/",
+      "katex": "./vendor/katex/katex.mjs"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app" class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Kapitel">
+      <div class="brand">
+        <a class="brand-mark" id="brand-mark" href="#/k0/0" title="Zur Startseite" aria-label="Zur Startseite">
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <circle class="bm-track" cx="22" cy="22" r="19"/>
+            <circle class="bm-ring" id="brand-ring" cx="22" cy="22" r="19" transform="rotate(-90 22 22)"/>
+            <g class="bm-arm">
+              <path class="bm-base" d="M10.5 33h9"/>
+              <g class="bm-l1"><path d="M15 32 L18 21"/>
+                <g class="bm-l2"><path d="M18 21 L28 17"/>
+                  <g class="bm-l3"><path d="M28 17 L31 23"/><circle class="bm-tip" cx="31" cy="23" r="1.7"/></g>
+                  <circle class="bm-joint" cx="28" cy="17" r="2"/>
+                </g>
+                <circle class="bm-joint" cx="18" cy="21" r="2"/>
+              </g>
+              <circle class="bm-joint" cx="15" cy="32" r="2"/>
+            </g>
+          </svg>
+        </a>
+        <div class="brand-text">
+          <div class="brand-title">Robotics</div>
+          <div class="brand-sub">Lernumgebung zu Assignment 2 und 3</div>
+        </div>
+        <button type="button" class="collapse-btn" id="collapse-btn" aria-controls="sidebar" aria-expanded="true" title="Seitenleiste einklappen" aria-label="Seitenleiste einklappen">«</button>
+      </div>
+      <nav id="chapter-list" class="chapter-list"></nav>
+      <div class="sidebar-foot" id="sidebar-foot"></div>
+    </aside>
+    <div class="split split-v split-sb" id="split-sb" role="separator" aria-orientation="vertical" aria-label="Breite der Kapitelleiste" tabindex="0" title="Ziehen ändert die Breite, Doppelklick stellt sie zurück"></div>
+
+    <main class="explain" id="explain">
+      <div class="topbar">
+        <button type="button" class="menu-btn" id="menu-btn" aria-label="Kapitel anzeigen">☰</button>
+        <div class="crumb" id="crumb"></div>
+        <div class="topbar-tools" id="topbar-tools"></div>
+      </div>
+      <div class="step-tabs" id="step-tabs"></div>
+      <h1 class="step-title" id="step-title"></h1>
+      <div class="step-text" id="step-text"></div>
+      <nav class="step-nav">
+        <button type="button" class="ui-btn ui-btn-secondary" id="prev-btn">← Zurück</button>
+        <span class="step-count" id="step-count"></span>
+        <button type="button" class="ui-btn ui-btn-primary" id="next-btn">Weiter →</button>
+      </nav>
+    </main>
+
+    <div class="split split-v split-ex" id="split-ex" role="separator" aria-orientation="vertical" aria-label="Breite von Erklärung und Bühne" tabindex="0" title="Ziehen ändert die Breite, Doppelklick stellt sie zurück"></div>
+
+    <section class="stage" id="stage" aria-label="Bühne">
+      <div class="robot-host" id="robot-host"><div class="stage-custom" id="stage-custom" hidden></div></div>
+      <div class="split split-h split-rv" id="split-rv" role="separator" aria-orientation="horizontal" aria-label="Höhe von 3D-Ansicht und Tafel" tabindex="0" title="Ziehen ändert die Höhe, Doppelklick stellt sie zurück"></div>
+      <div class="board" id="board"></div>
+    </section>
+  </div>
+
+  <div id="boot-message" class="boot-message">Lernumgebung wird geladen …</div>
+
+  <script>
+    // Shown if the modules do not start (page opened without the server, a missing file, or an old browser)
+    window.__showBootError = function (title, detail) {
+      var box = document.getElementById("boot-message");
+      box.className = "boot-message boot-error";
+      box.innerHTML = "<h2></h2><p></p><pre></pre>";
+      box.querySelector("h2").textContent = title;
+      box.querySelector("p").textContent = /Server/.test(title)
+        ? "Starte die Lernumgebung über start.bat bzw. python server.py und öffne http://localhost:8765, " +
+          "nicht per Doppelklick auf index.html. Alle Dateien liegen lokal, eine Internetverbindung ist nicht nötig."
+        : "Eine Datei der Lernumgebung fehlt oder hat einen Fehler. Die Meldung steht unten, mehr in der Browser-Konsole (F12).";
+      box.querySelector("pre").textContent = detail || "";
+    };
+    setTimeout(function () {
+      if (!window.__appStarted) window.__showBootError("Server nötig", "Die Module wurden nach 20 Sekunden noch nicht geladen.");
+    }, 20000);
+  </script>
+  <script type="module">
+    import("./js/app.js")
+      .then(function (m) { return m.start(); })
+      .catch(function (err) {
+        console.error(err);
+        var msg = String(err && err.message || err);
+        var viaFile = location.protocol === "file:";
+        window.__showBootError(viaFile ? "Server nötig" : "Die Lernumgebung konnte nicht starten", msg);
+      });
+  </script>
+</body>
+</html>
