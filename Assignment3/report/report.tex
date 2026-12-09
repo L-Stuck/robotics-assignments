@@ -1,0 +1,577 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{tikz}
+
+\graphicspath{{../plotting/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\belowcaptionskip}{6pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+{\Large \textbf{Robotics: Assignment 3}}
+
+Group 2\_Fri\_C: \\
+Lukas~Hans-Ludwig~Göppl, Laurent~Sebastian~Stuck, Siham~Esam~Zakaria~Tolba
+
+% ===========================================================================
+\section*{A: Control Theory}
+
+The system is $16\ddot{x} + 16\dot{x} + 4x = f$, so $m = 16$, $b = 16$ and $k = 4$.
+
+\subsection*{Task 1 (a): Natural system}
+
+For $f = 0$ we use the two formulas from the tutorial:
+
+\begin{align*}
+  \omega_n &= \sqrt{\frac{k}{m}} = \sqrt{\frac{4}{16}} = 0.5\ \mathrm{rad/s} \\
+  \zeta_n &= \frac{b}{2\sqrt{km}} = \frac{16}{2\sqrt{4 \cdot 16}} = \frac{16}{16} = 1
+\end{align*}
+
+The damping ratio is exactly 1 (in other words $b = 2\sqrt{mk}$). The system is
+\textbf{critically damped}: it goes back to $x = 0$ as fast as possible without oscillating.
+
+\subsection*{Task 1 (b): PD controller}
+
+We use the PD controller $f = -k_p x - k_v \dot{x}$ (the desired position is $x_d = 0$).
+Inserted into the equation of motion:
+
+\begin{align*}
+  m\ddot{x} &= -kx - b\dot{x} + \left[-k_p x - k_v \dot{x}\right] \\
+  m\ddot{x} &= -\underbrace{(b + k_v)}_{b'}\,\dot{x} - \underbrace{(k + k_p)}_{k'}\,x
+\end{align*}
+
+The closed-loop stiffness is $k' = k + k_p$. It has to be 16:
+
+\[
+  k_p = k_{CLS} - k = 16 - 4 = 12
+\]
+
+For critical damping we need $b' = 2\sqrt{m k'}$:
+
+\[
+  b' = 2\sqrt{16 \cdot 16} = 32
+  \quad\Rightarrow\quad
+  k_v = b' - b = 32 - 16 = 16
+\]
+
+The controller is
+
+\[
+  f = -12\,x - 16\,\dot{x}
+\]
+
+Check: the closed loop is $16\ddot{x} + 32\dot{x} + 16x = 0$, so
+$\zeta = \frac{32}{2\sqrt{16 \cdot 16}} = 1$.
+
+\subsection*{Task 1 (c): Control-law partitioning with Coulomb friction}
+
+With Coulomb friction the system is
+
+\[
+  16\ddot{x} + 30\,\mathrm{sign}(\dot{x}) + 4x = f
+\]
+
+We split the controller into a model-based part and a servo part, $f = \alpha f' + \beta$.
+The model-based part cancels everything that is not $m\ddot{x}$, so that a unit mass is left:
+
+\begin{align*}
+  \alpha &= m = 16 \\
+  \beta &= 30\,\mathrm{sign}(\dot{x}) + 4x
+\end{align*}
+
+Inserted into the equation of motion:
+
+\begin{align*}
+  16\ddot{x} + 30\,\mathrm{sign}(\dot{x}) + 4x &= 16 f' + 30\,\mathrm{sign}(\dot{x}) + 4x \\
+  \ddot{x} &= f'
+\end{align*}
+
+The servo part is the trajectory-following law from the sheet with $e = x - x_d$:
+
+\[
+  f' = \ddot{x}_d - k'_v(\dot{x} - \dot{x}_d) - k'_p(x - x_d)
+\]
+
+With $\ddot{x} = f'$ this gives the error equation
+
+\[
+  \ddot{e} + k'_v \dot{e} + k'_p e = 0
+\]
+
+Now we choose the gains. $f'$ is a unit-mass control, the real force is $m$ times bigger. So the
+closed-loop stiffness of the real system is $k' = m k'_p$ (tutorial, slide ``Closed-loop stiffness''):
+
+\[
+  k'_p = \frac{k_{CLS}}{m} = \frac{16}{16} = 1
+\]
+
+The error equation is a unit-mass system, so critical damping means $k'_v = 2\sqrt{k'_p}$:
+
+\[
+  k'_v = 2\sqrt{1} = 2
+\]
+
+The complete controller is
+
+\[
+  f = \underbrace{16}_{\alpha}\,\underbrace{\left[\ddot{x}_d - 2(\dot{x} - \dot{x}_d) - (x - x_d)\right]}_{f'}
+      + \underbrace{30\,\mathrm{sign}(\dot{x}) + 4x}_{\beta}
+\]
+
+Because $\beta$ always cancels the friction and the spring, the error equation does not depend on $x$
+or $\dot{x}$. The system is critically damped at all times.
+
+\subsection*{Task 1 (d): Steady-state error}
+
+The disturbance is a constant force that acts on the mass in the same direction as $f$ (Fig.~1 of the
+sheet):
+
+\begin{align*}
+  16\ddot{x} + 30\,\mathrm{sign}(\dot{x}) + 4x &= f + f_{dist} \\
+  16\ddot{x} &= 16 f' + f_{dist} \\
+  \ddot{x} &= f' + \frac{f_{dist}}{m}
+\end{align*}
+
+We insert $f'$ and write it with the error $e = x - x_d$:
+
+\[
+  \ddot{e} + k'_v \dot{e} + k'_p e = \frac{f_{dist}}{m}
+\]
+
+In the steady state $\ddot{e} = \dot{e} = 0$:
+
+\[
+  k'_p\, e = \frac{f_{dist}}{m}
+  \quad\Rightarrow\quad
+  e = \frac{f_{dist}}{m\,k'_p} = \frac{8}{16 \cdot 1} = 0.5
+\]
+
+The mass stays $0.5$ away from the desired position, pushed in the direction of the disturbance.
+This fits to the closed-loop stiffness: $m k'_p = k_{CLS} = 16$, and a spring with stiffness 16 is
+moved by $8 / 16 = 0.5$ when a force of 8 acts on it.
+
+Note: in the tutorial the result is $e = f_{dist} / k_p$. There the disturbance is written as
+$m f_{dist}$ in the equation of motion, so the mass cancels. In the sheet $f_{dist}$ is a force,
+so the mass stays in the formula.
+
+% ===========================================================================
+\newpage
+\section*{B: Visual Servoing}
+
+\subsection*{Task 1: Image features}
+
+We want to control position and orientation, so the task has 6 DoF and the camera velocity is
+$\dot{p}_c = (v_x, v_y, v_z, \omega_x, \omega_y, \omega_z)^T$. Table~\ref{tab:features} compares three
+possible features.
+
+\begin{table}[H]
+  \centering
+  \caption{Three example features for visual servoing}
+  \label{tab:features}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.6cm} Y Y Y @{}}
+    \toprule
+    & \textbf{One point} & \textbf{Three points} & \textbf{Four points} \\
+    & e.g.\ a small coloured dot or an LED
+    & e.g.\ the corners of a triangle, or three dots with different colours
+    & e.g.\ the corners of a square marker \\
+    &
+    \begin{tikzpicture}[scale=0.5]
+      \draw[gray] (0,0) rectangle (3,2);
+      \fill (1.3,1.1) circle (0.12);
+    \end{tikzpicture}
+    &
+    \begin{tikzpicture}[scale=0.5]
+      \draw[gray] (0,0) rectangle (3,2);
+      \draw (0.7,0.5) -- (2.3,0.7) -- (1.3,1.6) -- cycle;
+      \fill (0.7,0.5) circle (0.12) (2.3,0.7) circle (0.12) (1.3,1.6) circle (0.12);
+    \end{tikzpicture}
+    &
+    \begin{tikzpicture}[scale=0.5]
+      \draw[gray] (0,0) rectangle (3,2);
+      \draw (0.8,0.4) -- (2.2,0.5) -- (2.1,1.6) -- (0.9,1.5) -- cycle;
+      \fill (0.8,0.4) circle (0.12) (2.2,0.5) circle (0.12) (2.1,1.6) circle (0.12) (0.9,1.5) circle (0.12);
+    \end{tikzpicture}
+    \\
+    \midrule
+    Parametrization
+    & $s = (u, v)$, the position of the point in the image
+    & $s = (u_1, v_1, u_2, v_2, u_3, v_3)$
+    & $s = (u_1, v_1, \dots, u_4, v_4)$ \\
+    Dimension of the feature
+    & 2, the parameters are independent
+    & 6, the parameters are independent
+    & 8, but not independent: the square is a rigid object with 6 DoF, so two parameters follow
+      from the others \\
+    Minimal parametrization
+    & 2 & 6 & 6 \\
+    Extraction from the image
+    & Easy: centroid of a colour blob.
+    & Medium: we have to find three points and know which one is which in every image.
+    & Harder: corner detection, and the four corners must be put in the right order. \\
+    Controllable DoFs
+    & 2 (for example moving parallel to the image plane)
+    & 6
+    & 6 \\
+    Image Jacobian for 6 DoF
+    & $J_I \in \mathbb{R}^{2 \times 6}$
+    & $J_I \in \mathbb{R}^{6 \times 6}$
+    & $J_I \in \mathbb{R}^{8 \times 6}$ \\
+    $\dot{s} = J_I \dot{p}_c$
+    & Underconstrained: 2 equations for 6 unknowns.
+    & Well-formed: 6 equations for 6 unknowns.
+    & Overconstrained: 8 equations for 6 unknowns. \\
+    Pros
+    & Very simple and fast.
+    & Smallest feature that controls all 6 DoF. $J_I$ is square, so it can be inverted directly.
+    & More equations than needed, so noise in one point matters less (pseudoinverse = least squares). \\
+    Cons
+    & Distance and orientation cannot be controlled. The depth in $J_I$ cannot be measured from
+      one point.
+    & $J_I$ becomes singular for some configurations (for example if the three points are on one
+      line in the image). No redundancy, so noise goes directly into the motion.
+    & More image processing. There is usually no camera velocity that fulfils all 8 equations
+      exactly. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Every point gives the two rows of the point Jacobian from the tutorial, so $n$ points give a
+$2n \times 6$ matrix. In all three cases we also need the depth of the points, because it appears in
+the Jacobian.
+
+\subsection*{Task 2 (a): Finding the circle}
+
+\texttt{findCircleFeature} gets the preprocessed image \texttt{backproject}. It is bright where the
+image has the selected colour. We find the circle with the Hough transform of OpenCV
+(\texttt{HoughCircles}) and then check the result. These are the steps we did to make the function
+tolerant to bad images:
+
+\begin{enumerate}
+  \item \textbf{Only the best circle.} The minimum distance between two circles
+        (\texttt{hcd\_min\_distance} = 2000 px) is bigger than the image. So \texttt{HoughCircles}
+        returns only the circle with the most votes, and small wrong circles next to it are ignored.
+  \item \textbf{Limited radius.} We only accept radii between 4\,\% and 75\,\% of the image height.
+        Smaller circles are noise, bigger ones do not fit into the image.
+  \item \textbf{Hough parameters chosen with test images.} We use the full resolution for the
+        accumulator (\texttt{dp} = 1) and 20 votes as the threshold. In our tests the full resolution
+        gave the most accurate centre. With half the resolution small circles were sometimes found
+        at a wrong position. The low threshold is needed for small circles and for circles that are
+        partly outside the image.
+  \item \textbf{Plausibility check.} The Hough transform only looks at edges, so it can also find
+        a ``circle'' in a round corner of another shape. A real circle is filled with the colour and
+        ends at its border. So we look in 72 directions around the centre. In each direction we test
+        one point inside the circle (at $0.7\,r$) and one point outside (at $1.3\,r$):
+        \begin{itemize}
+          \item At least 60\,\% of the inner points must have the colour. We do not ask for all of
+                them, so a circle that is partly hidden (for example by a hand) is still accepted.
+          \item At least 65\,\% of the outer points must not have the colour. If the colour
+                continues outside in many directions, the Hough transform found a part of a bigger shape.
+          \item Directions that are outside the image are skipped, so a circle that is partly
+                outside the image is still accepted. At least 30\,\% of the directions must be visible.
+        \end{itemize}
+  \item \textbf{Low-pass filter over time.} Centre and radius are mixed with the values of the
+        previous image (60\,\% new, 40\,\% old). A single noisy measurement then does not make the
+        robot jump. If more than 5 images in a row have no circle, the filter starts again.
+  \item \textbf{No circle, no command.} If there is no valid circle, the function returns
+        \texttt{false}. Then no new command is sent and the robot stays where it is.
+\end{enumerate}
+
+For debugging we draw the detected circle and the values $u$, $v$, $d$ into the camera image
+(Fig.~\ref{fig:frames}).
+
+\textbf{How we tested it.} We made test images from the texture of the simulator (circle, triangle
+and bar) and put them through the same preprocessing as in \texttt{cv\_main.cpp}:
+
+\begin{itemize}
+  \item 336 images with the circle at different sizes (radius 14 to 71 px) and positions, also
+        partly outside the image: the circle was found in every image. Only in one image the
+        error (centre plus radius) was above 5 px. In that image most of the circle was outside.
+  \item Images with random blobs and holes, and with a bar in front of the circle: found, centre
+        error below 1 px.
+  \item 120 images without the circle (only triangle and bar, different sizes): nothing was
+        detected.
+\end{itemize}
+
+\subsection*{Task 2 (b): OpenCV frame to feature frame}
+
+The OpenCV frame has its origin in the upper left corner of the image, the feature frame in the
+centre. The axes point in the same directions, so we only shift the origin by half of the image
+size ($w = 320$, $h = 240$). The diameter is a length and does not change:
+
+\[
+  u_{ff} = u_{cv} - \frac{w}{2}, \qquad
+  v_{ff} = v_{cv} - \frac{h}{2}, \qquad
+  d_{ff} = d_{cv}
+\]
+
+\subsection*{Task 3 (a): Depth of the circle}
+
+We use the perspective projection from the tutorial. A point at $(q_x, q_y, q_z)$ in the camera
+frame is seen in the image at
+
+\[
+  s_u = f\,\frac{q_x}{q_z}, \qquad s_v = f\,\frac{q_y}{q_z}
+\]
+
+We assume that the circle is parallel to the image plane (the camera looks straight at it). Then
+all points of the circle have the same depth $q_z = z$. We take the left and the right border
+point of the circle. In reality they are the diameter $D$ apart, $q_{x,2} - q_{x,1} = D$. In the
+image they are the diameter $d$ apart:
+
+\[
+  d = s_{u,2} - s_{u,1} = f\,\frac{q_{x,2}}{z} - f\,\frac{q_{x,1}}{z} = \frac{f\,D}{z}
+\]
+
+Solved for the depth:
+
+\[
+  z = \frac{f\,D}{d}
+\]
+
+These are the similar triangles of the pinhole camera: $d / f = D / z$. In the code $d$ is two times
+the radius of the detected circle. If the radius is 0 we return 0, so that we never divide by zero.
+
+Example with the values of the simulator ($f = 320$ px, $D = 0.107$ m): at the desired diameter
+$d = 55$ px the circle is $z = 320 \cdot 0.107 / 55 = 0.62$ m away.
+
+\subsection*{Task 3 (b): Measuring the focal length}
+
+We can turn the formula from (a) around. If we know the depth, we can compute the focal length:
+
+\[
+  f = \frac{d \cdot z}{D}
+\]
+
+Experiment:
+
+\begin{enumerate}
+  \item Print a circle with a known diameter $D$ and put it in front of the camera, parallel to
+        the image plane.
+  \item Measure the distance $z$ between camera and circle with a ruler.
+  \item Measure the diameter $d$ of the circle in the image in pixels (for example with our circle
+        detection).
+  \item Compute $f = d \cdot z / D$. The result is in pixels.
+  \item Repeat this for several distances and take the mean, so that measurement errors matter less.
+\end{enumerate}
+
+It is hard to measure $z$ exactly, because we do not know where exactly inside the camera the
+pinhole is. We can avoid this if we use two camera positions and only measure how far the camera
+moved along its viewing direction, $\Delta z = z_1 - z_2$. From $z = fD/d$ follows
+
+\[
+  \Delta z = f D \left(\frac{1}{d_1} - \frac{1}{d_2}\right)
+  \quad\Rightarrow\quad
+  f = \frac{\Delta z}{D\left(\frac{1}{d_1} - \frac{1}{d_2}\right)}
+\]
+
+On the robot this is easy, because the robot knows how far it moved. We tried this in the simulator
+(own check): in the first position the circle had $d_1 = 55.2$ px, then the end effector was
+$\Delta z = 0.218$ m closer and the circle had $d_2 = 85.6$ px. This gives
+$f = 0.218 / (0.107 \cdot (1/55.2 - 1/85.6)) \approx 315$ px. The value in \texttt{cv\_main.cpp} is
+320 px.
+
+\subsection*{Task 3 (c): Image Jacobian}
+
+Our feature is $s = (u, v, d)$. We only control the position of the camera, so the camera velocity
+is $\dot{p}_c = (v_x, v_y, v_z)^T$ and $J_I$ is a $3 \times 3$ matrix. We follow the three steps of
+the tutorial.
+
+\textbf{Step 1: projection.} The centre of the circle is at $(q_x, q_y, q_z)$ in the camera frame,
+with $q_z = z$:
+
+\[
+  u = f\,\frac{q_x}{q_z}, \qquad v = f\,\frac{q_y}{q_z}, \qquad d = \frac{f\,D}{q_z}
+\]
+
+\textbf{Step 2: derivative with respect to time.}
+
+\[
+  \dot{u} = f\,\frac{q_z \dot{q}_x - q_x \dot{q}_z}{q_z^2}, \qquad
+  \dot{v} = f\,\frac{q_z \dot{q}_y - q_y \dot{q}_z}{q_z^2}, \qquad
+  \dot{d} = -\frac{f\,D}{q_z^2}\,\dot{q}_z
+\]
+
+\textbf{Step 3: motion of the camera.} The circle does not move. If the camera moves with the
+velocity $(v_x, v_y, v_z)$ and does not rotate, the circle moves in the camera frame with the
+opposite velocity (tutorial: $\dot{q} = -\Omega \times q - v$ with $\Omega = 0$):
+
+\[
+  \dot{q}_x = -v_x, \qquad \dot{q}_y = -v_y, \qquad \dot{q}_z = -v_z
+\]
+
+We insert this and replace $q_x / q_z = u / f$ and $q_y / q_z = v / f$:
+
+\begin{align*}
+  \dot{u} &= -\frac{f}{z}\,v_x + \frac{u}{z}\,v_z \\
+  \dot{v} &= -\frac{f}{z}\,v_y + \frac{v}{z}\,v_z \\
+  \dot{d} &= \frac{f\,D}{z^2}\,v_z
+\end{align*}
+
+So the image Jacobian is
+
+\[
+  \begin{pmatrix} \dot{u} \\ \dot{v} \\ \dot{d} \end{pmatrix}
+  =
+  \underbrace{\begin{pmatrix}
+    -\dfrac{f}{z} & 0 & \dfrac{u}{z} \\[2ex]
+    0 & -\dfrac{f}{z} & \dfrac{v}{z} \\[2ex]
+    0 & 0 & \dfrac{f\,D}{z^2}
+  \end{pmatrix}}_{J_I}
+  \begin{pmatrix} v_x \\ v_y \\ v_z \end{pmatrix}
+\]
+
+The first two rows are the same as the translation part of the point Jacobian in the tutorial.
+What the elements mean:
+
+\begin{itemize}
+  \item $J_{11} = J_{22} = -f/z$: if the camera moves to the right (or down), the circle moves to
+        the left (or up) in the image, that is why there is a minus sign. The further away the
+        circle is, the less it moves in the image.
+  \item $J_{12} = J_{21} = 0$: moving along $x$ does not change $v$, and moving along $y$ does not
+        change $u$.
+  \item $J_{13} = u/z$ and $J_{23} = v/z$: if the camera moves towards the circle, the image gets
+        bigger and everything moves away from the image centre. A circle that is exactly in the
+        centre ($u = v = 0$) stays there.
+  \item $J_{31} = J_{32} = 0$: moving sideways does not change the diameter.
+  \item $J_{33} = f D / z^2$ (this is the same as $d/z$): if the camera moves towards the circle,
+        the diameter grows. The effect is much stronger when the circle is close.
+\end{itemize}
+
+We checked the matrix in the code against a numeric derivative of the projection for four
+positions of the circle. The difference was below $10^{-6}$.
+
+\subsection*{Task 4: Velocity transformations}
+
+\textbf{Camera frame to end-effector frame.} The camera is fixed on the end effector, so this
+rotation is constant. We read it from Fig.~2 of the sheet: both $z$ axes point in the same
+direction, $X_c$ points along $Y_{EE}$ and $Y_c$ points against $X_{EE}$. The columns of the rotation
+matrix are the camera axes written in the end-effector frame:
+
+\[
+  {}^{EE}v = {}^{EE}_{\;\;C}R \; {}^{C}v, \qquad
+  {}^{EE}_{\;\;C}R =
+  \begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}
+\]
+
+A velocity is a free vector, so we only rotate it. The offset between the two origins does not matter.
+
+\textbf{End-effector frame to base frame.} This rotation changes when the robot moves. The last
+four values of \texttt{x\_current\_bf} are the orientation of the end effector as a unit quaternion
+$(w, q_x, q_y, q_z)$ with the scalar part first. We normalise it and build the rotation matrix:
+
+\[
+  {}^{0}_{EE}R =
+  \begin{pmatrix}
+    1 - 2(q_y^2 + q_z^2) & 2(q_x q_y - w q_z) & 2(q_x q_z + w q_y) \\
+    2(q_x q_y + w q_z) & 1 - 2(q_x^2 + q_z^2) & 2(q_y q_z - w q_x) \\
+    2(q_x q_z - w q_y) & 2(q_y q_z + w q_x) & 1 - 2(q_x^2 + q_y^2)
+  \end{pmatrix},
+  \qquad
+  {}^{0}v = {}^{0}_{EE}R \; {}^{EE}v
+\]
+
+Checks: we compared our function with the rotation matrix of the simulator class
+\texttt{PrQuaternion} for five quaternions (same result). For the start pose of the visual
+servoing the quaternion is $(0.5, 0.5, -0.5, 0.5)$. Our matrix then gives
+$Z_{EE} = (0, -1, 0)$ in the base frame. This is the direction to the textured plane at
+$y = -1$ m.
+
+This alone does not prove the order of the four values: with the scalar part at the end we would
+get the same $Z_{EE}$, only $X_{EE}$ and $Y_{EE}$ would be turned around. So we checked the order
+in two more ways. In a debug copy of the controller we logged the orientation that the simulator
+stores as a quaternion object (\texttt{gv.T}) next to \texttt{x}: the scalar part is the first
+of the four values in \texttt{x}, then comes the vector part. And with the wrong order the robot
+would move sideways away from the circle; in the simulator it moves towards it
+(see the test at the end).
+
+\subsection*{Task 5: Workspace limitation}
+
+In \texttt{controlRobot} the new position is the current position plus the step,
+$p = p_{current} + \dot{p}\,\Delta t$. Before we send it to the robot we check its distance from
+the origin of the base frame. If it is outside the sphere with the radius $R = 0.85$ m, we move it
+back onto the surface of the sphere along the line to the origin:
+
+\[
+  p_{cmd} =
+  \begin{cases}
+    p & \text{if } \lVert p \rVert \le R \\[1ex]
+    p \cdot \dfrac{R}{\lVert p \rVert} & \text{if } \lVert p \rVert > R
+  \end{cases}
+\]
+
+So the direction from the base stays the same and only the distance is cut. The robot can still
+move along the surface of the sphere and back inside. The orientation in the command is not changed.
+When the limit is active we write ``workspace limit'' into the camera image.
+
+\subsection*{Test in the simulator}
+
+We tested everything together in the simulator with the textured plane. For the plots we logged
+the detected circle and the position of the end effector in a copy of \texttt{cv\_main.cpp}
+(the copy is not part of the submission). The desired feature is $u_d = 160$ px, $v_d = 120$ px,
+$d_d = 55$ px.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{camera_frames.png}
+  \caption{Camera image with the detected circle (green) and the command. From left to right: (a) shortly after the
+           colour was selected, (b) circle centred with the desired diameter, (c) plane far away:
+           the workspace limit is active. Triangle and bar are ignored.}
+  \label{fig:frames}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{servoing_run.png}
+  \caption{Visual servoing in the simulator. Top: feature error. Bottom: distance of the end
+           effector from the base. The dotted lines mark the times when we moved the plane.}
+  \label{fig:run}
+\end{figure}
+
+What we see in Fig.~\ref{fig:run}:
+
+\begin{itemize}
+  \item After the colour is selected, the errors go to zero in about 2 s.
+        At the end the circle is within 3 px of the desired values.
+  \item When the plane moves to the side or up, the circle jumps in the image and the robot
+        brings it back to the centre in about 2 s.
+  \item When the plane moves further away, the robot follows until the end effector is $0.85$ m
+        away from the base and stops there. The distance never gets bigger than $0.85$ m. The
+        errors do not go to zero then, because the robot cannot reach the position it wants. The
+        circle is still detected, also when it is small ($d = 26$ px).
+  \item When the plane comes back, the robot leaves the limit and the errors go to zero again.
+\end{itemize}
+
+The circle was found in 564 of 566 images of this run. The two missing images were directly after a
+jump of the plane.
+
+% ===========================================================================
+\section*{Contribution}
+
+\begin{table}[H]
+  \centering
+  \caption{Contribution Table}
+  \begin{tabular}{| l | c | c | c | c |}
+    \hline
+    Student Name & B2 & B3 & B4 & B5 \\ \hline
+    \hline
+    Lukas Hans-Ludwig Göppl     &   &   &   &   \\ \hline
+    Laurent Sebastian Stuck     &   &   &   &   \\ \hline
+    Siham Esam Zakaria Tolba    &   &   &   &   \\ \hline
+  \end{tabular}
+\end{table}
+
+\end{document}

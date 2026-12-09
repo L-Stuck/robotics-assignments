@@ -1,0 +1,999 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=1.5cm,top=1.3cm,bottom=1.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks,pdftitle={Assignment 3 - Spickzettel},pdfauthor={},pdfcreator={},pdfproducer={}]{hyperref}
+\pdfstringdefDisableCommands{\def\code#1{#1}}
+
+\graphicspath{{../plotting/}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=1.3em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\definecolor{blau}{HTML}{2A78D6}
+\definecolor{orange}{HTML}{EB6834}
+\definecolor{grau}{HTML}{F3F5F8}
+
+\titleformat{\section}{\Large\bfseries\color{blau}}{}{0pt}{}[\vspace{-2pt}{\color{blau}\titlerule[0.8pt]}]
+\titleformat{\subsection}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\makeatletter
+\newcommand{\secneed}[1]{\par\penalty\@M\begingroup\setlength{\dimen@}{#1}\dimen@ii\pagegoal
+  \advance\dimen@ii-\pagetotal\ifdim\dimen@>\dimen@ii\ifdim\dimen@ii>\z@\vfil\fi\penalty-\@M\fi\endgroup}
+\makeatother
+\let\oldsection\section
+\renewcommand{\section}{\secneed{9\baselineskip}\oldsection}
+
+\lstset{
+  language=C++,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blau}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=6pt,
+  backgroundcolor=\color{grau},
+  frame=leftline,
+  rulecolor=\color{blau},
+  framerule=2pt,
+  xleftmargin=18pt,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  breaklines=true,
+  breakindent=30pt,
+  postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\space},
+  aboveskip=4pt,
+  belowskip=2pt,
+  literate={ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+}
+
+\newtcolorbox{fragen}{
+  enhanced, breakable, colback=orange!6, colframe=orange, boxrule=0.6pt, arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt,
+  title={\bfseries Mögliche Fragen}, coltitle=white, fonttitle=\bfseries, fontupper=\small
+}
+\newtcolorbox{merke}{
+  enhanced, colback=blau!6, colframe=blau, boxrule=0.6pt, arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt
+}
+\newtcolorbox{herleitung}[1]{
+  enhanced, breakable, colback=blau!6, colframe=blau, boxrule=0.6pt, arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt,
+  title={\bfseries Herleitung: #1}, coltitle=white, fonttitle=\bfseries
+}
+\newtcolorbox{extra}[1]{
+  enhanced, breakable, colback=gray!7, colframe=gray!70!black, boxrule=0.6pt, arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt,
+  title={\bfseries #1}, coltitle=white, fonttitle=\bfseries, fontupper=\small
+}
+
+\tcbset{before skip=5pt, after skip=5pt}
+
+\newcommand{\frage}[2]{\textbf{F: #1}\par\nopagebreak\vspace{1pt}\textbf{A:} #2\par\vspace{5pt}}
+\newcommand{\sagen}[1]{\textbf{Kurz gesagt:} \emph{#1}\par}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+\small
+
+{\LARGE\bfseries Assignment 3 -- Spickzettel für die Präsentation}\par
+\vspace{2pt}
+{\large Group 2\_Fri\_C \quad$\cdot$\quad Code aus \code{cv/cv\_control.cpp}, Zahlen aus dem Bericht}
+
+%=====================================================================
+\section{Auf einen Blick}
+%=====================================================================
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{5.3cm}Y>{\raggedright\arraybackslash}p{5.0cm}@{}}
+  \toprule
+  Task & Funktion & Was passiert & Ergebnis \\
+  \midrule
+  A (a) & Rechnung & natürliches System, $f = 0$ & $\omega_n = 0.5$\,rad/s, $\zeta_n = 1$, kritisch gedämpft \\
+  A (b) & Rechnung & PD-Regler, $k_{CLS} = 16$ & $k_p = 12$, $k_v = 16$ \\
+  A (c) & Rechnung & Partitionierung $f = \alpha f' + \beta$ & $\alpha = 16$, $\beta = 30\,\mathrm{sign}(\dot x) + 4x$, $k'_p = 1$, $k'_v = 2$ \\
+  A (d) & Rechnung & Störkraft $f_{dist} = 8$ & $e = f_{dist}/(m\,k'_p) = 0.5$ \\
+  B1 & Tabelle & 1, 3, 4 Punkte als Merkmal & $J_I$: $2\times6$ / $6\times6$ / $8\times6$ \\
+  B2 (a) & \code{findCircleFeature}, \code{isPlausibleCircle} & Hough, Prüfung, Tiefpass & 336 von 336 Kreisen gefunden, 0 von 120 falsch \\
+  B2 (b) & \code{transformFromOpenCVFToFF} & nur Verschiebung & $u - 160$, $v - 120$, $d$ bleibt \\
+  B3 (a) & \code{estimateCircleDepth} & Lochkamera & $z = fD/d$, bei $d = 55$\,px: $0.62$\,m \\
+  B3 (b) & Experiment & Formel umdrehen & $f = d\,z/D$; Probe im Simulator 315\,px \\
+  B3 (c) & \code{getImageJacobianCFToFF} & $\dot s = J_I\,\dot p_c$ & $3\times3$, obere Dreiecksmatrix \\
+  B4 & \code{transformVelocityFromCFToEEF}, \code{transformVelocityFromEEFToBF} & Kamera $\to$ EE $\to$ Basis & $(-v_y, v_x, v_z)$; Quaternion $(w, q_x, q_y, q_z) \to R$ \\
+  B5 & \code{controlRobot} & Kugel mit $R = 0.85$\,m & Abstand nie über $0.85$\,m \\
+  \bottomrule
+\end{tabularx}%
+}
+
+\subsection{\texorpdfstring{Die Kette in 60 Sekunden (eine Runde der Bildschleife, 10\,Hz)}{Die Kette in 60 Sekunden}}
+
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw=blau, fill=blau!6, rounded corners=2pt, text width=2.95cm, align=center,
+              font=\scriptsize, minimum height=1.1cm, inner sep=2pt},
+  pfeil/.style={-{Latex}, thick, orange},
+  node distance=0.5cm]
+  \node[box] (n1) {Kamerabild\\$\to$ \code{backproject}\\(\code{cv\_main.cpp})};
+  \node[box, right=of n1] (n2) {\code{findCircleFeature}\\Kreis $(u, v, d)$ in px};
+  \node[box, right=of n2] (n3) {\code{transformFrom}\\\code{OpenCVFToFF}\\${e = s_d - s}$};
+  \node[box, right=of n3] (n4) {\code{estimateCircleDepth}\\${z = fD/d}$};
+  \node[box, right=of n4] (n5) {\code{getImageJacobianCFToFF}\\$J_I$ ($3 \times 3$)};
+  \node[box, below=of n5] (n6) {\code{pseudoInverse}\\${\dot p_c = J_I^{-1}\,e/t_0}$\\(Kamera-Frame)};
+  \node[box, left=of n6] (n7) {\code{transformVelocity}\\\code{FromCFToEEF}\\fest aus Fig.~2};
+  \node[box, left=of n7] (n8) {\code{transformVelocity}\\\code{FromEEFToBF}\\Quaternion $\to R$};
+  \node[box, left=of n8] (n9) {${p = p_{akt} + \dot p\,\Delta t}$\\auf Kugel $0.85$\,m kürzen};
+  \node[box, left=of n9] (n10) {\code{goto x y z}\\\code{0.5 0.5 -0.5 0.5}\\an den Roboter};
+  \draw[pfeil] (n1) -- (n2);
+  \draw[pfeil] (n2) -- (n3);
+  \draw[pfeil] (n3) -- (n4);
+  \draw[pfeil] (n4) -- (n5);
+  \draw[pfeil] (n5) -- (n6);
+  \draw[pfeil] (n6) -- (n7);
+  \draw[pfeil] (n7) -- (n8);
+  \draw[pfeil] (n8) -- (n9);
+  \draw[pfeil] (n9) -- (n10);
+\end{tikzpicture}
+\end{center}
+
+\sagen{Eine Kamera am Endeffektor soll einen blauen Kreis in der Bildmitte und in festem Abstand halten, die Orientierung
+bleibt fest. Wir finden den Kreis mit Hough, machen aus dem Fehler im Bild über die Bild-Jacobi-Matrix eine
+Kamerageschwindigkeit, drehen sie in den Basis-Frame und schicken eine neue Position. Das ist bildbasiertes Visual Servoing
+(IBVS), eye-in-hand, endpoint open-loop (EOL).}
+
+\subsection{Parameter: Simulation und echte Kamera}
+Alle Werte kommen aus \code{cv\_main.cpp} über \code{initVisualServoing} als Parameter. In \code{cv\_control.cpp} ist
+keiner davon hart codiert. Umschalten nur beim Bauen: \code{cmake -DCMAKE\_BUILD\_TYPE=RealCamera ..} (Readme) bzw.\
+\code{\#undef USE\_SIMULATED\_CAMERA} in \code{cv\_control.h} (Blatt).
+
+\begin{center}
+{\small
+\begin{tabular}{lccl}
+  \toprule
+  Größe & Simulation & echte Kamera & Variable \\
+  \midrule
+  Brennweite $f$ & 320\,px & 355\,px & \code{f} \\
+  Bildgröße & $320 \times 240$ & $320 \times 240$ & \code{img\_width}, \code{img\_height} \\
+  Kreisdurchmesser $D$ & $0.25 \cdot 110/256 \approx 0.107$\,m & $0.15$\,m & \code{diameter\_real} \\
+  Soll-Durchmesser $d_d$ & 55\,px & 65\,px & \code{diameter\_desired\_px} \\
+  Sollwert $(u_d, v_d)$ & $(160, 120)$\,px & $(160, 120)$\,px & \code{desired\_s\_opencvf} \\
+  Abstand bei $d_d$, $z = fD/d_d$ & $0.62$\,m & $0.82$\,m (eigene Rechnung) & -- \\
+  \midrule
+  Takt $\Delta t$, Zeitkonstante $t_0$ & \multicolumn{2}{c}{$0.1$\,s (10\,Hz), $t_0 = 0.3$\,s} & \code{dt}, \code{t0} \\
+  Mindestabstand Hough & \multicolumn{2}{c}{2000\,px} & \code{hcd\_min\_distance} \\
+  \bottomrule
+\end{tabular}
+}
+\end{center}
+
+\begin{extra}{Ehrlich bleiben: echte Kamera}
+Mit der echten Kamera haben wir \textbf{noch nicht} getestet. Die Readme verlangt diesen Test, weil Licht und Farben in
+echt anders sind. Unser Code muss dafür nicht geändert werden, nur anders gebaut. Die Parameter der Kreiserkennung
+(Hough-Schwellen, Prüfung) haben wir mit Bildern aus der Simulation gewählt.
+\end{extra}
+
+%=====================================================================
+\section{Teil A: Regelungstheorie}
+%=====================================================================
+
+System aus dem Blatt: $16\ddot x + 16\dot x + 4x = f$, also $m = 16$, $b = 16$, $k = 4$. Alle Formeln aus dem Tutorial
+\glqq Linear Control\grqq.
+
+\subsection{(a) Natürliches System, \texorpdfstring{$f = 0$}{f = 0}}
+\[
+  \omega_n = \sqrt{\frac{k}{m}} = \sqrt{\frac{4}{16}} = 0.5\ \text{rad/s},
+  \qquad
+  \zeta_n = \frac{b}{2\sqrt{km}} = \frac{16}{2\sqrt{4 \cdot 16}} = \frac{16}{16} = 1
+\]
+$\zeta_n = 1$, also $b = 2\sqrt{mk}$: \textbf{kritisch gedämpft}. Die Masse geht so schnell wie möglich nach $x = 0$
+zurück, ohne zu schwingen. ($\zeta < 1$: unterdämpft, schwingt; $\zeta > 1$: überdämpft, langsam.)
+
+\subsection{(b) PD-Regler mit \texorpdfstring{$k_{CLS} = 16$}{kCLS = 16}}
+$f = -k_p x - k_v \dot x$ ($x_d = 0$) einsetzen:
+\[
+  m\ddot x = -\underbrace{(b + k_v)}_{b'}\,\dot x - \underbrace{(k + k_p)}_{k'}\,x
+  \quad\Rightarrow\quad
+  k_p = k_{CLS} - k = 16 - 4 = 12,
+  \qquad
+  b' = 2\sqrt{m k'} = 2\sqrt{16 \cdot 16} = 32 \;\Rightarrow\; k_v = 32 - 16 = 16
+\]
+Regler $f = -12x - 16\dot x$. Probe: $16\ddot x + 32\dot x + 16x = 0$, $\zeta = \frac{32}{2\sqrt{16 \cdot 16}} = 1$.
+
+\subsection{(c) Partitionierung mit Coulomb-Reibung}
+System $16\ddot x + 30\,\mathrm{sign}(\dot x) + 4x = f$. Ansatz aus dem Blatt $f = \alpha f' + \beta$. Der Modellteil hebt
+alles auf, was nicht $m\ddot x$ ist, übrig bleibt eine Einheitsmasse:
+\[
+  \alpha = m = 16, \qquad \beta = 30\,\mathrm{sign}(\dot x) + 4x
+  \quad\Rightarrow\quad 16\ddot x = 16 f' \;\Rightarrow\; \ddot x = f'
+\]
+Servo-Teil aus dem Blatt, Fehler $e = x - x_d$:
+\[
+  f' = \ddot x_d - k'_v(\dot x - \dot x_d) - k'_p(x - x_d)
+  \quad\Rightarrow\quad
+  \ddot e + k'_v\,\dot e + k'_p\,e = 0
+\]
+$f'$ regelt eine Einheitsmasse, die echte Kraft ist $m$-mal größer. Die Steifigkeit des echten Systems ist also
+$k' = m\,k'_p$ (Tutorial, Folie \glqq Closed-loop stiffness\grqq):
+\[
+  k'_p = \frac{k_{CLS}}{m} = \frac{16}{16} = 1, \qquad k'_v = 2\sqrt{k'_p} = 2
+\]
+\[
+  \boxed{f = \underbrace{16}_{\alpha}\,\underbrace{\left[\ddot x_d - 2(\dot x - \dot x_d) - (x - x_d)\right]}_{f'}
+      + \underbrace{30\,\mathrm{sign}(\dot x) + 4x}_{\beta}}
+\]
+$\beta$ hebt Reibung und Feder in jedem Moment auf. Die Fehlergleichung hängt dann weder von $x$ noch von $\dot x$ ab,
+deshalb ist das System \textbf{zu jeder Zeit} kritisch gedämpft.
+
+\subsection{(d) Bleibender Fehler bei \texorpdfstring{$f_{dist} = 8$}{fdist = 8}}
+Die Störkraft wirkt in dieselbe Richtung wie $f$ (Fig.~1 des Blatts):
+\[
+  16\ddot x + 30\,\mathrm{sign}(\dot x) + 4x = f + f_{dist}
+  \;\Rightarrow\; \ddot x = f' + \frac{f_{dist}}{m}
+  \;\Rightarrow\; \ddot e + k'_v\dot e + k'_p e = \frac{f_{dist}}{m}
+\]
+Im Ruhezustand $\ddot e = \dot e = 0$:
+\[
+  \boxed{e = \frac{f_{dist}}{m\,k'_p} = \frac{8}{16 \cdot 1} = 0.5}
+\]
+Anschaulich: Steifigkeit $m\,k'_p = k_{CLS} = 16$, eine Kraft 8 verschiebt die Feder um $8/16 = 0.5$. Die Masse bleibt $0.5$
+in Richtung der Störung neben dem Sollwert stehen.
+
+\begin{merke}
+\textbf{Schreibweise (steht so im Bericht):} Im Tutorial steht $e = f_{dist}/k_p$, weil die Störung dort als $m\,f_{dist}$ in
+der Bewegungsgleichung steht; die Masse kürzt sich. Im Blatt ist $f_{dist}$ eine Kraft, die Masse bleibt in der Formel.
+Deshalb $0.5$ und \textbf{nicht} $8$. Außerdem: Blatt $e = x - x_d$, Tutorial $e = x_d - x$. Wir halten uns an das Blatt.
+\end{merke}
+
+\sagen{(a) kritisch gedämpft. (b) Der Regler ergänzt nur, was Feder und Dämpfer noch nicht liefern: 12 und 16.
+(c) Modellteil macht eine Einheitsmasse, deshalb $k'_p = 1$, $k'_v = 2$. (d) Störkraft durch Steifigkeit: $8/16 = 0.5$.}
+
+\begin{fragen}
+\frage{Warum ist $k_p = 12$ und nicht 16?}
+{Die Feder mit $k = 4$ ist schon da. Steifigkeiten addieren sich, $k' = k + k_p$. Genauso bei der Dämpfung:
+$k_v = 32 - 16$.}
+\frage{Warum ist $k'_p = 1$, obwohl $k_{CLS} = 16$ sein soll?}
+{$f'$ regelt eine Einheitsmasse, $f = \alpha f'$ ist 16-mal größer. Die Steifigkeit des echten Systems ist
+$m\,k'_p = 16$.}
+\frage{Was wäre mit $b = 8$ in (a)?}
+{$\zeta = 8/(2\sqrt{64}) = 0.5 < 1$: unterdämpft, die Masse schwingt. $\omega_n$ bleibt $0.5$, es hängt nur von $k$ und
+$m$ ab.}
+\frage{Was ist der Vorteil der Partitionierung?}
+{Der Modellteil macht aus dem nichtlinearen System eine Einheitsmasse. Den Servo-Teil kann man dann wie für ein lineares
+System auslegen, und die Gains gelten unabhängig von $m$, Reibung und Feder.}
+\end{fragen}
+
+\begin{extra}{Eigene Überlegung, nicht im Bericht}
+Das funktioniert nur, wenn das Modell stimmt. Ist die echte Reibung anders als $30\,\mathrm{sign}(\dot x)$, hebt $\beta$
+sie nicht ganz auf, und der Rest wirkt wie eine Störung (wie $f_{dist}$ in (d)).
+\end{extra}
+
+%=====================================================================
+\section{B1: Bildmerkmale (Tabelle im Bericht)}
+%=====================================================================
+
+Gefragt: Position \emph{und} Orientierung, also 6 DoF, $\dot p_c = (v_x, v_y, v_z, \omega_x, \omega_y, \omega_z)$.
+Jeder Punkt liefert die zwei Zeilen der Punkt-Jacobi-Matrix aus dem Tutorial, $n$ Punkte also $2n \times 6$. In allen
+drei Fällen braucht man die Tiefe der Punkte, weil sie in $J_I$ steht.
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.7cm}YYY@{}}
+  \toprule
+  & \textbf{Ein Punkt} (Farbfleck, LED) & \textbf{Drei Punkte} (Dreiecksecken, 3 Farben) & \textbf{Vier Punkte} (Ecken eines Quadrat-Markers) \\
+  \midrule
+  Merkmal $s$ & $(u, v)$ & $(u_1, v_1, u_2, v_2, u_3, v_3)$ & $(u_1, v_1, \dots, u_4, v_4)$ \\
+  Dimension / minimal & 2 / 2, unabhängig & 6 / 6, unabhängig & 8 / 6: starrer Körper mit 6 DoF, 2 Werte folgen aus den anderen \\
+  Aus dem Bild holen & leicht (Schwerpunkt) & mittel (Punkte zuordnen) & schwerer (Ecken finden und sortieren) \\
+  Steuerbare DoF & 2 (parallel zur Bildebene) & 6 & 6 \\
+  $J_I$ & $2 \times 6$ & $6 \times 6$ & $8 \times 6$ \\
+  $\dot s = J_I \dot p_c$ & \textbf{unterbestimmt} (2 für 6) & \textbf{wohlgeformt} (6 für 6) & \textbf{überbestimmt} (8 für 6) \\
+  Pro & sehr einfach, schnell & kleinstes Merkmal für 6 DoF, $J_I$ quadratisch & Rauschen in einem Punkt stört weniger (Pseudoinverse = kleinste Fehlerquadrate) \\
+  Contra & kein Abstand, keine Orientierung; Tiefe nicht messbar & singulär z.\,B.\ bei drei Punkten auf einer Linie; keine Redundanz & mehr Bildverarbeitung; meist keine exakte Lösung \\
+  \bottomrule
+\end{tabularx}%
+}
+
+\begin{fragen}
+\frage{Warum hat $J_I$ in B1 sechs Spalten, beim Kreis nur drei?}
+{B1 fragt nach Position und Orientierung (6 DoF). Beim Kreis regeln wir nur die Position, die Orientierung ist fest:
+$\dot p_c = (v_x, v_y, v_z)$, und $s = (u, v, d)$ hat drei Werte.}
+\frage{Was heißt unterbestimmt, wohlgeformt, überbestimmt?}
+{Vergleich der Gleichungen (Zeilen von $J_I$) mit den Unbekannten (6): weniger, gleich viele, mehr.}
+\end{fragen}
+
+%=====================================================================
+\section{B2 (a): Kreis finden -- \code{findCircleFeature}}
+%=====================================================================
+
+Eingang ist \code{backproject} aus \code{cv\_main.cpp}: Farbhistogramm zurückprojiziert, Schwelle 200, Maske (Sättigung,
+Helligkeit), Closing $9 \times 9$, Gauß $13 \times 13$. Hell = gewählte Farbe. Unsere Schritte gegen schlechte Bilder:
+
+\begin{enumerate}
+  \item \textbf{Nur der beste Kreis:} \code{hcd\_min\_distance} $= 2000$\,px ist größer als das Bild, also liefert
+        \code{HoughCircles} nur den Kreis mit den meisten Stimmen.
+  \item \textbf{Radius begrenzt:} 4\,\% bis 75\,\% der Bildhöhe (bei 240\,px: 9 bis 180\,px). Kleiner ist Rauschen,
+        größer passt nicht ins Bild.
+  \item \textbf{Hough-Parameter mit Testbildern gewählt:} \code{dp} $= 1$ (Akkumulator in voller Auflösung, genauester
+        Mittelpunkt; mit \code{dp} $= 2$ wurden kleine Kreise an falscher Stelle gefunden), 20 Stimmen (niedrig, für kleine
+        und angeschnittene Kreise), Canny-Schwelle 100.
+  \item \textbf{Plausibilitätsprüfung} (\code{isPlausibleCircle}): 72 Richtungen (alle $5^\circ$), je ein Punkt innen bei
+        $0.7\,r$ und außen bei $1.3\,r$. Farbig heißt Wert $> 127$. Mindestens 60\,\% der Innenpunkte farbig, mindestens
+        65\,\% der Außenpunkte leer. Richtungen außerhalb des Bildes werden übersprungen, mindestens 30\,\% müssen sichtbar
+        sein.
+  \item \textbf{Tiefpass über die Zeit:} 60\,\% neu, 40\,\% alt. Nach \textbf{mehr als} 5 Bildern ohne Kreis in Folge
+        (also beim sechsten) startet der Filter neu.
+  \item \textbf{Kein Kreis, kein Befehl:} Rückgabe \code{false}, \glqq no circle\grqq{} im Bild. \code{cv\_main.cpp} ruft
+        \code{controlRobot} dann nicht auf, der Roboter bleibt, wo er ist.
+\end{enumerate}
+
+\secneed{6\baselineskip}
+\begin{lstlisting}[firstnumber=158]
+bool findCircleFeature(Mat& img, Mat &backproject, Circle& crcl)
+{
+    int min_radius = (int)(MIN_RADIUS_FRACTION * img_height);
+    int max_radius = (int)(MAX_RADIUS_FRACTION * img_height);
+
+    // Each detected circle is stored as (center x, center y, radius)
+    vector<Vec3f> circles;
+    HoughCircles(backproject, circles, HOUGH_GRADIENT, HOUGH_ACCUMULATOR_RATIO, hcd_min_distance,
+                 HOUGH_EDGE_THRESHOLD, HOUGH_VOTES_THRESHOLD, min_radius, max_radius);
+\end{lstlisting}
+\textbf{Z.\,158--166:} Radiusgrenzen aus der Bildhöhe (kommt als Parameter, nicht fest). \code{HoughCircles}: Methode
+\code{HOUGH\_GRADIENT}, \code{dp} $= 1$, Mindestabstand 2000, Canny 100, 20 Stimmen. Die Konstanten stehen in Z.\,40--74,
+jede mit Kommentar.
+
+\secneed{10\baselineskip}
+\begin{lstlisting}[firstnumber=168]
+    bool found = false;
+    Circle measured;
+    if (!circles.empty()) {
+        measured.center.x = circles[0][0];
+        measured.center.y = circles[0][1];
+        measured.radius = circles[0][2];
+        found = isPlausibleCircle(backproject, measured);
+    }
+
+    if (!found) {
+        images_without_circle++;
+        if (images_without_circle > MAX_IMAGES_WITHOUT_CIRCLE) {
+            previous_circle_valid = false;
+        }
+        putText(img, "no circle", Point(5, 12), FONT_HERSHEY_SIMPLEX, 0.4, CV_RGB(255, 0, 0));
+        return false;
+    }
+    images_without_circle = 0;
+\end{lstlisting}
+\textbf{Z.\,168--185:} Höchstens ein Kreis, \code{circles[0]} ist (Mitte $x$, Mitte $y$, Radius). Ohne gültigen Kreis zählen
+wir mit; erst bei \code{> 5} vergisst der Filter den alten Kreis. So mischt sich nach langem Zielverlust kein alter Kreis in
+eine neue Messung.
+
+\secneed{8\baselineskip}
+\begin{lstlisting}[firstnumber=187]
+    // Low-pass filter: mix the new measurement with the circle of the previous image
+    if (previous_circle_valid) {
+        float w = NEW_MEASUREMENT_WEIGHT;
+        crcl.center.x = w * measured.center.x + (1.0f - w) * previous_circle.center.x;
+        crcl.center.y = w * measured.center.y + (1.0f - w) * previous_circle.center.y;
+        crcl.radius = w * measured.radius + (1.0f - w) * previous_circle.radius;
+    } else {
+        crcl = measured;
+    }
+    previous_circle = crcl;
+    previous_circle_valid = true;
+\end{lstlisting}
+\textbf{Z.\,187--197:} $\text{neu} = 0.6 \cdot \text{Messung} + 0.4 \cdot \text{vorher}$, für $u$, $v$ und $r$. Danach
+(Z.\,199--206) Kreis grün, Mitte rot und \code{u= v= d=} ins Kamerabild, Rückgabe \code{true}. Der Zustand
+(\code{previous\_circle}, Zähler) ist global (Z.\,76--79), weil die Funktion in jeder Runde neu aufgerufen wird.
+
+\subsection{Plausibilitätsprüfung -- \code{isPlausibleCircle}}
+Hough schaut nur auf Kanten und kann einen \glqq Kreis\grqq{} in eine runde Ecke einer anderen Form legen. Ein echter
+Kreis ist \textbf{gefüllt} und \textbf{endet an seinem Rand}. Das prüfen wir:
+
+\secneed{12\baselineskip}
+\begin{lstlisting}[firstnumber=103]
+    for (int i = 0; i < CHECKED_DIRECTIONS; i++) {
+        float angle = 2.0f * (float)CV_PI * i / CHECKED_DIRECTIONS;
+        float direction_x = cos(angle);
+        float direction_y = sin(angle);
+
+        int inner_x = cvRound(crcl.center.x + INNER_POINT_FRACTION * crcl.radius * direction_x);
+        int inner_y = cvRound(crcl.center.y + INNER_POINT_FRACTION * crcl.radius * direction_y);
+        int outer_x = cvRound(crcl.center.x + OUTER_POINT_FRACTION * crcl.radius * direction_x);
+        int outer_y = cvRound(crcl.center.y + OUTER_POINT_FRACTION * crcl.radius * direction_y);
+
+        bool inner_in_image = inner_x >= 0 && inner_x < backproject.cols && inner_y >= 0 && inner_y < backproject.rows;
+        bool outer_in_image = outer_x >= 0 && outer_x < backproject.cols && outer_y >= 0 && outer_y < backproject.rows;
+        if (!inner_in_image || !outer_in_image) {
+            continue;
+        }
+        visible_directions++;
+
+        if (backproject.at<uchar>(inner_y, inner_x) > COLOUR_THRESHOLD) {
+            coloured_inner_points++;
+        }
+        if (backproject.at<uchar>(outer_y, outer_x) <= COLOUR_THRESHOLD) {
+            empty_outer_points++;
+        }
+    }
+
+    if (visible_directions < MIN_VISIBLE_FRACTION * CHECKED_DIRECTIONS) {
+        return false;
+    }
+    return coloured_inner_points >= MIN_INNER_FRACTION * visible_directions
+           && empty_outer_points >= MIN_OUTER_FRACTION * visible_directions;
+\end{lstlisting}
+\textbf{Z.\,103--132:} Pro Richtung Einheitsvektor $(\cos, \sin)$, Innenpunkt $= \text{Mitte} + 0.7\,r \cdot$ Richtung,
+Außenpunkt mit $1.3\,r$. Liegt einer außerhalb des Bildes, wird die Richtung übersprungen. Die Anteile beziehen sich auf die
+\emph{sichtbaren} Richtungen. \code{at<uchar>(y, x)}: erst Zeile, dann Spalte.
+
+\textbf{Warum innen milder als außen?} Etwas \emph{vor} dem Kreis (z.\,B.\ eine Hand) nimmt nur innen Farbe weg, deshalb
+reichen 60\,\%. Andere Formen haben dagegen \emph{außen} Farbe, deshalb müssen 65\,\% leer sein. Nicht strenger: Mit 85\,\%
+fielen kleine Kreise ($r < 17$\,px) aus, weil das Closing in \code{cv\_main.cpp} Kreis, Dreieck und Balken
+zusammenwachsen lässt.
+
+\textbf{Tests} (Testbilder aus der Simulator-Textur, gleiche Vorverarbeitung wie \code{cv\_main.cpp}):
+\begin{itemize}
+  \item 336 Bilder mit Kreis (Radius 14 bis 71\,px, auch teilweise außerhalb): immer gefunden. Nur in einem Bild war der
+        Fehler (Mitte plus Radius) über 5\,px; dort war der Kreis größtenteils außerhalb.
+  \item Mit Flecken, Löchern und einem Balken vor dem Kreis: gefunden, Mitte weniger als 1\,px daneben.
+  \item 120 Bilder ohne Kreis (nur Dreieck und Balken): nichts erkannt.
+  \item Im Simulator-Lauf: Kreis in 564 von 566 Bildern gefunden; die zwei fehlenden direkt nach einem Sprung der Ebene.
+\end{itemize}
+
+\sagen{Hough liefert den besten Kandidaten, unsere Prüfung schaut, ob er innen gefüllt und außen leer ist, und der
+Tiefpass glättet. Ohne gültigen Kreis gibt es keinen Befehl.}
+
+\begin{fragen}
+\frage{Auf der Textur sind auch ein Dreieck und ein Balken in derselben Farbe. Warum stören sie nicht?}
+{Hough gibt nur den Kreis mit den meisten Stimmen zurück, normalerweise den echten. Legt Hough doch einen Kreis in eine Ecke
+des Dreiecks, fällt er bei der Prüfung durch (innen fehlt Farbe oder außen ist zu viel). Test: 120 Bilder ohne Kreis,
+nichts erkannt.}
+\frage{Was passiert, wenn jemand die Hand vor den Kreis hält?}
+{Solange mindestens 60\,\% der Innenpunkte noch farbig sind, bleibt der Kreis gültig. Sonst \code{false}, kein Befehl, der
+Roboter bleibt stehen.}
+\frage{Was passiert, wenn der Kreis aus dem Bild verschwindet?}
+{\code{findCircleFeature} gibt \code{false} zurück und schreibt \glqq no circle\grqq. Es geht kein neuer Befehl raus, der
+Roboter bleibt an der letzten Position. Nach mehr als 5 Bildern ohne Kreis startet der Tiefpass neu.}
+\frage{Warum der Tiefpass? Macht er den Regler nicht langsamer?}
+{Er verhindert, dass eine einzelne verrauschte Messung den Roboter springen lässt. Er verzögert etwas, im Test war der Kreis
+trotzdem in etwa 2\,s in der Mitte.}
+\frage{Warum \code{hcd\_min\_distance} $= 2000$?}
+{Mindestabstand zwischen zwei Kreismitten. 2000\,px ist größer als das ganze Bild ($320 \times 240$), also nur ein Kreis.
+Der Wert kommt aus \code{initVisualServoing} der Vorlage.}
+\end{fragen}
+
+%=====================================================================
+\section{B2 (b): OpenCV-Frame \texorpdfstring{$\to$}{->} Feature-Frame}
+%=====================================================================
+
+OpenCV-Frame: Ursprung oben links. Feature-Frame: Ursprung in der Bildmitte, Achsen gleich ($u$ nach rechts, $v$ nach
+unten). Also nur Verschiebung (Hinweis im Blatt), $d$ ist eine Länge und bleibt:
+\[
+  u_{ff} = u_{cv} - \frac{w}{2}, \qquad v_{ff} = v_{cv} - \frac{h}{2}, \qquad d_{ff} = d_{cv}
+  \qquad (w = 320,\ h = 240)
+\]
+\secneed{7\baselineskip}
+\begin{lstlisting}[firstnumber=286]
+void transformFromOpenCVFToFF(PrVector3 vector_opencvf, PrVector3& vector_ff)
+{
+    vector_ff[0] = vector_opencvf[0] - 0.5f * img_width;
+    vector_ff[1] = vector_opencvf[1] - 0.5f * img_height;
+    vector_ff[2] = vector_opencvf[2];
+}
+\end{lstlisting}
+\textbf{Z.\,286--291:} \code{img\_width}/\code{img\_height} sind die globalen Werte aus \code{initVisualServoing}, 160 und
+120 sind also nicht fest eingetippt. \code{controlRobot} ruft die Funktion zweimal auf: für den Sollwert und für den
+gemessenen Kreis. Sollwert im Feature-Frame: $(0, 0, 55)$.
+
+\begin{fragen}
+\frage{Warum muss $J_I$ mit $u$, $v$ im Feature-Frame rechnen?}
+{Die Projektion $u = f\,q_x/q_z$ misst ab der Bildmitte, dort trifft die optische Achse das Bild. Mit OpenCV-Werten wären
+$u/z$ und $v/z$ in der dritten Spalte von $J_I$ falsch.}
+\end{fragen}
+
+%=====================================================================
+\section{B3 (a): Tiefe des Kreises -- \code{estimateCircleDepth}}
+%=====================================================================
+
+\begin{herleitung}{\texorpdfstring{$z = fD/d$}{z = fD/d} (wichtig)}
+Perspektivische Projektion (Tutorial): Ein Punkt $(q_x, q_y, q_z)$ im Kamera-Frame liegt im Bild bei
+$s_u = f\,q_x/q_z$, $s_v = f\,q_y/q_z$.
+
+\textbf{Annahme:} Der Kreis ist parallel zur Bildebene (die Kamera schaut gerade darauf), alle Punkte haben dieselbe Tiefe
+$q_z = z$. Linker und rechter Randpunkt sind in echt $D$ auseinander ($q_{x,2} - q_{x,1} = D$), im Bild $d$:
+\[
+  d = s_{u,2} - s_{u,1} = f\,\frac{q_{x,2}}{z} - f\,\frac{q_{x,1}}{z} = \frac{f\,D}{z}
+  \qquad\Rightarrow\qquad
+  \boxed{z = \frac{f\,D}{d}}
+\]
+Das sind die ähnlichen Dreiecke der Lochkamera: $d/f = D/z$. Beispiel Simulation: $z = 320 \cdot 0.107 / 55 = 0.62$\,m.
+\end{herleitung}
+
+\secneed{9\baselineskip}
+\begin{lstlisting}[firstnumber=264]
+float estimateCircleDepth(float f, float diameter, Circle &crcl)
+{
+    float diameter_px = 2.0f * crcl.radius;
+    if (diameter_px <= 0.0f) {
+        return 0.0f;
+    }
+    return f * diameter / diameter_px;
+}
+\end{lstlisting}
+\textbf{Z.\,264--271:} $d = 2r$. Bei Radius 0 geben wir 0 zurück, damit wir nie durch null teilen. Einheiten: px $\cdot$ m /
+px = m.
+
+%=====================================================================
+\section{B3 (b): Brennweite experimentell bestimmen}
+%=====================================================================
+
+Formel aus (a) umdrehen: $\boxed{f = d \cdot z / D}$ (Ergebnis in Pixeln).
+\begin{enumerate}
+  \item Kreis mit bekanntem $D$ ausdrucken, parallel zur Bildebene vor die Kamera stellen.
+  \item Abstand $z$ mit dem Lineal messen, Durchmesser $d$ im Bild in px messen (z.\,B.\ mit unserer Kreiserkennung).
+  \item $f = d\,z/D$ rechnen, für mehrere Abstände wiederholen und mitteln.
+\end{enumerate}
+\textbf{Problem:} Wo genau die Lochblende in der Kamera liegt, weiß man nicht, $z$ ist schwer genau zu messen.
+\textbf{Lösung mit zwei Positionen:} Nur messen, wie weit sich die Kamera entlang der Blickrichtung bewegt hat
+($\Delta z = z_1 - z_2$, am Roboter bekannt):
+\[
+  \Delta z = f D \left(\frac{1}{d_1} - \frac{1}{d_2}\right)
+  \quad\Rightarrow\quad
+  f = \frac{\Delta z}{D\left(\frac{1}{d_1} - \frac{1}{d_2}\right)}
+\]
+\textbf{Eigene Probe im Simulator:} $d_1 = 55.2$\,px, $\Delta z = 0.218$\,m näher, $d_2 = 85.6$\,px
+$\Rightarrow$ $f = 0.218 / (0.107 \cdot (1/55.2 - 1/85.6)) \approx 315$\,px. In \code{cv\_main.cpp} steht 320\,px.
+
+%=====================================================================
+\section{B3 (c): Bild-Jacobi-Matrix -- \code{getImageJacobianCFToFF}}
+%=====================================================================
+
+\begin{herleitung}{\texorpdfstring{$J_I$}{J\_I} für \texorpdfstring{$s = (u, v, d)$}{s = (u, v, d)} in drei Schritten (Tutorial)}
+Nur Position: $\dot p_c = (v_x, v_y, v_z)$, also $J_I \in \mathbb{R}^{3 \times 3}$.
+
+\textbf{1. Projektion} (Mitte des Kreises bei $(q_x, q_y, q_z)$, $q_z = z$):
+$\;u = f\,\dfrac{q_x}{q_z}, \quad v = f\,\dfrac{q_y}{q_z}, \quad d = \dfrac{f\,D}{q_z}$
+
+\textbf{2. Ableitung nach der Zeit} (Quotientenregel):
+$\;\dot u = f\,\dfrac{q_z \dot q_x - q_x \dot q_z}{q_z^2}, \quad
+  \dot v = f\,\dfrac{q_z \dot q_y - q_y \dot q_z}{q_z^2}, \quad
+  \dot d = -\dfrac{f\,D}{q_z^2}\,\dot q_z$
+
+\textbf{3. Bewegung der Kamera:} Der Kreis steht still. Bewegt sich die Kamera mit $(v_x, v_y, v_z)$ ohne Drehung, bewegt
+sich der Kreis im Kamera-Frame mit der Gegengeschwindigkeit (Tutorial: $\dot q = -\Omega \times q - v$, $\Omega = 0$):
+$\dot q_x = -v_x$, $\dot q_y = -v_y$, $\dot q_z = -v_z$. Einsetzen, $q_x/q_z = u/f$ und $q_y/q_z = v/f$ ersetzen:
+\[
+  \begin{pmatrix} \dot u \\ \dot v \\ \dot d \end{pmatrix}
+  =
+  \underbrace{\begin{pmatrix}
+    -\dfrac{f}{z} & 0 & \dfrac{u}{z} \\[1.5ex]
+    0 & -\dfrac{f}{z} & \dfrac{v}{z} \\[1.5ex]
+    0 & 0 & \dfrac{f\,D}{z^2}
+  \end{pmatrix}}_{J_I}
+  \begin{pmatrix} v_x \\ v_y \\ v_z \end{pmatrix}
+\]
+Die ersten zwei Zeilen sind der Translationsteil der Punkt-Jacobi-Matrix aus dem Tutorial.
+\end{herleitung}
+
+\textbf{Was die Einträge bedeuten:}
+\begin{itemize}
+  \item $J_{11} = J_{22} = -f/z$: Kamera nach rechts (unten) $\Rightarrow$ Kreis im Bild nach links (oben), daher das
+        Minus. Je weiter weg, desto weniger Bewegung im Bild.
+  \item $J_{12} = J_{21} = 0$: Bewegung entlang $x$ ändert $v$ nicht und umgekehrt.
+  \item $J_{13} = u/z$, $J_{23} = v/z$: Kamera fährt auf den Kreis zu, das Bild wird größer, alles wandert von der Mitte weg.
+        Ein Kreis genau in der Mitte ($u = v = 0$) bleibt dort.
+  \item $J_{31} = J_{32} = 0$: Seitwärts fahren ändert den Durchmesser nicht.
+  \item $J_{33} = fD/z^2 = d/z$: Näher heran $\Rightarrow$ $d$ wächst, umso stärker, je näher der Kreis ist.
+\end{itemize}
+
+\secneed{15\baselineskip}
+\begin{lstlisting}[firstnumber=234]
+void getImageJacobianCFToFF(PrMatrix3 &Jv, float u, float v, float z, float f, float diameter)
+{
+    Jv[0][0] = -f / z;
+    Jv[0][1] = 0.0f;
+    Jv[0][2] = u / z;
+
+    Jv[1][0] = 0.0f;
+    Jv[1][1] = -f / z;
+    Jv[1][2] = v / z;
+
+    Jv[2][0] = 0.0f;
+    Jv[2][1] = 0.0f;
+    Jv[2][2] = f * diameter / (z * z);
+}
+\end{lstlisting}
+\textbf{Z.\,234--247:} Element für Element die Matrix. Zeile = Merkmal, Spalte = Richtung der Kamerageschwindigkeit. $u$, $v$
+im Feature-Frame, $z$ aus \code{estimateCircleDepth}. Der Parameter \code{f} verdeckt die globale Brennweite;
+\code{controlRobot} übergibt genau die globale. Geprüft gegen eine numerische Ableitung der Projektion (vier Lagen,
+Abweichung $< 10^{-6}$).
+
+\sagen{Projektion hinschreiben, nach der Zeit ableiten, die Bewegung des Kreises relativ zur Kamera ist minus die
+Kamerageschwindigkeit. Heraus kommt eine obere Dreiecksmatrix.}
+
+\begin{fragen}
+\frage{Warum braucht ihr überhaupt die Tiefe $z$?}
+{Sie steht in $J_I$: Wie stark sich der Kreis im Bild bewegt, hängt vom Abstand ab. Beim Kreis kann man sie messen, weil
+wir $D$ kennen und $d$ im Bild sehen. Bei einem einzelnen Punkt ginge das nicht.}
+\frage{Was ist, wenn der Kreis gekippt ist?}
+{Dann stimmt die Annahme \glqq parallel zur Bildebene\grqq{} nicht mehr, $z = fD/d$ gilt nur ungefähr. In unserem Aufbau
+ist die Orientierung fest: $Z_{EE}$ zeigt in der Startpose auf die Ebene bei $y = -1$\,m.}
+\frage{Der Kreis ist doppelt so weit weg. Was passiert?}
+{$f/z$ halbiert sich, $fD/z^2$ wird ein Viertel. Der Kreis reagiert schwächer, also gibt derselbe Pixelfehler über
+$J_I^{-1}$ eine größere Kamerageschwindigkeit. Deshalb schätzen wir $z$ in jeder Runde neu.}
+\frage{Ist $J_I$ invertierbar? Warum \code{pseudoInverse}?}
+{Ja, solange $0 < z < \infty$: obere Dreiecksmatrix, $\det J_I = \frac{f}{z}\cdot\frac{f}{z}\cdot\frac{fD}{z^2} > 0$. Für
+eine invertierbare quadratische Matrix ist die Pseudoinverse gleich der Inversen. Das Blatt spricht allgemein von der
+Pseudoinversen, und die Vorlage ruft sie auf. (Die Determinante ist eine eigene Überlegung, sie steht nicht im Bericht.)}
+\end{fragen}
+
+%=====================================================================
+\section{B4: Geschwindigkeit Kamera \texorpdfstring{$\to$}{->} Endeffektor \texorpdfstring{$\to$}{->} Basis}
+%=====================================================================
+
+\[
+  {}^{0}v = {}^{0}_{EE}R \;\, {}^{EE}_{\;\;C}R \;\, {}^{C}v
+\]
+Eine Geschwindigkeit ist ein freier Vektor: nur drehen, der Abstand zwischen den Ursprüngen spielt keine Rolle.
+
+\subsection{Kamera \texorpdfstring{$\to$}{->} Endeffektor (fest)}
+Die Kamera ist starr am Endeffektor, die Drehung ist konstant (Blatt: darf fest codiert werden). Aus Fig.~2: beide
+$z$-Achsen gleich, $X_c$ zeigt entlang $Y_{EE}$, $Y_c$ gegen $X_{EE}$. Spalten der Matrix = Kameraachsen im EE-Frame:
+\[
+  {}^{EE}_{\;\;C}R =
+  \begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}
+  \qquad\Rightarrow\qquad
+  {}^{EE}v = (-v_y,\ v_x,\ v_z)
+\]
+\secneed{7\baselineskip}
+\begin{lstlisting}[firstnumber=312]
+void transformVelocityFromCFToEEF(PrVector3 vector_cf, PrVector3& vector_eef)
+{
+    vector_eef[0] = -vector_cf[1];
+    vector_eef[1] = vector_cf[0];
+    vector_eef[2] = vector_cf[2];
+}
+\end{lstlisting}
+\textbf{Z.\,312--317:} die Matrix ausmultipliziert; sie steht im Kommentar darüber (Z.\,305--310).
+
+\subsection{Endeffektor \texorpdfstring{$\to$}{->} Basis (ändert sich, nicht fest codieren)}
+\code{x\_current\_bf} $= (x, y, z, w, q_x, q_y, q_z)$: Position, dann das Einheitsquaternion mit dem
+\textbf{Skalarteil $w$ zuerst}. Erst normieren, dann
+\[
+  {}^{0}_{EE}R =
+  \begin{pmatrix}
+    1 - 2(q_y^2 + q_z^2) & 2(q_x q_y - w q_z) & 2(q_x q_z + w q_y) \\
+    2(q_x q_y + w q_z) & 1 - 2(q_x^2 + q_z^2) & 2(q_y q_z - w q_x) \\
+    2(q_x q_z - w q_y) & 2(q_y q_z + w q_x) & 1 - 2(q_x^2 + q_y^2)
+  \end{pmatrix}
+\]
+
+\secneed{14\baselineskip}
+\begin{lstlisting}[firstnumber=338]
+    float w = x_current_bf[3];
+    float qx = x_current_bf[4];
+    float qy = x_current_bf[5];
+    float qz = x_current_bf[6];
+
+    // Make sure it is a unit quaternion, otherwise R would also scale the vector
+    float length = sqrt(w * w + qx * qx + qy * qy + qz * qz);
+    if (length > 0.0f) {
+        w /= length;
+        qx /= length;
+        qy /= length;
+        qz /= length;
+    }
+\end{lstlisting}
+\vspace{-2pt}
+\secneed{14\baselineskip}
+\begin{lstlisting}[firstnumber=352]
+    // Rotation matrix of the end-effector frame in the base frame
+    float r00 = 1.0f - 2.0f * (qy * qy + qz * qz);
+    float r01 = 2.0f * (qx * qy - w * qz);
+    float r02 = 2.0f * (qx * qz + w * qy);
+    float r10 = 2.0f * (qx * qy + w * qz);
+    float r11 = 1.0f - 2.0f * (qx * qx + qz * qz);
+    float r12 = 2.0f * (qy * qz - w * qx);
+    float r20 = 2.0f * (qx * qz - w * qy);
+    float r21 = 2.0f * (qy * qz + w * qx);
+    float r22 = 1.0f - 2.0f * (qx * qx + qy * qy);
+
+    vector_bf[0] = r00 * vector_eef[0] + r01 * vector_eef[1] + r02 * vector_eef[2];
+    vector_bf[1] = r10 * vector_eef[0] + r11 * vector_eef[1] + r12 * vector_eef[2];
+    vector_bf[2] = r20 * vector_eef[0] + r21 * vector_eef[1] + r22 * vector_eef[2];
+\end{lstlisting}
+\textbf{Z.\,338--365:} Quaternion lesen (Index 3 bis 6), normieren (sonst würde $R$ den Vektor auch strecken), neun Einträge
+der Matrix, dann Matrix mal Vektor. Die Position \code{x\_current\_bf[0..2]} wird nicht gebraucht.
+
+\textbf{Checks im Bericht:} Gleiches Ergebnis wie die Drehmatrix der Simulator-Klasse \code{PrQuaternion} für fünf
+Quaternionen. Startpose (\code{jgoto 90 -135 0 0 45 0}): Quaternion $(0.5, 0.5, -0.5, 0.5)$, unsere Matrix gibt
+$Z_{EE} = (0, -1, 0)$, also zur Ebene bei $y = -1$\,m.
+
+\begin{merke}
+\textbf{Wichtig -- Reihenfolge des Quaternions:} $Z_{EE} = (0, -1, 0)$ allein \textbf{beweist die Reihenfolge nicht}. Mit
+dem Skalarteil am Ende gelesen kommt dasselbe $Z_{EE}$ heraus, nur $X_{EE}$ und $Y_{EE}$ wären umgedreht (anderes Vorzeichen). Belege sind:
+(1) In einer Debug-Kopie des Reglers haben wir die Orientierung, die der Simulator als Quaternion-Objekt speichert
+(\code{gv.T}), neben \code{x} ausgegeben: Der Skalarteil ist der erste der vier Werte. (2) Der Regelkreis konvergiert. Mit
+falscher Reihenfolge würde der Roboter seitlich vom Kreis wegfahren.
+\end{merke}
+
+\begin{extra}{Nur falls nachgefragt: Achsen in der Startpose (aus den beiden Matrizen gerechnet)}
+Mit $(0.5, 0.5, -0.5, 0.5)$ ist ${}^{0}_{EE}R = \begin{pmatrix} 0 & -1 & 0 \\ 0 & 0 & -1 \\ 1 & 0 & 0 \end{pmatrix}$, also
+$X_{EE} = +z$, $Y_{EE} = -x$, $Z_{EE} = -y$ der Basis. Mit Fig.~2: $X_c = Y_{EE} = -x$ (im Bild rechts),
+$Y_c = -X_{EE} = -z$ (im Bild unten, also nach unten in der Welt), $Z_c = -y$ (zur Wand).
+\end{extra}
+
+\begin{fragen}
+\frage{Warum darf die erste Drehung fest sein, die zweite nicht?}
+{Die Kamera ist starr am Endeffektor, die Drehung ändert sich nie. Die Drehung Endeffektor $\to$ Basis ändert sich mit jeder
+Bewegung des Roboters; das Blatt sagt ausdrücklich, sie nicht als konstant anzunehmen. Deshalb lesen wir sie in jeder Runde
+aus \code{x\_current\_bf}.}
+\frage{Warum normiert ihr das Quaternion?}
+{Die Formel gilt nur für ein Einheitsquaternion. Ist die Länge durch Rundung nicht genau 1, würde $R$ den Vektor auch
+strecken oder stauchen.}
+\frage{Woher wisst ihr, dass $w$ vorne steht?}
+{Abgleich mit dem Quaternion-Objekt \code{gv.T} des Simulators und der konvergierende Regelkreis (siehe Kasten).
+Nicht aus $Z_{EE}$ allein. Auch der Kommentar in \code{cv\_main.cpp} schreibt \glqq quaternion(w,x,y,z)\grqq.}
+\end{fragen}
+
+%=====================================================================
+\section{B5: Regelkreis und Arbeitsraumgrenze -- \code{controlRobot}}
+%=====================================================================
+
+\code{controlRobot} wird nur aufgerufen, wenn \code{findCircleFeature} \code{true} liefert. Die Kette in
+\code{controlRobot} steht schon in der Vorlage, sie ruft unsere Funktionen auf. \textbf{Von uns ist nur die
+Arbeitsraumgrenze (Z.\,442--454).} Z.\,397--400 (Vorlage) schicken \code{float}, falls der Radius 0 ist.
+
+\secneed{10\baselineskip}
+\begin{lstlisting}[firstnumber=402]
+    PrVector3 current_s_opencvf;
+    current_s_opencvf[0] = crcl.center.x;
+    current_s_opencvf[1] = crcl.center.y;
+    current_s_opencvf[2] = 2*crcl.radius;
+
+    PrVector3 desired_s_ff;
+    transformFromOpenCVFToFF(desired_s_opencvf, desired_s_ff);
+    PrVector3 current_s_ff;
+    transformFromOpenCVFToFF(current_s_opencvf, current_s_ff);
+
+    PrVector3 error_s_ff = desired_s_ff - current_s_ff;
+\end{lstlisting}
+\textbf{Z.\,402--412:} $s = (u, v, 2r)$ im OpenCV-Frame, Soll und Ist in den Feature-Frame, Fehler $e = s_d - s$.
+
+\secneed{8\baselineskip}
+\begin{lstlisting}[firstnumber=414]
+    float z = estimateCircleDepth(f, diameter_real, crcl);
+
+    PrMatrix3 Jv;
+    getImageJacobianCFToFF(Jv, current_s_ff[0], current_s_ff[1], z, f, diameter_real);
+
+    PrMatrix3 Jv_inv;
+    Jv.pseudoInverse(Jv_inv);
+
+    //Compute the desired velocity of the feature in feature frame
+    PrVector3 vel_f_ff = error_s_ff / t0;
+
+    //Compute the desired velocity of the end effector in camera frame
+    PrVector3 vel_ee_cf = Jv_inv*vel_f_ff;
+\end{lstlisting}
+\textbf{Z.\,414--426:} Tiefe $z$, $J_I$ mit $u$, $v$ im Feature-Frame, $J_I^{-1}$. Gewünschte Merkmalsgeschwindigkeit
+$\dot s = e/t_0$, Kamerageschwindigkeit $\dot p_c = J_I^{-1}\dot s$ (im Kamera-Frame).
+
+\secneed{14\baselineskip}
+\begin{lstlisting}[firstnumber=428]
+    PrVector3 vel_ee_eef;
+    transformVelocityFromCFToEEF(vel_ee_cf, vel_ee_eef);
+
+    PrVector3 vel_ee_bf;
+    transformVelocityFromEEFToBF(x, vel_ee_eef, vel_ee_bf);
+
+    // compute the next EE position for the next timestep given the desired EE velocity:
+    PrVector3 step_ee_bf = vel_ee_bf * dt;
+
+    PrVector desired_ee_pose_bf = x;
+    desired_ee_pose_bf[0] += step_ee_bf[0];
+    desired_ee_pose_bf[1] += step_ee_bf[1];
+    desired_ee_pose_bf[2] += step_ee_bf[2];
+\end{lstlisting}
+\textbf{Z.\,428--440:} Geschwindigkeit in den EE- und dann in den Basis-Frame, Schritt $= \dot p\,\Delta t$, neue Position
+$p = p_{akt} + \dot p\,\Delta t$.
+
+\begin{herleitung}{Arbeitsraumgrenze}
+Blatt: Kugel mit $R = 0.85$\,m um den Basis-Frame, um singuläre Stellungen (gestreckter Arm) zu vermeiden. Liegt $p$
+außerhalb, schieben wir es entlang der Linie zum Ursprung zurück auf die Kugel:
+\[
+  p_{cmd} =
+  \begin{cases}
+    p & \lVert p \rVert \le R \\[0.5ex]
+    p \cdot \dfrac{R}{\lVert p \rVert} & \lVert p \rVert > R
+  \end{cases}
+\]
+Die Richtung von der Basis bleibt, nur der Abstand wird gekürzt. Der Roboter kann sich auf der Kugel weiter bewegen und
+wieder nach innen. Die Orientierung im Befehl bleibt unverändert.
+\end{herleitung}
+
+\secneed{10\baselineskip}
+\begin{lstlisting}[firstnumber=442]
+    // Workspace limitation: the commanded position must stay inside a sphere around the base frame.
+    // If it is outside, we move it back onto the surface of the sphere along the line to the origin.
+    // This keeps the arm away from the singularity of the fully stretched arm.
+    float distance_to_base = sqrt(desired_ee_pose_bf[0] * desired_ee_pose_bf[0]
+                                  + desired_ee_pose_bf[1] * desired_ee_pose_bf[1]
+                                  + desired_ee_pose_bf[2] * desired_ee_pose_bf[2]);
+    if (distance_to_base > WORKSPACE_RADIUS) {
+        float scale = WORKSPACE_RADIUS / distance_to_base;
+        desired_ee_pose_bf[0] *= scale;
+        desired_ee_pose_bf[1] *= scale;
+        desired_ee_pose_bf[2] *= scale;
+        putText(img, "workspace limit", cv::Point(5,62), FONT_HERSHEY_SIMPLEX, 0.3, CV_RGB(255,0,0), 1.2);
+    }
+
+    //Command the robot to go to the new desired position:
+    sprintf(cmdbuf,"goto %.4f %.4f %.4f %.4f %.4f %.4f %.4f", desired_ee_pose_bf[0], desired_ee_pose_bf[1], desired_ee_pose_bf[2], 0.50, 0.50, -0.50, 0.50);
+\end{lstlisting}
+\textbf{Z.\,442--457:} $\lVert p \rVert$, bei Überschreitung mit $R/\lVert p \rVert$ skalieren und \glqq workspace
+limit\grqq{} ins Bild schreiben. \code{WORKSPACE\_RADIUS} $= 0.85$ steht in Z.\,82. Befehl: \code{goto x y z} mit immer
+demselben Quaternion $(0.5, 0.5, -0.5, 0.5)$, nur die Position wird geregelt. Laut Blatt setzt ein Positionsregler im
+Arbeitsraum das Ziel um.
+
+\textbf{Verhalten an der Grenze:} Der Roboter steht am Punkt der Kugel, der der Wunschposition am nächsten liegt. Die
+Position für einen mittigen Kreis liegt außerhalb, deshalb gehen die Fehler dort nicht auf null (im Test etwa 20\,px bei
+$u$ und $v$; der Kreis wird auch kleiner, bis $d = 26$\,px, und trotzdem erkannt). Der Abstand war nie größer als
+$0.85$\,m.
+
+\sagen{Fehler im Bild durch $t_0$ ist die gewünschte Bildgeschwindigkeit, $J_I^{-1}$ macht daraus die
+Kamerageschwindigkeit, zwei Drehungen bringen sie in den Basis-Frame, mal $\Delta t$ ist der Schritt. Vor dem Senden wird
+die Position auf die Kugel mit $0.85$\,m gekürzt.}
+
+\begin{fragen}
+\frage{Was bedeuten $t_0 = 0.3$\,s und $\Delta t = 0.1$\,s?}
+{$t_0$ macht aus dem Fehler eine Geschwindigkeit, $\dot s = e/t_0$; kleiner heißt schneller (Kommentar der Vorlage).
+$\Delta t$ ist der Takt der Bildschleife (10\,Hz). Pro Runde soll also $\Delta t/t_0 = 1/3$ des Fehlers abgebaut werden
+(eigene Rechnung, gilt für einen idealen Roboter). Im Test: Kreis nach etwa 2\,s in der Mitte.}
+\frage{In Teil A ist $e = x - x_d$, hier $e = s_d - s$. Widerspruch?}
+{Nein, nur andere Vorzeichen. In Teil A zieht das Minus in $-k'_p(x - x_d)$ zum Sollwert. Hier zeigt $s_d - s$ schon zum
+Sollwert, deshalb $\dot s = +e/t_0$.}
+\frage{Warum gerade eine Kugel mit $0.85$\,m, und warum skalieren statt abschneiden pro Achse?}
+{Die Kugel gibt das Blatt als erreichbaren Arbeitsraum vor. Ohne Grenze würde der Roboter einem fernen Kreis folgen, bis der
+Arm gestreckt und singulär ist. Skalieren hält die Richtung von der Basis, der Punkt liegt genau auf der Kugel.}
+\frage{Warum wird die Orientierung nicht geregelt?}
+{Das Blatt sagt: nur Position relativ zum Objekt, feste Blickrichtung. Deshalb hat $J_I$ nur drei Spalten und der
+\code{goto}-Befehl immer dasselbe Quaternion.}
+\frage{Was macht ihr, wenn der Radius 0 ist?}
+{Das prüft die Vorlage am Anfang von \code{controlRobot} und schickt \code{float}. Zusätzlich gibt
+\code{estimateCircleDepth} bei Radius 0 den Wert 0 zurück, statt durch null zu teilen.}
+\end{fragen}
+
+%=====================================================================
+\secneed{20\baselineskip}
+\section{Test im Simulator (Abbildungen im Bericht)}
+%=====================================================================
+
+\begin{center}
+\includegraphics[width=\textwidth]{camera_frames.png}\\[2pt]
+{\footnotesize (a) kurz nach der Farbwahl, (b) Kreis mittig mit Soll-Durchmesser, (c) Ebene weit weg: Arbeitsraumgrenze
+aktiv. Dreieck und Balken werden ignoriert.}
+\end{center}
+
+\begin{minipage}[c]{0.57\textwidth}
+\includegraphics[width=\textwidth]{servoing_run.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.41\textwidth}
+\raggedright
+\begin{itemize}
+  \item Nach der Farbwahl gehen die Fehler in etwa 2\,s auf null, am Ende höchstens 3\,px neben dem Sollwert
+        $(160, 120, 55)$.
+  \item Ebene zur Seite ($0.3$\,m) oder nach oben ($0.2$\,m): Der Kreis springt im Bild, der Roboter holt ihn in etwa 2\,s
+        zurück.
+  \item Ebene weiter weg: Der Roboter folgt bis $0.85$\,m Abstand und bleibt dort, der Abstand wird nie größer. Die Fehler
+        gehen dann nicht auf null. Der Kreis wird auch bei $d = 26$\,px noch erkannt.
+  \item Ebene zurück: Der Roboter verlässt die Grenze, die Fehler gehen wieder auf null.
+  \item Kreis in 564 von 566 Bildern gefunden. Für die Plots haben wir in einer Kopie von \code{cv\_main.cpp} geloggt
+        (nicht Teil der Abgabe).
+\end{itemize}
+\end{minipage}
+
+%=====================================================================
+\section{Vorführung}
+%=====================================================================
+
+\begin{minipage}[t]{0.55\textwidth}
+\raggedright
+\textbf{Im Simulator}
+\begin{enumerate}
+  \item Bauen: \code{mkdir build; cd build; cmake ..; make}, \code{pumasim} in \code{build/} starten.
+        \code{texture.png} muss im Startordner liegen, sonst bleibt die Ebene ohne Textur (Beobachtung).
+  \item GUI: \glqq Textured Plane\grqq{} ankreuzen (Ebene bei $y = -1.0$\,m mit Kreis, Dreieck, Balken).
+  \item CV-Knopf drücken. Ohne gewählte Farbe schickt die Bildschleife \code{jgoto 90 -135 0 0 45 0}, der Arm schaut zur
+        Wand.
+  \item Im Fenster \glqq Annotated Camera image\grqq{} mit der Maus ein Rechteck \textbf{ganz im Kreis} aufziehen.
+        Beobachtung: Es muss groß genug sein (mehr als etwa 200 Pixel, z.\,B.\ $15 \times 15$), sonst bleibt
+        die Rückprojektion schwarz und es steht \glqq no circle\grqq{} im Bild.
+  \item Taste \code{c} löscht die Farbwahl, \code{Esc} beendet die Bildschleife.
+  \item Ebene bewegen: Regler in der GUI oder Konsole \code{setplane x y z roll pitch yaw} (cm, Grad); pro Befehl nur
+        einen Wert ändern (Beobachtung).
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\raggedright
+\textbf{Mit echter Kamera}
+\begin{enumerate}
+  \item \code{cmake -DCMAKE\_BUILD\_TYPE=RealCamera ..}, dann \code{make}.
+  \item Dann gelten $f = 355$\,px, $D = 0.15$\,m, $d_d = 65$\,px (aus \code{cv\_main.cpp}).
+  \item Kreis aus \glqq Print this and wave it around.pdf\grqq{} vor die Kamera halten, Farbe wie oben wählen.
+  \item Laut Readme kann der simulierte Roboter einen geschwenkten Ausdruck nicht zentrieren. Der Test prüft die
+        Bildverarbeitung unter echtem Licht.
+  \item \textbf{Von uns noch nicht getestet.}
+\end{enumerate}
+\end{minipage}
+
+%=====================================================================
+\secneed{18\baselineskip}
+\section{Zahlen zum Merken}
+%=====================================================================
+
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}lY|lY@{}}
+  \toprule
+  $\omega_n$, $\zeta_n$ & $0.5$\,rad/s, $1$ (kritisch gedämpft) & Hough & \code{dp} 1, Canny 100, 20 Stimmen, Abstand 2000 \\
+  PD (b) & $k_p = 12$, $k_v = 16$ & Radius & 4--75\,\% der Bildhöhe (9--180\,px) \\
+  Partitionierung (c) & $\alpha = 16$, $\beta = 30\,\mathrm{sign}(\dot x) + 4x$ & Prüfung & 72 Richtungen, $0.7\,r$ / $1.3\,r$, Schwelle 127 \\
+  Servo-Gains (c) & $k'_p = 1$, $k'_v = 2$ & Anteile & innen $\ge 60$\,\%, außen $\ge 65$\,\%, sichtbar $\ge 30$\,\% \\
+  Fehler (d) & $e = 8/16 = 0.5$ (nicht 8) & Tiefpass & 60\,\% neu, Neustart nach $> 5$ Bildern \\
+  B1 & $2\times6$, $6\times6$, $8\times6$ & Sollwert & $(160, 120, 55)$\,px, im FF $(0, 0, 55)$ \\
+  Sim-Kamera & $f = 320$\,px, $D = 0.107$\,m & $z$ bei $d = 55$ & $0.62$\,m \\
+  Echte Kamera & $f = 355$\,px, $D = 0.15$\,m, $d_d = 65$\,px & $f$-Probe & 315\,px (statt 320) \\
+  Regelkreis & $t_0 = 0.3$\,s, $\Delta t = 0.1$\,s (10\,Hz) & Quaternion & $(w, q_x, q_y, q_z) = (0.5, 0.5, -0.5, 0.5)$ \\
+  Grenze & $R = 0.85$\,m & Tests & 336/336 gefunden, 0/120 falsch, 564/566 im Lauf \\
+  Konvergenz & ca.\ 2\,s, Rest $\le 3$\,px & Startpose & \code{jgoto 90 -135 0 0 45 0}, $Z_{EE} = (0, -1, 0)$ \\
+  \bottomrule
+\end{tabularx}%
+}
+
+%=====================================================================
+\section{Allgemeine Fragen (jeder muss sie beantworten können)}
+%=====================================================================
+
+\begin{fragen}
+\frage{Fasst Teil B in drei Sätzen zusammen.}
+{Eine Kamera am Endeffektor soll einen Kreis mittig und in festem Abstand halten, die Orientierung bleibt fest. In jeder
+Runde (10\,Hz) finden und prüfen wir den Kreis, machen über $J_I^{-1}$ aus dem Bildfehler eine Kamerageschwindigkeit und
+drehen sie in den Basis-Frame. Daraus wird ein neues Ziel, begrenzt auf eine Kugel mit $0.85$\,m.}
+\frage{Bildbasiert oder positionsbasiert? EOL oder ECL? Was heißt eye-in-hand?}
+{Bildbasiert (IBVS): Wir regeln direkt die Merkmale $(u, v, d)$ im Bild, nicht eine 3D-Pose. EOL: Die Kamera sieht nur das
+Ziel, nicht den Endeffektor; wo der ist, wissen wir aus \code{x\_current\_bf}. Eye-in-hand: Die Kamera sitzt am Endeffektor
+und bewegt sich mit, deshalb ist Kamera $\to$ EE fest.}
+\frage{Was hat $J_I$ mit der Jacobi-Matrix des Roboters aus A2 gemeinsam?}
+{Beide bilden Geschwindigkeiten aufeinander ab und hängen vom Zustand ab. Roboter: Gelenke $\to$ Endeffektor.
+$J_I$: Kamera $\to$ Bildmerkmale, $\dot s = J_I \dot p_c$. Wir brauchen die umgekehrte Richtung, also die (Pseudo-)Inverse.}
+\frage{Was wird abgegeben?}
+{Nur die kommentierte \code{cv\_control.cpp} und ein PDF (Teil A, Tabelle und Texte zu Teil B, Contribution-Tabelle mit den
+Spalten B2--B5). Keine anderen Quelltexte ändern, keine zusätzlichen Abhängigkeiten.}
+\frage{Was ändert sich mit der echten Kamera?}
+{Nur die Parameter aus \code{cv\_main.cpp} ($f$, $D$, $d_d$) und die HSV-Grenzen der Vorverarbeitung. Unser Code liest alles
+als Parameter und muss nicht geändert werden. Getestet haben wir es noch nicht.}
+\frage{Warum schickt ihr eine Position und keine Geschwindigkeit?}
+{So ist es im Blatt und in der Vorlage vorgesehen: Die gewünschte Geschwindigkeit wird für den nächsten Takt in eine
+Sollposition umgerechnet und an einen Positionsregler im Arbeitsraum geschickt (\code{goto}).}
+\frage{Warum läuft die Bildschleife nur mit 10\,Hz?}
+{Der Takt kommt aus der Vorlage: \code{VISIONLOOP\_PERIOD} ist $0.1$\,s. Ein neuer Befehl geht höchstens alle $0.08$\,s
+raus (\code{COMMAND\_SEND\_MIN\_TIME}). Dazwischen fährt der Positionsregler des Roboters das letzte Ziel an.}
+\end{fragen}
+
+\end{document}
